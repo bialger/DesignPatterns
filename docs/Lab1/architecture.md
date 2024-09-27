@@ -42,8 +42,6 @@ flowchart LR
 
 #### UML-диаграмма подмодуля "Physics"
 
-
-#### UML-диаграмма
 ```mermaid
 ---
 title: Diagram of the module ArgParser
@@ -71,13 +69,10 @@ classDiagram
     class AbsoluteValue {
         <<abstract>>
         -const double Value
-        +operator+(double Other) AbsoluteValue
-        +operator-(double Other) AbsoluteValue
-        +operator*(double Other) AbsoluteValue
-        +operator/(double Other) AbsoluteValue
         +operator+(AbsoluteValue Other) AbsoluteValue
         +operator-(AbsoluteValue Other) AbsoluteValue
         +operator<(AbsoluteValue Other) AbsoluteValue
+        +ScaleBy(double Multiplier) AbsoluteValue
         +toSiUnit()* double
         +toKilometersTonnsHours()* double
         +toImperialUnit()* double
@@ -86,13 +81,10 @@ classDiagram
     class ValueProjection {
         <<abstract>>
         -const double Value
-        +operator+(double Other) ValueProjection
-        +operator-(double Other) ValueProjection
-        +operator*(double Other) ValueProjection
-        +operator/(double Other) ValueProjection
         +operator+(ValueProjection Other) ValueProjection
         +operator-(ValueProjection Other) ValueProjection
         +operator<(ValueProjection Other) ValueProjection
+        +ScaleBy(double Multiplier) ValueProjection
         +toSiUnit()* double
         +toKilometersTonnsHours()* double
         +toImperialUnit()* double
@@ -109,7 +101,7 @@ classDiagram
         +fromSgsUnit(double Value)$ Coordinate
     }
     class LinearVelocity {
-        +operator*(Time TimeStep) Coordinate
+        +MultiplyBy(Time TimeStep) Coordinate
         +toSiUnit() double
         +toKilometersTonnsHours() double
         +toImperialUnit() double
@@ -120,7 +112,7 @@ classDiagram
         +fromSgsUnit(double Value)$ LinearVelocity
     }
     class LinearAcceleration {
-        +operator*(Time TimeStep) LinearVelocity
+        +MultiplyBy(Time TimeStep) LinearVelocity
         +toSiUnit() double
         +toKilometersTonnsHours() double
         +toImperialUnit() double
@@ -131,7 +123,7 @@ classDiagram
         +fromSgsUnit(double Value)$ LinearAcceleration
     }
     class Force {
-        +operator/(Mass Other) LinearAcceleration
+        +DivideBy(Mass Other) LinearAcceleration
         +toSiUnit() double
         +toKilometersTonnsHours() double
         +toImperialUnit() double
