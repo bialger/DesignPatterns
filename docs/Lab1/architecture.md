@@ -49,7 +49,7 @@ title: Diagram of the module ArgParser
 %%{
   init: {
     'theme': 'base',
-    'classDiagram': { 'curve': 'linear' },
+    'classDiagram': { 'curve': 'catmullRom' },
   }
 }%%
 classDiagram
@@ -162,18 +162,18 @@ classDiagram
     ValueProjection <|.. LinearVelocity
     ValueProjection <|.. LinearAcceleration
     ValueProjection <|.. Force
-    MaterialPoint *-- LinearVelocity
-    MaterialPoint *-- LinearAcceleration
-    MaterialPoint *-- Force
     MaterialPoint *-- Mass
+    MaterialPoint *-- LinearAcceleration
+    MaterialPoint *-- LinearVelocity
     Coordinate <.. MaterialPoint
+    Coordinate <.. LinearVelocity
+    Time <.. LinearAcceleration
+    Time <.. LinearVelocity
     Time <.. MaterialPoint
+    Force <-- MaterialPoint
     Mass <.. Force
     LinearAcceleration <.. Force
     LinearVelocity <.. LinearAcceleration
-    Time <.. LinearAcceleration
-    Coordinate <.. LinearVelocity
-    Time <.. LinearVelocity
 ```
 
 Этот подмодуль представляет собой набор классов и связей между ними, 
