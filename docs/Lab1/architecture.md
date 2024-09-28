@@ -40,11 +40,14 @@ flowchart LR
 
 ### Архитектура подмодуля "Physics"
 
+Этот подмодуль представляет собой набор классов и связей между ними,
+которые выполняют расчёт физических параметров объектов симуляции.
+
 #### UML-диаграмма подмодуля "Physics"
 
 ```mermaid
 ---
-title: Diagram of the module ArgParser
+title: Diagram of the module Physics
 ---
 %%{
   init: {
@@ -54,11 +57,8 @@ title: Diagram of the module ArgParser
 }%%
 classDiagram
     direction TB
-    note for AbsoluteValue "Base class for non-negative scalar values"
-    note for ValueProjection "Base class for projections of vector values"
     class MaterialPoint {
-        -Mass ObjectMass
-        -Force MaximalForce
+        -readonly Mass _objectMass
         -LinearVelocity Velocity
         -LinearAcceleration Acceleration
         -updateVelocity(Time TimeStep) void
@@ -66,33 +66,13 @@ classDiagram
         +deltaPositionForTime(Time TimeStep) Coordinate
         +getVelocity() LinearVelocity
     }
-    class AbsoluteValue {
-        <<abstract>>
-        -const double Value
-        +operator+(AbsoluteValue Other) AbsoluteValue
-        +operator-(AbsoluteValue Other) AbsoluteValue
-        +operator<(AbsoluteValue Other) bool
-        +operator==(AbsoluteValue Other) bool
-        +ScaleBy(double Multiplier) AbsoluteValue
-        +toSiUnit()* double
-        +toKilometersTonnsHours()* double
-        +toImperialUnit()* double
-        +toSgsUnit()* double
-    }
-    class ValueProjection {
-        <<abstract>>
-        -const double Value
-        +operator+(ValueProjection Other) ValueProjection
-        +operator-(ValueProjection Other) ValueProjection
-        +operator<(ValueProjection Other) bool
-        +operator==(ValueProjection Other) bool
-        +ScaleBy(double Multiplier) ValueProjection
-        +toSiUnit()* double
-        +toKilometersTonnsHours()* double
-        +toImperialUnit()* double
-        +toSgsUnit()* double
-    }
     class Coordinate {
+        -readonly double _value
+        +operator+(Coordinate Other) Coordinate
+        +operator-(Coordinate Other) Coordinate
+        +operator<(Coordinate Other) bool
+        +operator==(Coordinate Other) bool
+        +ScaleBy(double Multiplier) Coordinate
         +toSiUnit() double
         +toKilometersTonnsHours() double
         +toImperialUnit() double
@@ -103,6 +83,12 @@ classDiagram
         +fromSgsUnit(double Value)$ Coordinate
     }
     class LinearVelocity {
+        -readonly double _value
+        +operator+(LinearVelocity Other) LinearVelocity
+        +operator-(LinearVelocity Other) LinearVelocity
+        +operator<(LinearVelocity Other) bool
+        +operator==(LinearVelocity Other) bool
+        +ScaleBy(double Multiplier) LinearVelocity
         +MultiplyBy(Time TimeStep) Coordinate
         +toSiUnit() double
         +toKilometersTonnsHours() double
@@ -114,6 +100,12 @@ classDiagram
         +fromSgsUnit(double Value)$ LinearVelocity
     }
     class LinearAcceleration {
+        -readonly double _value
+        +operator+(LinearAcceleration Other) LinearAcceleration
+        +operator-(LinearAcceleration Other) LinearAcceleration
+        +operator<(LinearAcceleration Other) bool
+        +operator==(LinearAcceleration Other) bool
+        +ScaleBy(double Multiplier) LinearAcceleration
         +MultiplyBy(Time TimeStep) LinearVelocity
         +toSiUnit() double
         +toKilometersTonnsHours() double
@@ -125,6 +117,12 @@ classDiagram
         +fromSgsUnit(double Value)$ LinearAcceleration
     }
     class Force {
+        -readonly double _value
+        +operator+(Force Other) Force
+        +operator-(Force Other) Force
+        +operator<(Force Other) bool
+        +operator==(Force Other) bool
+        +ScaleBy(double Multiplier) Force
         +DivideBy(Mass Other) LinearAcceleration
         +toSiUnit() double
         +toKilometersTonnsHours() double
@@ -136,6 +134,12 @@ classDiagram
         +fromSgsUnit(double Value)$ Force
     }
     class Mass {
+        -readonly double _value
+        +operator+(Mass Other) Mass
+        +operator-(Mass Other) Mass
+        +operator<(Mass Other) bool
+        +operator==(Mass Other) bool
+        +ScaleBy(double Multiplier) Mass
         +toSiUnit() double
         +toKilometersTonnsHours() double
         +toImperialUnit() double
@@ -146,6 +150,12 @@ classDiagram
         +fromSgsUnit(double Value)$ Mass
     }
     class Time {
+        -readonly double _value
+        +operator+(Time Other) Time
+        +operator-(Time Other) Time
+        +operator<(Time Other) bool
+        +operator==(Time Other) bool
+        +ScaleBy(double Multiplier) Time
         +toSiUnit() double
         +toKilometersTonnsHours() double
         +toImperialUnit() double
@@ -158,28 +168,19 @@ classDiagram
         +fromMinutes(double Value)$ Time
     }
 
-    AbsoluteValue <|.. Mass
-    AbsoluteValue <|.. Time
-    ValueProjection <|.. Coordinate
-    ValueProjection <|.. LinearVelocity
-    ValueProjection <|.. LinearAcceleration
-    ValueProjection <|.. Force
     MaterialPoint <--* Mass
     MaterialPoint <--* LinearAcceleration
     MaterialPoint <--* LinearVelocity
-    Coordinate <.. MaterialPoint
-    Coordinate <.. LinearVelocity
     Time <.. LinearAcceleration
     Time <.. LinearVelocity
     Time <.. MaterialPoint
+    Coordinate <.. MaterialPoint
+    Coordinate <.. LinearVelocity
     Force <-- MaterialPoint
     Mass <.. Force
     LinearAcceleration <.. Force
     LinearVelocity <.. LinearAcceleration
 ```
-
-Этот подмодуль представляет собой набор классов и связей между ними,
-которые выполняют расчёт физических параметров объектов симуляции.
 
 #### Класс MaterialPoint
 
@@ -190,25 +191,14 @@ classDiagram
 Материальная точка имеет метод, возвращающий её перемещение за указанный отрезок времени.
 Материальная точка содержит метод получения скорости.
 
-#### Класс AbsoluteValue
-
-Данный класс представляет абстрактную модель абсолютного значения любого типа, то есть неотрицательное число.
-При создании объекта производится валидность входных данных, при не-валидности выбрасывается исключение.
-Абсолютное значение можно складывать или вычитать, сравнивать с другим абсолютным значением и домножать на число.
-Содержит виртуальные методы перевода величины в систему [СИ](https://ru.wikipedia.org/wiki/Международная_система_единиц),
-[СГС](https://ru.wikipedia.org/wiki/СГС), Имперскую систему мер и в систему "Километры, тонны, часы".
-
-#### Класс ValueProjection
-
-Данный класс представляет проекцию векторной величины любого типа.
-Содержит те же методы, что и класс AbsoluteValue.
-
 #### Класс Coordinate
 
 Данный класс представляет координату объекта, то есть проекцию радиус-вектора объекта на некую ось.
-Значение хранится в метрах.
-Содержит методы перевода величины в указанные системы величин, 
+Координату можно складывать или вычитать, сравнивать с другой координатой и домножать на число.
+Содержит методы перевода величины в указанные системы величин,
 а также статические методы конструкции объекта из них.
+
+Значение хранится в метрах.
 Единицы измерения:
 * Метры — СИ
 * Сантиметры — СГС
@@ -217,10 +207,13 @@ classDiagram
 
 #### Класс Time
 
-Данный класс представляет значения времени как абсолютной величины.
-Значение хранится в секундах.
+Данный класс представляет значение промежутка времени как абсолютной величины.
+При создании объекта производится валидность входных данных, при не-валидности выбрасывается исключение.
+Промежуток времени можно складывать или вычитать, сравнивать с другим промежутком времени и домножать на число.
 Содержит методы перевода величины в указанные системы величин,
 а также статические методы конструкции объекта из них.
+
+Значение хранится в секундах.
 Единицы измерения:
 * Секунды — СИ, СГС
 * Минуты — вне системы
@@ -229,9 +222,12 @@ classDiagram
 #### Класс Mass
 
 Данный класс представляет значения массы как абсолютной величины.
-Значение хранится в килограммах.
+При создании объекта производится валидность входных данных, при не-валидности выбрасывается исключение.
+Массу можно складывать или вычитать, сравнивать с другой массой и домножать на число.
 Содержит методы перевода величины в указанные системы величин,
 а также статические методы конструкции объекта из них.
+
+Значение хранится в килограммах.
 Единицы измерения:
 * Килограммы — СИ
 * Граммы — СГС
@@ -240,11 +236,13 @@ classDiagram
 
 #### Класс LinearVelocity
 Данный класс представляет линейную скорость объекта, то есть проекцию вектора скорости объекта на некую ось.
-Значение хранится в метрах за секунду.
-Содержит метод умножения на время, 
+Скорость можно складывать или вычитать, сравнивать с другой скоростью и домножать на число.
+Содержит метод умножения на время,
 возвращающий изменение координаты за указанный промежуток времени при данной скорости.
 Содержит методы перевода величины в указанные системы величин,
 а также статические методы конструкции объекта из них.
+
+Значение хранится в метрах за секунду.
 Единицы измерения:
 * Метры за секунду — СИ
 * Сантиметры за секунду — СГС
@@ -254,10 +252,12 @@ classDiagram
 #### Класс LinearAcceleration
 
 Данный класс представляет линейное ускорение объекта, то есть проекцию вектора ускорения объекта на некую ось.
-Значение хранится в метрах за секунду в квадрате.
+Ускорение можно складывать или вычитать, сравнивать с другим ускорением и домножать на число.
 Содержит метод умножения на время, возвращающий изменение скорости за указанный промежуток времени при данном ускорении.
 Содержит методы перевода величины в указанные системы величин,
 а также статические методы конструкции объекта из них.
+
+Значение хранится в метрах за секунду в квадрате.
 Единицы измерения:
 * Метры за секунду в квадрате — СИ
 * Сантиметры за секунду в квадрате — СГС
@@ -266,11 +266,13 @@ classDiagram
 
 #### Класс Force
 Данный класс представляет силу, действующую на объект как проекцию вектора силы на некую ось.
-Значение хранится в Ньютонах.
-Содержит метод деления на массу, возвращающий линейное ускорение тела указанной массы при условии того, 
+Силу можно складывать или вычитать, сравнивать с другой силой и домножать на число.
+Содержит метод деления на массу, возвращающий линейное ускорение тела указанной массы при условии того,
 что данная сила является равнодействующей.
-Содержит методы перевода величины в указанные системы величин,
+Содержит методы перевода величины в указанные системы величин, 
 а также статические методы конструкции объекта из них.
+
+Значение хранится в Ньютонах.
 Единицы измерения:
 * Ньютоны — СИ
 * Дина — СГС
