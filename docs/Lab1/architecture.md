@@ -59,11 +59,11 @@ classDiagram
     direction TB
     class MaterialPoint {
         -readonly Mass _objectMass
-        -LinearVelocity Velocity
-        -LinearAcceleration Acceleration
-        -updateVelocity(Time TimeStep) void
-        +applyForce(Force CurrentForce) void
-        +deltaPositionForTime(Time TimeStep) Coordinate
+        -LinearVelocity _velocity
+        -LinearAcceleration _acceleration
+        -UpdateVelocity(Time TimeStep) void
+        +ApplyForce(Force CurrentForce) void
+        +GetDisplacementForTime(Time TimeStep) Coordinate
         +getVelocity() LinearVelocity
     }
     class Coordinate {
@@ -73,14 +73,14 @@ classDiagram
         +operator<(Coordinate Other) bool
         +operator==(Coordinate Other) bool
         +ScaleBy(double Multiplier) Coordinate
-        +toSiUnit() double
-        +toKilometersTonnsHours() double
-        +toImperialUnit() double
-        +toSgsUnit() double
-        +fromSiUnit(double Value)$ Coordinate
-        +fromKilometersTonnsHours(double Value)$ Coordinate
-        +fromImperialUnit(double Value)$ Coordinate
-        +fromSgsUnit(double Value)$ Coordinate
+        +ToSiUnit() double
+        +ToKilometersTonnsHours() double
+        +ToImperialUnit() double
+        +ToSgsUnit() double
+        +FromSiUnit(double Value)$ Coordinate
+        +FromKilometersTonnsHours(double Value)$ Coordinate
+        +FromImperialUnit(double Value)$ Coordinate
+        +FromSgsUnit(double Value)$ Coordinate
     }
     class LinearVelocity {
         -readonly double _value
@@ -90,14 +90,14 @@ classDiagram
         +operator==(LinearVelocity Other) bool
         +ScaleBy(double Multiplier) LinearVelocity
         +MultiplyBy(Time TimeStep) Coordinate
-        +toSiUnit() double
-        +toKilometersTonnsHours() double
-        +toImperialUnit() double
-        +toSgsUnit() double
-        +fromSiUnit(double Value)$ LinearVelocity
-        +fromKilometersTonnsHours(double Value)$ LinearVelocity
-        +fromImperialUnit(double Value)$ LinearVelocity
-        +fromSgsUnit(double Value)$ LinearVelocity
+        +ToSiUnit() double
+        +ToKilometersTonnsHours() double
+        +ToImperialUnit() double
+        +ToSgsUnit() double
+        +FromSiUnit(double Value)$ LinearVelocity
+        +FromKilometersTonnsHours(double Value)$ LinearVelocity
+        +FromImperialUnit(double Value)$ LinearVelocity
+        +FromSgsUnit(double Value)$ LinearVelocity
     }
     class LinearAcceleration {
         -readonly double _value
@@ -107,14 +107,14 @@ classDiagram
         +operator==(LinearAcceleration Other) bool
         +ScaleBy(double Multiplier) LinearAcceleration
         +MultiplyBy(Time TimeStep) LinearVelocity
-        +toSiUnit() double
-        +toKilometersTonnsHours() double
-        +toImperialUnit() double
-        +toSgsUnit() double
-        +fromSiUnit(double Value)$ LinearAcceleration
-        +fromKilometersTonnsHours(double Value)$ LinearAcceleration
-        +fromImperialUnit(double Value)$ LinearAcceleration
-        +fromSgsUnit(double Value)$ LinearAcceleration
+        +ToSiUnit() double
+        +ToKilometersTonnsHours() double
+        +ToImperialUnit() double
+        +ToSgsUnit() double
+        +FromSiUnit(double Value)$ LinearAcceleration
+        +FromKilometersTonnsHours(double Value)$ LinearAcceleration
+        +FromImperialUnit(double Value)$ LinearAcceleration
+        +FromSgsUnit(double Value)$ LinearAcceleration
     }
     class Force {
         -readonly double _value
@@ -124,14 +124,14 @@ classDiagram
         +operator==(Force Other) bool
         +ScaleBy(double Multiplier) Force
         +DivideBy(Mass Other) LinearAcceleration
-        +toSiUnit() double
-        +toKilometersTonnsHours() double
-        +toImperialUnit() double
-        +toSgsUnit() double
-        +fromSiUnit(double Value)$ Force
-        +fromKilometersTonnsHours(double Value)$ Force
-        +fromImperialUnit(double Value)$ Force
-        +fromSgsUnit(double Value)$ Force
+        +ToSiUnit() double
+        +ToKilometersTonnsHours() double
+        +ToImperialUnit() double
+        +ToSgsUnit() double
+        +FromSiUnit(double Value)$ Force
+        +FromKilometersTonnsHours(double Value)$ Force
+        +FromImperialUnit(double Value)$ Force
+        +FromSgsUnit(double Value)$ Force
     }
     class Mass {
         -readonly double _value
@@ -140,14 +140,14 @@ classDiagram
         +operator<(Mass Other) bool
         +operator==(Mass Other) bool
         +ScaleBy(double Multiplier) Mass
-        +toSiUnit() double
-        +toKilometersTonnsHours() double
-        +toImperialUnit() double
-        +toSgsUnit() double
-        +fromSiUnit(double Value)$ Mass
-        +fromKilometersTonnsHours(double Value)$ Mass
-        +fromImperialUnit(double Value)$ Mass
-        +fromSgsUnit(double Value)$ Mass
+        +ToSiUnit() double
+        +ToKilometersTonnsHours() double
+        +ToImperialUnit() double
+        +ToSgsUnit() double
+        +FromSiUnit(double Value)$ Mass
+        +FromKilometersTonnsHours(double Value)$ Mass
+        +FromImperialUnit(double Value)$ Mass
+        +FromSgsUnit(double Value)$ Mass
     }
     class Time {
         -readonly double _value
@@ -156,16 +156,16 @@ classDiagram
         +operator<(Time Other) bool
         +operator==(Time Other) bool
         +ScaleBy(double Multiplier) Time
-        +toSiUnit() double
-        +toKilometersTonnsHours() double
-        +toImperialUnit() double
-        +toSgsUnit() double
-        +toMinutes() double
-        +fromSiUnit(double Value)$ Time
-        +fromKilometersTonnsHours(double Value)$ Time
-        +fromImperialUnit(double Value)$ Time
-        +fromSgsUnit(double Value)$ Time
-        +fromMinutes(double Value)$ Time
+        +ToSiUnit() double
+        +ToKilometersTonnsHours() double
+        +ToImperialUnit() double
+        +ToSgsUnit() double
+        +ToMinutes() double
+        +FromSiUnit(double Value)$ Time
+        +FromKilometersTonnsHours(double Value)$ Time
+        +FromImperialUnit(double Value)$ Time
+        +FromSgsUnit(double Value)$ Time
+        +FromMinutes(double Value)$ Time
     }
 
     MaterialPoint <--* Mass
@@ -176,7 +176,7 @@ classDiagram
     Time <.. MaterialPoint
     Coordinate <.. MaterialPoint
     Coordinate <.. LinearVelocity
-    Force <-- MaterialPoint
+    Force <.. MaterialPoint
     Mass <.. Force
     LinearAcceleration <.. Force
     LinearVelocity <.. LinearAcceleration
@@ -269,7 +269,7 @@ classDiagram
 Силу можно складывать или вычитать, сравнивать с другой силой и домножать на число.
 Содержит метод деления на массу, возвращающий линейное ускорение тела указанной массы при условии того,
 что данная сила является равнодействующей.
-Содержит методы перевода величины в указанные системы величин, 
+Содержит методы перевода величины в указанные системы величин,
 а также статические методы конструкции объекта из них.
 
 Значение хранится в Ньютонах.
@@ -278,3 +278,123 @@ classDiagram
 * Дина — СГС
 * Фунты на мили за час в квадрате — Имперская система мер
 * Тонны на километры за час в квадрате — Километры, тонны, часы
+
+### Архитектура подмодуля "Simulation"
+
+Этот подмодуль представляет собой набор классов и связей между ними,
+с которым взаимодействует пользователь, передавая значения и получая результат симуляции.
+
+#### UML-диаграмма подмодуля "Simulation"
+
+```mermaid
+---
+title: Diagram of the module Simulation
+---
+%%{
+  init: {
+    'theme': 'base',
+    'classDiagram': { 'curve': 'catmullRom' },
+  }
+}%%
+classDiagram
+    direction TB
+    class Route {
+        -readonly IEnumerable~IRoutePart~ _segments
+        -readonly Speed _endSpeedLimit
+        +StartSimulation(IMovable movable, Time precision) SimulationResult
+    }
+    class IMovable {
+        <<interface>>
+        +TryApplyForce(Force CurrentForce)* bool
+        +GetDisplacementForTime(Time TimeStep)* Coordinate
+        +getVelocity()* LinearVelocity
+    }
+    class IRoutePart {
+        <<interface>>
+        +getForce()* Force
+        +getSpeedLimit()* LinearVelocity?
+        +getWaitingTime()* Time
+    }
+    class RouteBuilder {
+        -IEnumerable~IRoutePart~ _segments
+        -Speed _endSpeedLimit
+        +AddSegment(IRoutePart segment) RouteBuilder
+        +setEndSpeedLimit(Speed endSpeedLimit) RouteBuilder
+        +Build() Route
+    }
+    class Train {
+        -MaterialPoint _point
+        -readonly Force _maxForce
+        +TryApplyForce(Force CurrentForce) bool
+        +GetDisplacementForTime(Time TimeStep) Coordinate
+        +getVelocity() LinearVelocity
+    }
+    class BasicSegment {
+        -readonly Coordinate _length
+        +getForce() Force
+        +getSpeedLimit() LinearVelocity?
+        +getWaitingTime() Time
+    }
+    class ForceSegment {
+        -readonly Coordinate _length
+        -readonly Force _force
+        +getForce() Force
+        +getSpeedLimit() LinearVelocity?
+        +getWaitingTime() Time
+    }
+    class Station {
+        -readonly LinearVelocity _speedLimit
+        -redonly Time _waitingTime
+        +getForce() Force
+        +getSpeedLimit() LinearVelocity?
+        +getWaitingTime() Time
+    }
+    class SimulationResult {
+        <<abstract>>
+    }
+    class IErrorWriter {
+        <<interface>>
+        +getError()* String
+    }
+    class SimulationSuccess {
+        +readonly Time simulationTime
+        +getSimulationTime() Time
+    }
+    class SimulationError {
+        +readonly IErrorWriter errorWriter
+        +getErrorWriter() IErrorWriter
+    }
+    class SpeedLimitViolatedWriter {
+        +readonly String message
+        +getError() String
+    }
+    class ForceLimitViolatedWriter {
+        +readonly String message
+        +getError() String
+    }
+    class ObjectMovedBackwardsWriter {
+        +readonly String message
+        +getError() String
+    }
+    class ObjectStoppedWriter {
+        +readonly String message
+        +getError() String
+    }
+
+    IMovable <|.. Train
+    IMovable <.. Route
+    SimulationResult <.. Route
+    Route <--* IRoutePart
+    Route <.. RouteBuilder
+    RouteBuilder <--* IRoutePart
+    IRoutePart <|.. BasicSegment
+    IRoutePart <|.. ForceSegment
+    IRoutePart <|.. Station
+    SimulationResult <|-- SimulationError
+    SimulationResult <|-- SimulationSuccess
+    SimulationError <--* IErrorWriter
+    IErrorWriter <|.. SpeedLimitViolatedWriter
+    IErrorWriter <|.. ForceLimitViolatedWriter
+    IErrorWriter <|.. ObjectMovedBackwardsWriter
+    IErrorWriter <|.. ObjectStoppedWriter
+```
