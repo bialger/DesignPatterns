@@ -312,11 +312,12 @@ classDiagram
     class IRoutePart {
         <<interface>>
         +getForce()* Force
+        +getLength()* Coordinate
         +getSpeedLimit()* LinearVelocity?
         +getWaitingTime()* Time
     }
     class RouteBuilder {
-        -IEnumerable~IRoutePart~ _segments
+        -List~IRoutePart~ _segments
         -Speed _endSpeedLimit
         +AddSegment(IRoutePart segment) RouteBuilder
         +setEndSpeedLimit(Speed endSpeedLimit) RouteBuilder
@@ -331,6 +332,7 @@ classDiagram
     }
     class BasicSegment {
         -readonly Coordinate _length
+        +getLength() Coordinate
         +getForce() Force
         +getSpeedLimit() LinearVelocity?
         +getWaitingTime() Time
@@ -338,6 +340,7 @@ classDiagram
     class ForceSegment {
         -readonly Coordinate _length
         -readonly Force _force
+        +getLength() Coordinate
         +getForce() Force
         +getSpeedLimit() LinearVelocity?
         +getWaitingTime() Time
@@ -345,6 +348,7 @@ classDiagram
     class Station {
         -readonly LinearVelocity _speedLimit
         -redonly Time _waitingTime
+        +getLength() Coordinate
         +getForce() Force
         +getSpeedLimit() LinearVelocity?
         +getWaitingTime() Time
@@ -381,20 +385,107 @@ classDiagram
         +getError() String
     }
 
+    IRoutePart <|.. BasicSegment
+    IRoutePart <|.. ForceSegment
+    IRoutePart <|.. Station
     IMovable <|.. Train
     IMovable <.. Route
     SimulationResult <.. Route
     Route <--* IRoutePart
     Route <.. RouteBuilder
     RouteBuilder <--* IRoutePart
-    IRoutePart <|.. BasicSegment
-    IRoutePart <|.. ForceSegment
-    IRoutePart <|.. Station
-    SimulationResult <|-- SimulationError
-    SimulationResult <|-- SimulationSuccess
     SimulationError <--* IErrorWriter
+    SimulationResult <|-- SimulationSuccess
+    SimulationResult <|-- SimulationError
     IErrorWriter <|.. SpeedLimitViolatedWriter
     IErrorWriter <|.. ForceLimitViolatedWriter
     IErrorWriter <|.. ObjectMovedBackwardsWriter
     IErrorWriter <|.. ObjectStoppedWriter
 ```
+
+#### Класс Route
+
+Класс Route представляет собой маршрут поездов и является основным классом подмодуля.
+Содержит обобщенную коллекцию участков маршрута и ограничение скорости в конце.
+Имеет метод симуляции, который проводит обобщенный двигающийся объект по маршруту с заданной точностью по времени.
+Возвращает результат в виде ResultType-а (класса SimulationSuccess или SimulationError).
+
+#### Класс RouteBuilder
+
+Класс RouteBuilder представляет собой Builder для маршрутов.
+Хранит в себе изменяемый список участков маршрута и ограничение скорости в конце.
+Имеет метод добавления участка маршрута, добавления ограничения скорости и создания маршрута.
+
+#### Класс IMovable
+
+Класс IMovable представляет собой интерфейс для объектов, которые могут двигаться по маршруту.
+Имеет метод попытки приложения силы, который должен поменять параметры объекта и вернуть успех или неудачу.
+Имеет метод получения скорости и перемещения за отведенное время.
+
+#### Класс Train
+
+Класс Train представляет собой поезд, который может двигаться по маршруту.
+Содержит материальную точку, которая представляет модель движения поезда, а также информацию о максимальной силе,
+которую можно приложить.
+Имеет метод попытки приложения силы, который должен поменять параметры объекта и вернуть успех или неудачу.
+Имеет метод получения скорости и перемещения за отведенное время.
+
+#### Класс IRoutePart
+
+Класс IRoutePart представляет собой интерфейс для участков маршрута.
+Имеет методы получения действующей силы, времени ожидания и лимита скорости (если он есть).
+
+#### Класс BasicSegment
+
+Класс BasicSegment представляет собой обычный участок маршрута.
+Характеризуется протяженностью, не имеет ограничения по скорости, имеет нулевое время ожидания и силу.
+
+#### Класс ForceSegment
+
+Класс ForceSegment представляет собой силовой участок маршрута.
+Характеризуется протяженностью и действующей силой, не имеет ограничения по скорости, имеет нулевое время ожидания.
+
+#### Класс Station
+
+Класс Station представляет собой станцию маршрута.
+Характеризуется лимитом скорости и временем ожидания, имеет нулевую силу и длину.
+
+#### Класс SimulationResult
+
+Класс SimulationResult представляет собой абстрактный результат симуляции.
+Должен быть спроектирован так, чтобы к нему нельзя было добавить наследников.
+
+#### Класс SimulationSuccess
+
+Класс SimulationSuccess представляет собой успешный результат симуляции.
+Хранит время прохождения маршрута, может возвращать его.
+
+#### Класс SimulationError
+
+Класс SimulationError представляет собой ошибочный результат симуляции.
+Хранит ошибку, которая была выдана, может возвращать ее.
+
+#### Класс IErrorWriter
+
+Класс IErrorWriter представляет собой интерфейс для передачи ошибок.
+Имеет метод, возвращающий строку с описанием.
+
+#### Класс SpeedLimitViolatedWriter
+
+Класс SpeedLimitViolatedWriter представляет ошибку превышения скорости.
+Содержит строку с описанием ошибки, может возвращать ее.
+
+#### Класс ForceLimitViolatedWriter
+
+Класс ForceLimitViolatedWriter представляет ошибку превышения максимальной силы, приложенной к поезду.
+Содержит строку с описанием ошибки, может возвращать ее.
+
+#### Класс ObjectMovedBackwardsWriter
+
+Класс ObjectMovedBackwardsWriter представляет ошибку перемещения объекта назад в процессе симуляции.
+Содержит строку с описанием ошибки, может возвращать ее.
+
+#### Класс ObjectStoppedWriter
+
+Класс ObjectStoppedWriter представляет ошибку остановки объекта в процессе симуляции.
+Содержит строку с описанием ошибки, может возвращать ее.
