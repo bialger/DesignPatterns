@@ -168,9 +168,9 @@ classDiagram
         +FromMinutes(double Value)$ Time
     }
 
-    MaterialPoint <--* Mass
-    MaterialPoint <--* LinearAcceleration
-    MaterialPoint <--* LinearVelocity
+    MaterialPoint *--> Mass
+    MaterialPoint *--> LinearAcceleration
+    MaterialPoint *--> LinearVelocity
     Time <.. LinearAcceleration
     Time <.. LinearVelocity
     Time <.. MaterialPoint
@@ -391,10 +391,10 @@ classDiagram
     IMovable <|.. Train
     IMovable <.. Route
     SimulationResult <.. Route
-    Route <--* IRoutePart
+    Route *--> IRoutePart
     Route <.. RouteBuilder
-    RouteBuilder <--* IRoutePart
-    SimulationError <--* IErrorWriter
+    RouteBuilder *--> IRoutePart
+    SimulationError *--> IErrorWriter
     SimulationResult <|-- SimulationSuccess
     SimulationResult <|-- SimulationError
     IErrorWriter <|.. SpeedLimitViolatedWriter
