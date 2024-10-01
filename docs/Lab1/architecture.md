@@ -66,6 +66,8 @@ classDiagram
         +ApplyForce(Force currentForce) void
         +DoElementaryMovement() Coordinate
         +getVelocity() LinearVelocity
+        +getAcceleration() LinearAcceleration
+        +getElementaryTime() Time
     }
     class Coordinate {
         -readonly double _value
@@ -190,7 +192,7 @@ classDiagram
 Передвигается по линейным законам с заданной точностью по времени, имеет массу и скорость.
 К материальной точке может быть приложена равнодействующая сила.
 Материальная точка имеет метод, возвращающий её перемещение за элементарный промежуток времени.
-Материальная точка содержит метод получения скорости.
+Материальная точка содержит метод получения скорости, ускорения и элементарного времени.
 
 #### Класс Coordinate
 
@@ -306,9 +308,11 @@ classDiagram
     }
     class IMovable {
         <<interface>>
-        +TryApplyForce(Force CurrentForce)* bool
+        +TryApplyForce(Force currentForce)* bool
         +DoElementaryMovement()* Coordinate
         +getVelocity()* LinearVelocity
+        +getAcceleration()* LinearAcceleration
+        +getElementaryTime()* Time
     }
     class IRoutePart {
         <<interface>>
@@ -327,6 +331,8 @@ classDiagram
         +TryApplyForce(Force currentForce) bool
         +DoElementaryMovement() Coordinate
         +getVelocity() LinearVelocity
+        +getAcceleration() LinearAcceleration
+        +getElementaryTime() Time
     }
     class BasicSegment {
         -readonly Coordinate _length
@@ -410,7 +416,7 @@ classDiagram
 
 Класс IMovable представляет собой интерфейс для объектов, которые могут двигаться по маршруту.
 Имеет метод попытки приложения силы, который должен поменять параметры объекта и вернуть успех или неудачу.
-Имеет метод получения скорости и элементарного пути.
+Имеет метод получения скорости, ускорения, элементарного времени и пути.
 
 #### Класс Train
 
@@ -418,7 +424,7 @@ classDiagram
 Содержит материальную точку, которая представляет модель движения поезда, а также информацию о максимальной силе,
 которую можно приложить.
 Имеет метод попытки приложения силы, который должен поменять параметры объекта и вернуть успех или неудачу.
-Имеет метод получения скорости и элементарного пути.
+Имеет метод получения скорости, ускорения, элементарного времени и пути.
 
 #### Класс IRoutePart
 
