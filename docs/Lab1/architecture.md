@@ -59,9 +59,9 @@ classDiagram
     direction TB
     class MaterialPointSimulator {
         -readonly Mass _objectMass
+        -readonly Time _simulationPrecision
         -LinearVelocity _velocity
         -LinearAcceleration _acceleration
-        -Time _simulationPrecision
         -UpdateVelocity() void
         +ApplyForce(Force currentForce) void
         +DoElementaryMovement() Coordinate
@@ -73,7 +73,7 @@ classDiagram
         +operator-(Coordinate other) Coordinate
         +operator<(Coordinate other) bool
         +operator==(Coordinate other) bool
-        +ScaleBy(double Multiplier) Coordinate
+        +ScaleBy(double multiplier) Coordinate
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
@@ -89,8 +89,8 @@ classDiagram
         +operator-(LinearVelocity other) LinearVelocity
         +operator<(LinearVelocity other) bool
         +operator==(LinearVelocity other) bool
-        +ScaleBy(double Multiplier) LinearVelocity
-        +MultiplyBy(Time TimeStep) Coordinate
+        +ScaleBy(double multiplier) LinearVelocity
+        +MultiplyBy(Time timeStep) Coordinate
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
@@ -106,8 +106,8 @@ classDiagram
         +operator-(LinearAcceleration other) LinearAcceleration
         +operator<(LinearAcceleration other) bool
         +operator==(LinearAcceleration other) bool
-        +ScaleBy(double Multiplier) LinearAcceleration
-        +MultiplyBy(Time TimeStep) LinearVelocity
+        +ScaleBy(double multiplier) LinearAcceleration
+        +MultiplyBy(Time timeStep) LinearVelocity
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
@@ -123,8 +123,8 @@ classDiagram
         +operator-(Force other) Force
         +operator<(Force other) bool
         +operator==(Force other) bool
-        +ScaleBy(double Multiplier) Force
-        +DivideBy(Mass other) LinearAcceleration
+        +ScaleBy(double multiplier) Force
+        +DivideBy(Mass objectMass) LinearAcceleration
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
@@ -140,7 +140,7 @@ classDiagram
         +operator-(Mass other) Mass
         +operator<(Mass other) bool
         +operator==(Mass other) bool
-        +ScaleBy(double Multiplier) Mass
+        +ScaleBy(double multiplier) Mass
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
@@ -156,7 +156,7 @@ classDiagram
         +operator-(Time other) Time
         +operator<(Time other) bool
         +operator==(Time other) bool
-        +ScaleBy(double Multiplier) Time
+        +ScaleBy(double multiplier) Time
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
