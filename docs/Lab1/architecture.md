@@ -57,138 +57,139 @@ title: Diagram of the module Physics
 }%%
 classDiagram
     direction TB
-    class MaterialPoint {
+    class MaterialPointSimulator {
         -readonly Mass _objectMass
         -LinearVelocity _velocity
         -LinearAcceleration _acceleration
-        -UpdateVelocity(Time TimeStep) void
-        +ApplyForce(Force CurrentForce) void
-        +GetDisplacementForTime(Time TimeStep) Coordinate
+        -Time _simulationPrecision
+        -UpdateVelocity() void
+        +ApplyForce(Force currentForce) void
+        +DoElementaryMovement() Coordinate
         +getVelocity() LinearVelocity
     }
     class Coordinate {
         -readonly double _value
-        +operator+(Coordinate Other) Coordinate
-        +operator-(Coordinate Other) Coordinate
-        +operator<(Coordinate Other) bool
-        +operator==(Coordinate Other) bool
+        +operator+(Coordinate other) Coordinate
+        +operator-(Coordinate other) Coordinate
+        +operator<(Coordinate other) bool
+        +operator==(Coordinate other) bool
         +ScaleBy(double Multiplier) Coordinate
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
         +ToSgsUnit() double
-        +FromSiUnit(double Value)$ Coordinate
-        +FromKilometersTonnsHours(double Value)$ Coordinate
-        +FromImperialUnit(double Value)$ Coordinate
-        +FromSgsUnit(double Value)$ Coordinate
+        +FromSiUnit(double value)$ Coordinate
+        +FromKilometersTonnsHours(double value)$ Coordinate
+        +FromImperialUnit(double value)$ Coordinate
+        +FromSgsUnit(double value)$ Coordinate
     }
     class LinearVelocity {
         -readonly double _value
-        +operator+(LinearVelocity Other) LinearVelocity
-        +operator-(LinearVelocity Other) LinearVelocity
-        +operator<(LinearVelocity Other) bool
-        +operator==(LinearVelocity Other) bool
+        +operator+(LinearVelocity other) LinearVelocity
+        +operator-(LinearVelocity other) LinearVelocity
+        +operator<(LinearVelocity other) bool
+        +operator==(LinearVelocity other) bool
         +ScaleBy(double Multiplier) LinearVelocity
         +MultiplyBy(Time TimeStep) Coordinate
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
         +ToSgsUnit() double
-        +FromSiUnit(double Value)$ LinearVelocity
-        +FromKilometersTonnsHours(double Value)$ LinearVelocity
-        +FromImperialUnit(double Value)$ LinearVelocity
-        +FromSgsUnit(double Value)$ LinearVelocity
+        +FromSiUnit(double value)$ LinearVelocity
+        +FromKilometersTonnsHours(double value)$ LinearVelocity
+        +FromImperialUnit(double value)$ LinearVelocity
+        +FromSgsUnit(double value)$ LinearVelocity
     }
     class LinearAcceleration {
         -readonly double _value
-        +operator+(LinearAcceleration Other) LinearAcceleration
-        +operator-(LinearAcceleration Other) LinearAcceleration
-        +operator<(LinearAcceleration Other) bool
-        +operator==(LinearAcceleration Other) bool
+        +operator+(LinearAcceleration other) LinearAcceleration
+        +operator-(LinearAcceleration other) LinearAcceleration
+        +operator<(LinearAcceleration other) bool
+        +operator==(LinearAcceleration other) bool
         +ScaleBy(double Multiplier) LinearAcceleration
         +MultiplyBy(Time TimeStep) LinearVelocity
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
         +ToSgsUnit() double
-        +FromSiUnit(double Value)$ LinearAcceleration
-        +FromKilometersTonnsHours(double Value)$ LinearAcceleration
-        +FromImperialUnit(double Value)$ LinearAcceleration
-        +FromSgsUnit(double Value)$ LinearAcceleration
+        +FromSiUnit(double value)$ LinearAcceleration
+        +FromKilometersTonnsHours(double value)$ LinearAcceleration
+        +FromImperialUnit(double value)$ LinearAcceleration
+        +FromSgsUnit(double value)$ LinearAcceleration
     }
     class Force {
         -readonly double _value
-        +operator+(Force Other) Force
-        +operator-(Force Other) Force
-        +operator<(Force Other) bool
-        +operator==(Force Other) bool
+        +operator+(Force other) Force
+        +operator-(Force other) Force
+        +operator<(Force other) bool
+        +operator==(Force other) bool
         +ScaleBy(double Multiplier) Force
-        +DivideBy(Mass Other) LinearAcceleration
+        +DivideBy(Mass other) LinearAcceleration
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
         +ToSgsUnit() double
-        +FromSiUnit(double Value)$ Force
-        +FromKilometersTonnsHours(double Value)$ Force
-        +FromImperialUnit(double Value)$ Force
-        +FromSgsUnit(double Value)$ Force
+        +FromSiUnit(double value)$ Force
+        +FromKilometersTonnsHours(double value)$ Force
+        +FromImperialUnit(double value)$ Force
+        +FromSgsUnit(double value)$ Force
     }
     class Mass {
         -readonly double _value
-        +operator+(Mass Other) Mass
-        +operator-(Mass Other) Mass
-        +operator<(Mass Other) bool
-        +operator==(Mass Other) bool
+        +operator+(Mass other) Mass
+        +operator-(Mass other) Mass
+        +operator<(Mass other) bool
+        +operator==(Mass other) bool
         +ScaleBy(double Multiplier) Mass
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
         +ToSgsUnit() double
-        +FromSiUnit(double Value)$ Mass
-        +FromKilometersTonnsHours(double Value)$ Mass
-        +FromImperialUnit(double Value)$ Mass
-        +FromSgsUnit(double Value)$ Mass
+        +FromSiUnit(double value)$ Mass
+        +FromKilometersTonnsHours(double value)$ Mass
+        +FromImperialUnit(double value)$ Mass
+        +FromSgsUnit(double value)$ Mass
     }
     class Time {
         -readonly double _value
-        +operator+(Time Other) Time
-        +operator-(Time Other) Time
-        +operator<(Time Other) bool
-        +operator==(Time Other) bool
+        +operator+(Time other) Time
+        +operator-(Time other) Time
+        +operator<(Time other) bool
+        +operator==(Time other) bool
         +ScaleBy(double Multiplier) Time
         +ToSiUnit() double
         +ToKilometersTonnsHours() double
         +ToImperialUnit() double
         +ToSgsUnit() double
         +ToMinutes() double
-        +FromSiUnit(double Value)$ Time
-        +FromKilometersTonnsHours(double Value)$ Time
-        +FromImperialUnit(double Value)$ Time
-        +FromSgsUnit(double Value)$ Time
-        +FromMinutes(double Value)$ Time
+        +FromSiUnit(double value)$ Time
+        +FromKilometersTonnsHours(double value)$ Time
+        +FromImperialUnit(double value)$ Time
+        +FromSgsUnit(double value)$ Time
+        +FromMinutes(double value)$ Time
     }
 
-    MaterialPoint *--> Mass
-    MaterialPoint *--> LinearAcceleration
-    MaterialPoint *--> LinearVelocity
+    LinearAcceleration <--* MaterialPointSimulator
+    LinearAcceleration <.. Force
     Time <.. LinearAcceleration
     Time <.. LinearVelocity
-    Time <.. MaterialPoint
-    Coordinate <.. MaterialPoint
+    Time <--* MaterialPointSimulator
     Coordinate <.. LinearVelocity
-    Force <.. MaterialPoint
+    Coordinate <.. MaterialPointSimulator
+    Force <.. MaterialPointSimulator
     Mass <.. Force
-    LinearAcceleration <.. Force
+    Mass <--* MaterialPointSimulator
     LinearVelocity <.. LinearAcceleration
+    LinearVelocity <--* MaterialPointSimulator
 ```
 
-#### Класс MaterialPoint
+#### Класс MaterialPointSimulator
 
-Данный класс представляет модель тела "Материальная точка", размер которого игнорируется.
+Данный класс представляет симулятор движения модели тела "Материальная точка", размер которого игнорируется.
 Основной класс подсистемы.
-Передвигается по линейным законам, имеет массу и скорость.
+Передвигается по линейным законам с заданной точностью по времени, имеет массу и скорость.
 К материальной точке может быть приложена равнодействующая сила.
-Материальная точка имеет метод, возвращающий её перемещение за указанный отрезок времени.
+Материальная точка имеет метод, возвращающий её перемещение за элементарный промежуток времени.
 Материальная точка содержит метод получения скорости.
 
 #### Класс Coordinate
@@ -301,20 +302,17 @@ classDiagram
     class Route {
         -readonly IEnumerable~IRoutePart~ _segments
         -readonly Speed _endSpeedLimit
-        +StartSimulation(IMovable movable, Time precision) SimulationResult
+        +StartSimulation(IMovable movable) SimulationResult
     }
     class IMovable {
         <<interface>>
         +TryApplyForce(Force CurrentForce)* bool
-        +GetDisplacementForTime(Time TimeStep)* Coordinate
+        +DoElementaryMovement()* Coordinate
         +getVelocity()* LinearVelocity
     }
     class IRoutePart {
         <<interface>>
-        +getForce()* Force
-        +getLength()* Coordinate
-        +getSpeedLimit()* LinearVelocity?
-        +getWaitingTime()* Time
+        +SimulatePart(IMovable movable)* SimulationResult
     }
     class RouteBuilder {
         -List~IRoutePart~ _segments
@@ -326,32 +324,23 @@ classDiagram
     class Train {
         -MaterialPoint _point
         -readonly Force _maxForce
-        +TryApplyForce(Force CurrentForce) bool
-        +GetDisplacementForTime(Time TimeStep) Coordinate
+        +TryApplyForce(Force currentForce) bool
+        +DoElementaryMovement() Coordinate
         +getVelocity() LinearVelocity
     }
     class BasicSegment {
         -readonly Coordinate _length
-        +getLength() Coordinate
-        +getForce() Force
-        +getSpeedLimit() LinearVelocity?
-        +getWaitingTime() Time
+        +SimulatePart(IMovable movable) SimulationResult
     }
     class ForceSegment {
         -readonly Coordinate _length
         -readonly Force _force
-        +getLength() Coordinate
-        +getForce() Force
-        +getSpeedLimit() LinearVelocity?
-        +getWaitingTime() Time
+        +SimulatePart(IMovable movable) SimulationResult
     }
     class Station {
         -readonly LinearVelocity _speedLimit
         -redonly Time _waitingTime
-        +getLength() Coordinate
-        +getForce() Force
-        +getSpeedLimit() LinearVelocity?
-        +getWaitingTime() Time
+        +SimulatePart(IMovable movable) SimulationResult
     }
     class SimulationResult {
         <<abstract>>
@@ -391,6 +380,7 @@ classDiagram
     IMovable <|.. Train
     IMovable <.. Route
     SimulationResult <.. Route
+    SimulationResult <.. IRoutePart
     Route *--> IRoutePart
     Route <.. RouteBuilder
     RouteBuilder *--> IRoutePart
@@ -407,7 +397,7 @@ classDiagram
 
 Класс Route представляет собой маршрут поездов и является основным классом подмодуля.
 Содержит обобщенную коллекцию участков маршрута и ограничение скорости в конце.
-Имеет метод симуляции, который проводит обобщенный двигающийся объект по маршруту с заданной точностью по времени.
+Имеет метод симуляции, который проводит обобщенный двигающийся объект по маршруту.
 Возвращает результат в виде ResultType-а (класса SimulationSuccess или SimulationError).
 
 #### Класс RouteBuilder
@@ -420,7 +410,7 @@ classDiagram
 
 Класс IMovable представляет собой интерфейс для объектов, которые могут двигаться по маршруту.
 Имеет метод попытки приложения силы, который должен поменять параметры объекта и вернуть успех или неудачу.
-Имеет метод получения скорости и перемещения за отведенное время.
+Имеет метод получения скорости и элементарного пути.
 
 #### Класс Train
 
@@ -428,27 +418,27 @@ classDiagram
 Содержит материальную точку, которая представляет модель движения поезда, а также информацию о максимальной силе,
 которую можно приложить.
 Имеет метод попытки приложения силы, который должен поменять параметры объекта и вернуть успех или неудачу.
-Имеет метод получения скорости и перемещения за отведенное время.
+Имеет метод получения скорости и элементарного пути.
 
 #### Класс IRoutePart
 
 Класс IRoutePart представляет собой интерфейс для участков маршрута.
-Имеет методы получения действующей силы, времени ожидания и лимита скорости (если он есть).
+Имеет метод прохождения обобщенным движущимся объектом с результатом вида SimulationResult.
 
 #### Класс BasicSegment
 
 Класс BasicSegment представляет собой обычный участок маршрута.
-Характеризуется протяженностью, не имеет ограничения по скорости, имеет нулевое время ожидания и силу.
+Характеризуется протяженностью.
 
 #### Класс ForceSegment
 
 Класс ForceSegment представляет собой силовой участок маршрута.
-Характеризуется протяженностью и действующей силой, не имеет ограничения по скорости, имеет нулевое время ожидания.
+Характеризуется протяженностью и действующей силой.
 
 #### Класс Station
 
 Класс Station представляет собой станцию маршрута.
-Характеризуется лимитом скорости и временем ожидания, имеет нулевую силу и длину.
+Характеризуется лимитом скорости и временем ожидания.
 
 #### Класс SimulationResult
 
