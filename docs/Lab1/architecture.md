@@ -384,6 +384,7 @@ classDiagram
     IRoutePart <|.. ForceSegment
     IRoutePart <|.. Station
     IMovable <|.. Train
+    IMovable <.. IRoutePart
     IMovable <.. Route
     SimulationResult <.. Route
     SimulationResult <.. IRoutePart
