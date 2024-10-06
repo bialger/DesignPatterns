@@ -318,13 +318,6 @@ classDiagram
         <<interface>>
         +SimulatePart(IMovable movable)* SimulationResult
     }
-    class RouteBuilder {
-        -List~IRoutePart~ _segments
-        -Speed _endSpeedLimit
-        +AddSegment(IRoutePart segment) RouteBuilder
-        +setEndSpeedLimit(Speed endSpeedLimit) RouteBuilder
-        +Build() Route
-    }
     class Train {
         -MaterialPoint _point
         -readonly Force _maxForce
@@ -388,9 +381,7 @@ classDiagram
     IMovable <.. Route
     SimulationResult <.. Route
     SimulationResult <.. IRoutePart
-    Route *--> IRoutePart
-    Route <.. RouteBuilder
-    RouteBuilder *--> IRoutePart
+    Route o--> IRoutePart
     SimulationError *--> IErrorWriter
     SimulationResult <|-- SimulationSuccess
     SimulationResult <|-- SimulationError
@@ -403,15 +394,10 @@ classDiagram
 #### Класс Route
 
 Класс Route представляет собой маршрут поездов и является основным классом подмодуля.
-Содержит обобщенную коллекцию участков маршрута и ограничение скорости в конце.
-Имеет метод симуляции, который проводит обобщенный двигающийся объект по маршруту.
+Содержит ссылку на обобщенную коллекцию участков маршрута и ограничение скорости в конце.
+Имеет метод симуляции, который проводит обобщенный двигающийся объект по каждому из участков маршрута и 
+проверяет конечную скорость.
 Возвращает результат в виде ResultType-а (класса SimulationSuccess или SimulationError).
-
-#### Класс RouteBuilder
-
-Класс RouteBuilder представляет собой Builder для маршрутов.
-Хранит в себе изменяемый список участков маршрута и ограничение скорости в конце.
-Имеет метод добавления участка маршрута, добавления ограничения скорости и создания маршрута.
 
 #### Класс IMovable
 
