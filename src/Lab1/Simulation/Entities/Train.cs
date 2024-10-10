@@ -5,18 +5,18 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 
 public class Train : IMovable
 {
-    private readonly Velocity _speedLimit;
+    private readonly Force _forceLimit;
     private readonly MaterialPointSimulator _point;
 
-    public Train(Mass mass, Velocity speedLimit, Time simulationPrecision)
+    public Train(Mass mass, Force forceLimit, Time simulationPrecision)
     {
         _point = new MaterialPointSimulator(mass, simulationPrecision);
-        _speedLimit = speedLimit;
+        _forceLimit = forceLimit;
     }
 
     public bool TryApplyForce(Force force)
     {
-        if (_point.GetPointVelocity() > _speedLimit)
+        if (force > _forceLimit)
         {
             return false;
         }
