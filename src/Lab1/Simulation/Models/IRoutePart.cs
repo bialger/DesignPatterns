@@ -5,5 +5,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Models;
 
 public interface IRoutePart
 {
-    public SimulationResult SimulatePart(IMovable movable);
+    SimulationResult SimulatePart(IMovable movable);
 }
