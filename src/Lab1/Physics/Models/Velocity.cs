@@ -11,6 +11,8 @@ public class Velocity
     private const double SgsUnitMultiplier = 0.01;
     private readonly double _value;
 
+    public static Velocity Zero => new(0);
+
     private Velocity(double value)
     {
         _value = value;

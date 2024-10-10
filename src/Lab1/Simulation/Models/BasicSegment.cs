@@ -15,20 +15,20 @@ public class BasicSegment : IRoutePart
 
     public SimulationResult SimulatePart(IMovable movable)
     {
-        var currentPosition = Coordinate.FromSgsUnit(0);
-        var currentTime = Time.FromSgsUnit(0);
+        Coordinate currentPosition = Coordinate.Zero;
+        Time currentTime = Time.Zero;
 
         while (currentPosition < _length)
         {
             Coordinate deltaPosition = movable.DoElementaryMovement();
 
-            if (deltaPosition == Coordinate.FromSgsUnit(0))
+            if (deltaPosition == Coordinate.Zero)
             {
                 IErrorWriter writer = new ObjectStoppedWriter("Object stopped on basic segment");
                 return new SimulationResult.SimulationFailure(writer);
             }
 
-            if (deltaPosition < Coordinate.FromSgsUnit(0))
+            if (deltaPosition < Coordinate.Zero)
             {
                 IErrorWriter writer = new ObjectMovedBackwardsWriter("Object moved backwards on basic segment");
                 return new SimulationResult.SimulationFailure(writer);

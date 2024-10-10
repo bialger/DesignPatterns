@@ -11,6 +11,8 @@ public class Acceleration
     private const double SgsUnitMultiplier = 0.01;
     private readonly double _value;
 
+    public static Acceleration Zero => new(0);
+
     private Acceleration(double value)
     {
         _value = value;

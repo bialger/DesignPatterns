@@ -16,8 +16,8 @@ public class MaterialPointSimulator
     {
         _mass = mass;
         SimulationPrecision = simulationPrecision;
-        PointVelocity = Velocity.FromSiUnit(0);
-        PointAcceleration = Acceleration.FromSiUnit(0);
+        PointVelocity = Velocity.Zero;
+        PointAcceleration = Acceleration.Zero;
     }
 
     public void ApplyForce(Force force)

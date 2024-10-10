@@ -11,6 +11,8 @@ public class Mass
     private const double SgsUnitMultiplier = 0.001;
     private readonly double _value;
 
+    public static Mass Zero => new(0);
+
     private Mass(double value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value);

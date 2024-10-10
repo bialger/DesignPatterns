@@ -11,6 +11,8 @@ public class Force
     private const double SgsUnitMultiplier = 0.00001;
     private readonly double _value;
 
+    public static Force Zero => new Force(0);
+
     private Force(double value)
     {
         _value = value;

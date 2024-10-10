@@ -17,7 +17,7 @@ public class Route
 
     public SimulationResult Simulate(IMovable movable)
     {
-        var simulationTime = Time.FromSgsUnit(0);
+        Time simulationTime = Time.Zero;
 
         foreach (IRoutePart part in _parts)
         {

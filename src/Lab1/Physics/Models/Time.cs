@@ -12,6 +12,8 @@ public class Time
     private const double MinutesMultiplier = 60;
     private readonly double _value;
 
+    public static Time Zero => new(0);
+
     private Time(double value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value);
