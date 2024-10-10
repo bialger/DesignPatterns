@@ -5,7 +5,8 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Physics.Entities;
 public class MaterialPointSimulator
 {
     private readonly Mass _mass;
-    private readonly Time _simulationPrecision;
+
+    public Time SimulationPrecision { get; }
 
     private Velocity PointVelocity { get; set; }
 
@@ -14,7 +15,7 @@ public class MaterialPointSimulator
     public MaterialPointSimulator(Mass mass, Time simulationPrecision)
     {
         _mass = mass;
-        _simulationPrecision = simulationPrecision;
+        SimulationPrecision = simulationPrecision;
         PointVelocity = Velocity.FromSiUnit(0);
         PointAcceleration = Acceleration.FromSiUnit(0);
     }
@@ -27,11 +28,21 @@ public class MaterialPointSimulator
     public Coordinate DoElementaryMovement()
     {
         UpdatePointVelocity();
-        return PointVelocity.MultiplyBy(_simulationPrecision);
+        return PointVelocity.MultiplyBy(SimulationPrecision);
+    }
+
+    public Velocity GetPointVelocity()
+    {
+        return PointVelocity;
+    }
+
+    public Acceleration GetPointAcceleration()
+    {
+        return PointAcceleration;
     }
 
     private void UpdatePointVelocity()
     {
-        PointVelocity += PointAcceleration.MultiplyBy(_simulationPrecision);
+        PointVelocity += PointAcceleration.MultiplyBy(SimulationPrecision);
     }
 }
