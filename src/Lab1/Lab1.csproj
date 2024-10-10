@@ -6,7 +6,6 @@
 
     <ItemGroup>
       <Folder Include="Physics\Services\" />
-      <Folder Include="Simulation\Models\" />
     </ItemGroup>
 
 </Project>
