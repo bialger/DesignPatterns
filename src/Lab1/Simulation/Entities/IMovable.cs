@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 
-public interface ITrain
+public interface IMovable
 {
     public bool TryApplyForce(Force force);
 

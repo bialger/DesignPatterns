@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
 
 namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 
-public class Train : ITrain
+public class Train : IMovable
 {
     private readonly Velocity _speedLimit;
     private readonly MaterialPointSimulator _point;
