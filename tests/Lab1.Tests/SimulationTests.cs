@@ -179,6 +179,27 @@ public class SimulationTests
         Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is ObjectStoppedWriter);
     }
 
+    [Theory]
+    [MemberData(nameof(DataEighth))]
+    public void Simulate_ShouldFail_ForceSegmentsAccelerateThenDecelerate(
+        Train train,
+        ForceSegment firstForce,
+        ForceSegment secondForce,
+        Velocity routeLimit)
+    {
+        var parts = new List<IRoutePart>
+        {
+            firstForce,
+            secondForce,
+        };
+        var route = new Route(parts, routeLimit);
+
+        SimulationResult result = route.Simulate(train);
+
+        Assert.True(result is SimulationResult.SimulationFailure);
+        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is ObjectStoppedWriter);
+    }
+
     public static IEnumerable<object[]> DataFirst =>
     [
         [
@@ -308,6 +329,34 @@ public class SimulationTests
             new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(0.001)),
             new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             Velocity.FromSiUnit(141.42),
+        ],
+    ];
+
+    public static IEnumerable<object[]> DataEighth =>
+    [
+        [
+            new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(-2e5)),
+            Velocity.FromSiUnit(100),
+        ],
+        [
+            new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(0.01)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(-2e5)),
+            Velocity.FromSiUnit(100),
+        ],
+        [
+            new Train(Mass.FromKilometersTonsHours(100), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
+            new ForceSegment(Coordinate.FromSiUnit(5000), Force.FromSiUnit(1e7)),
+            new ForceSegment(Coordinate.FromSiUnit(5000), Force.FromSiUnit(-2e7)),
+            Velocity.FromSiUnit(100),
+        ],
+        [
+            new Train(Mass.FromKilometersTonsHours(100), Force.FromSiUnit(1e9), Time.FromSiUnit(0.01)),
+            new ForceSegment(Coordinate.FromSiUnit(5000), Force.FromSiUnit(1e7)),
+            new ForceSegment(Coordinate.FromSiUnit(5000), Force.FromSiUnit(-2e7)),
+            Velocity.FromSiUnit(100),
         ],
     ];
 }
