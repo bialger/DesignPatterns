@@ -46,6 +46,7 @@ public class ForceSegment : IRoutePart
             currentTime += movable.GetElementaryTime();
         }
 
+        movable.TryApplyForce(Force.Zero);
         return new SimulationResult.SimulationSuccess(currentTime);
     }
 }
