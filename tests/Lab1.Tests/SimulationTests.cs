@@ -25,6 +25,23 @@ public class SimulationTests
         Assert.Equal(wholeTime, ((SimulationResult.SimulationSuccess)result).SimulationTime);
     }
 
+    [Theory]
+    [MemberData(nameof(DataSecond))]
+    public void Simulate_ShouldFail_PowerSegmentMoreThanPermittedSpeedThenBasicSegment(Train train, ForceSegment segmentForce, BasicSegment segmentBasic, Velocity routeLimit)
+    {
+        var parts = new List<IRoutePart>
+        {
+            segmentForce,
+            segmentBasic,
+        };
+        var route = new Route(parts, routeLimit);
+
+        SimulationResult result = route.Simulate(train);
+
+        Assert.True(result is SimulationResult.SimulationFailure);
+        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is SpeedLimitViolatedWriter);
+    }
+
     public static IEnumerable<object[]> DataFirst =>
         [
             [new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
@@ -36,4 +53,16 @@ public class SimulationTests
                 new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
                 Velocity.FromSiUnit(141.421), Time.FromSiUnit(721.256)],
         ];
+
+    public static IEnumerable<object[]> DataSecond =>
+    [
+        [new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            Velocity.FromSiUnit(100)],
+        [new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(0.001)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            Velocity.FromSiUnit(141.42)],
+    ];
 }
