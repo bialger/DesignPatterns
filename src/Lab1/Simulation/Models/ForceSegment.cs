@@ -19,7 +19,7 @@ public class ForceSegment : IRoutePart
     {
         if (!movable.TryApplyForce(_force))
         {
-            IErrorWriter writer = new ForceLimitViolatedWriter("Force limit violated");
+            IErrorWriter writer = new ForceLimitViolatedWriter("Force limit violated: " + _force.ToString() + " is too much");
             return new SimulationResult.SimulationFailure(writer);
         }
 
