@@ -54,19 +54,21 @@ public class SimulationTests
     [Theory]
     [MemberData(nameof(DataThird))]
     public void
-        Simulate_ShouldSucceed_PowerSegmentUpToPermittedStationSpeedThenStationThenBasicSegment(
+        Simulate_ShouldSucceed_PowerSegmentUpToPermittedStationSpeedThenBasicSegmentThenStationThenBasicSegment(
             Train train,
             ForceSegment segmentForce,
-            Station station,
             BasicSegment segmentBasic,
+            Station station,
+            BasicSegment secondSegment,
             Velocity routeLimit,
             Time wholeTime)
     {
         var parts = new List<IRoutePart>
         {
             segmentForce,
-            station,
             segmentBasic,
+            station,
+            secondSegment,
         };
         var route = new Route(parts, routeLimit);
 
@@ -79,7 +81,31 @@ public class SimulationTests
     [Theory]
     [MemberData(nameof(DataFourth))]
     public void
-        Simulate_ShouldFail_PowerSegmentMoreThanPermittedStationSpeedThenBasicSegmentThenStationThenBasicSegment(
+        Simulate_ShouldFail_PowerSegmentMoreThanPermittedStationSpeedThenStationThenBasicSegment(
+            Train train,
+            ForceSegment segmentForce,
+            Station station,
+            BasicSegment secondBasic,
+            Velocity routeLimit)
+    {
+        var parts = new List<IRoutePart>
+        {
+            segmentForce,
+            station,
+            secondBasic,
+        };
+        var route = new Route(parts, routeLimit);
+
+        SimulationResult result = route.Simulate(train);
+
+        Assert.True(result is SimulationResult.SimulationFailure);
+        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is SpeedLimitViolatedWriter);
+    }
+
+    [Theory]
+    [MemberData(nameof(DataFifth))]
+    public void
+        Simulate_ShouldFail_PowerSegmentMoreThanPermittedRouteSpeedNotStationThenBasicSegmentThenStationThenBasicSegment(
             Train train,
             ForceSegment segmentForce,
             BasicSegment segmentBasic,
@@ -139,16 +165,18 @@ public class SimulationTests
         [
             new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
             new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             new Station(Velocity.FromKilometersTonsHours(504), Time.FromMinutes(10)),
             new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
-            Velocity.FromSiUnit(140), Time.FromSiUnit(1329),
+            Velocity.FromSiUnit(140), Time.FromSiUnit(2044),
         ],
         [
             new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(0.001)),
             new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             new Station(Velocity.FromSiUnit(200), Time.FromMinutes(10)),
             new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
-            Velocity.FromSiUnit(141.421), Time.FromSiUnit(1321.256),
+            Velocity.FromSiUnit(141.421), Time.FromSiUnit(2028.37),
         ],
     ];
 
@@ -157,7 +185,6 @@ public class SimulationTests
         [
             new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
             new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
-            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             new Station(Velocity.FromKilometersTonsHours(300), Time.FromMinutes(10)),
             new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             Velocity.FromSiUnit(140),
@@ -165,10 +192,29 @@ public class SimulationTests
         [
             new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(0.001)),
             new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
-            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             new Station(Velocity.FromSiUnit(141), Time.FromMinutes(10)),
             new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             Velocity.FromSiUnit(141.421),
+        ],
+    ];
+
+    public static IEnumerable<object[]> DataFifth =>
+    [
+        [
+            new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            new Station(Velocity.FromKilometersTonsHours(504), Time.FromMinutes(10)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            Velocity.FromSiUnit(100),
+        ],
+        [
+            new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(0.001)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            new Station(Velocity.FromSiUnit(141.421), Time.FromMinutes(10)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            Velocity.FromSiUnit(141.42),
         ],
     ];
 }
