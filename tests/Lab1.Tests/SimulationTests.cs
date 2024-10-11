@@ -3,11 +3,19 @@ using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Models;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Services;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Lab1.Tests;
 
 public class SimulationTests
 {
+    private readonly ITestOutputHelper _testOutputHelper;
+
+    public SimulationTests(ITestOutputHelper testOutputHelper)
+    {
+        _testOutputHelper = testOutputHelper;
+    }
+
     [Theory]
     [MemberData(nameof(DataFirst))]
     public void Simulate_ShouldSucceed_PowerSegmentUpToPermittedSpeedThenBasicSegment(
@@ -128,6 +136,46 @@ public class SimulationTests
         Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is SpeedLimitViolatedWriter);
     }
 
+    [Theory]
+    [MemberData(nameof(DataSixth))]
+    public void
+        Simulate_ShouldSucceed_MultipleAccelerationsAndDecelerations(
+            Train train,
+            ForceSegment accelerateFirst,
+            BasicSegment firstBasic,
+            ForceSegment decelerateFirst,
+            Station station,
+            BasicSegment secondBasic,
+            ForceSegment accelerateSecond,
+            BasicSegment thirdBasic,
+            ForceSegment decelerateSecond,
+            Velocity routeLimit,
+            Time wholeTime)
+    {
+        var parts = new List<IRoutePart>
+        {
+            accelerateFirst,
+            firstBasic,
+            decelerateFirst,
+            station,
+            secondBasic,
+            accelerateSecond,
+            thirdBasic,
+            decelerateSecond,
+        };
+        var route = new Route(parts, routeLimit);
+
+        SimulationResult result = route.Simulate(train);
+
+        if (result is SimulationResult.SimulationFailure failure)
+        {
+            _testOutputHelper.WriteLine(failure.ErrorWriter.GetErrorMessage());
+        }
+
+        Assert.True(result is SimulationResult.SimulationSuccess);
+        Assert.Equal(wholeTime, ((SimulationResult.SimulationSuccess)result).SimulationTime);
+    }
+
     public static IEnumerable<object[]> DataFirst =>
     [
         [
@@ -215,6 +263,34 @@ public class SimulationTests
             new Station(Velocity.FromSiUnit(141.421), Time.FromMinutes(10)),
             new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
             Velocity.FromSiUnit(141.42),
+        ],
+    ];
+
+    public static IEnumerable<object[]> DataSixth =>
+    [
+        [
+            new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(1)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            new ForceSegment(Coordinate.FromSiUnit(1500), Force.FromSiUnit(-5e4)),
+            new Station(Velocity.FromImperialUnit(145.41), Time.FromMinutes(15)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(10)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(500)),
+            new ForceSegment(Coordinate.FromSiUnit(500), Force.FromSiUnit(-1e5)),
+            Velocity.FromImperialUnit(257.25), Time.FromSiUnit(5037),
+        ],
+        [
+            new Train(Mass.FromKilometersTonsHours(10), Force.FromSiUnit(1e9), Time.FromSiUnit(0.01)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(100)),
+            new ForceSegment(Coordinate.FromSiUnit(1500), Force.FromSiUnit(-5e4)),
+            new Station(Velocity.FromSiUnit(70.6), Time.FromMinutes(15)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(10)),
+            new ForceSegment(Coordinate.FromSiUnit(1000), Force.FromSiUnit(1e5)),
+            new BasicSegment(Coordinate.FromKilometersTonsHours(500)),
+            new ForceSegment(Coordinate.FromSiUnit(500), Force.FromSiUnit(-1e5)),
+            Velocity.FromSiUnit(122.4), Time.FromSiUnit(4952.05),
         ],
     ];
 }
