@@ -16,7 +16,7 @@ public class Train : IMovable
 
     public bool TryApplyForce(Force force)
     {
-        if (force > _forceLimit)
+        if (force > _forceLimit || force < Force.Zero - _forceLimit)
         {
             return false;
         }
