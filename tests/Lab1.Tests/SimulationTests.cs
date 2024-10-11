@@ -1,7 +1,6 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Models;
-using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Services;
 using Xunit;
 
 namespace Lab1.Tests;

@@ -1,6 +1,6 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
 
-namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Services;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Models;
 
 public abstract record SimulationResult
 {

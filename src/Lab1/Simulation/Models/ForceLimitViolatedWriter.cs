@@ -1,4 +1,4 @@
-﻿namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Services;
+﻿namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Models;
 
 public class ForceLimitViolatedWriter : IErrorWriter
 {

@@ -1,8 +1,7 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
-using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
-using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Services;
+using Itmo.ObjectOrientedProgramming.Lab1.Simulation.Models;
 
-namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Models;
+namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 
 public class BasicSegment : IRoutePart
 {
