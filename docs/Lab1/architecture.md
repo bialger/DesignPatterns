@@ -59,15 +59,15 @@ classDiagram
     direction TB
     class MaterialPointSimulator {
         -readonly Mass _objectMass
-        -readonly Time _simulationPrecision
+        +Time SimulationPrecision
         -LinearVelocity _velocity
         -LinearAcceleration _acceleration
         -UpdateVelocity() void
-        +ApplyForce(Force currentForce) void
+        +ApplyForce(Force force) void
         +DoElementaryMovement() Coordinate
-        +getVelocity() LinearVelocity
-        +getAcceleration() LinearAcceleration
-        +getElementaryTime() Time
+        +GetVelocity() LinearVelocity
+        +GetAcceleration() LinearAcceleration
+        +GetElementaryTime() Time
     }
     class Coordinate {
         -readonly double _value
@@ -302,7 +302,7 @@ title: Diagram of the module Simulation
 classDiagram
     direction TB
     class Route {
-        -readonly IEnumerable~IRoutePart~ _segments
+        -readonly IEnumerable~IRoutePart~ _parts
         -readonly Speed _endSpeedLimit
         +StartSimulation(IMovable movable) SimulationResult
     }
@@ -310,22 +310,22 @@ classDiagram
         <<interface>>
         +TryApplyForce(Force currentForce)* bool
         +DoElementaryMovement()* Coordinate
-        +getVelocity()* LinearVelocity
-        +getAcceleration()* LinearAcceleration
-        +getElementaryTime()* Time
+        +GetVelocity()* LinearVelocity
+        +GetAcceleration()* LinearAcceleration
+        +GetElementaryTime()* Time
     }
     class IRoutePart {
         <<interface>>
         +SimulatePart(IMovable movable)* SimulationResult
     }
     class Train {
-        -MaterialPoint _point
-        -readonly Force _maxForce
-        +TryApplyForce(Force currentForce) bool
+        -readonly MaterialPoint _point
+        -readonly Force _forceLimit
+        +TryApplyForce(Force force) bool
         +DoElementaryMovement() Coordinate
-        +getVelocity() LinearVelocity
-        +getAcceleration() LinearAcceleration
-        +getElementaryTime() Time
+        +GetVelocity() LinearVelocity
+        +GetAcceleration() LinearAcceleration
+        +GetElementaryTime() Time
     }
     class BasicSegment {
         -readonly Coordinate _length
@@ -338,7 +338,7 @@ classDiagram
     }
     class Station {
         -readonly LinearVelocity _speedLimit
-        -redonly Time _waitingTime
+        -readonly Time _waitingTime
         +SimulatePart(IMovable movable) SimulationResult
     }
     class SimulationResult {
@@ -346,31 +346,29 @@ classDiagram
     }
     class IErrorWriter {
         <<interface>>
-        +getError()* String
+        +GetErrorMessage()* String
     }
     class SimulationSuccess {
-        +readonly Time simulationTime
-        +getSimulationTime() Time
+        +Time SimulationTime
     }
     class SimulationError {
-        +readonly IErrorWriter errorWriter
-        +getErrorWriter() IErrorWriter
+        +IErrorWriter ErrorWriter
     }
     class SpeedLimitViolatedWriter {
-        +readonly String message
-        +getError() String
+        -readonly String _errorMessage
+        +GetErrorMessage() String
     }
     class ForceLimitViolatedWriter {
-        +readonly String message
-        +getError() String
+        -readonly String _errorMessage
+        +GetErrorMessage() String
     }
     class ObjectMovedBackwardsWriter {
-        +readonly String message
-        +getError() String
+        -readonly String _errorMessage
+        +GetErrorMessage() String
     }
     class ObjectStoppedWriter {
-        +readonly String message
-        +getError() String
+        -readonly String _errorMessage
+        +GetErrorMessage() String
     }
 
     IRoutePart <|.. BasicSegment
@@ -395,7 +393,7 @@ classDiagram
 
 Класс Route представляет собой маршрут поездов и является основным классом подмодуля.
 Содержит ссылку на обобщенную коллекцию участков маршрута и ограничение скорости в конце.
-Имеет метод симуляции, который проводит обобщенный двигающийся объект по каждому из участков маршрута и 
+Имеет метод симуляции, который проводит обобщенный двигающийся объект по каждому из участков маршрута и
 проверяет конечную скорость.
 Возвращает результат в виде ResultType-а (класса SimulationSuccess или SimulationError).
 
