@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
 
 public class Coordinate
 {
-    private const double Tolerance = 1e-4;
+    private const double Tolerance = 1e-12;
     private const double SiUnitMultiplier = 1;
     private const double KilometersTonsHoursMultiplier = 1000;
     private const double ImperialUnitMultiplier = 1609.344;

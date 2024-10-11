@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
 
 public class Velocity
 {
-    private const double Tolerance = 1e-4;
+    private const double Tolerance = 1e-8;
     private const double SiUnitMultiplier = 1;
     private const double KilometersTonsHoursMultiplier = 0.2777777778;
     private const double ImperialUnitMultiplier = 0.44704;
