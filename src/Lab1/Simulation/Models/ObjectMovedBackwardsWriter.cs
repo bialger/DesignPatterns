@@ -2,10 +2,5 @@
 
 public class ObjectMovedBackwardsWriter : IErrorWriter
 {
-    public string ErrorMessage { get; }
-
-    public ObjectMovedBackwardsWriter(string errorMessage)
-    {
-        ErrorMessage = errorMessage;
-    }
+    public string ErrorMessage => "Object moved backwards.";
 }

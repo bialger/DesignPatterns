@@ -23,13 +23,13 @@ public class BasicSegment : IRoutePart
 
             if (deltaPosition == Coordinate.Zero)
             {
-                IErrorWriter writer = new ObjectStoppedWriter("Object stopped on basic segment");
+                IErrorWriter writer = new ObjectStoppedWriter();
                 return new SimulationResult.SimulationFailure(writer);
             }
 
             if (deltaPosition < Coordinate.Zero)
             {
-                IErrorWriter writer = new ObjectMovedBackwardsWriter("Object moved backwards on basic segment");
+                IErrorWriter writer = new ObjectMovedBackwardsWriter();
                 return new SimulationResult.SimulationFailure(writer);
             }
 

@@ -34,7 +34,7 @@ public class Route
 
         if (movable.ObjectVelocity > _endSpeedLimit)
         {
-            IErrorWriter writer = new SpeedLimitViolatedWriter("Speed limit violated on route: " + movable.ObjectVelocity + " is more than " + _endSpeedLimit);
+            IErrorWriter writer = new SpeedLimitViolatedWriter(movable.ObjectVelocity, _endSpeedLimit);
             return new SimulationResult.SimulationFailure(writer);
         }
 

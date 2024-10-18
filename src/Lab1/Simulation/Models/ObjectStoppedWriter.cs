@@ -2,10 +2,5 @@
 
 public class ObjectStoppedWriter : IErrorWriter
 {
-    public string ErrorMessage { get; }
-
-    public ObjectStoppedWriter(string errorMessage)
-    {
-        ErrorMessage = errorMessage;
-    }
+    public string ErrorMessage => "Object stopped at the middle of the route.";
 }
