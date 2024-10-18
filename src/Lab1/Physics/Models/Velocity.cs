@@ -8,7 +8,6 @@ public class Velocity
     private const double SiUnitMultiplier = 1;
     private const double KilometersTonsHoursMultiplier = 0.2777777778;
     private const double ImperialUnitMultiplier = 0.44704;
-    private const double SgsUnitMultiplier = 0.01;
     private readonly double _value;
 
     public static Velocity Zero => new(0);
@@ -31,11 +30,6 @@ public class Velocity
     public static Velocity FromImperialUnit(double value)
     {
         return new Velocity(value * ImperialUnitMultiplier);
-    }
-
-    public static Velocity FromSgsUnit(double value)
-    {
-        return new Velocity(value * SgsUnitMultiplier);
     }
 
     public static Velocity operator +(Velocity left, Velocity right)
@@ -79,11 +73,6 @@ public class Velocity
     public double ToImperialUnit()
     {
         return _value / ImperialUnitMultiplier;
-    }
-
-    public double ToSgsUnit()
-    {
-        return _value / SgsUnitMultiplier;
     }
 
     public override string ToString()

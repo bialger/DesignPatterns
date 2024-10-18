@@ -6,9 +6,6 @@ public class Force
 {
     private const double Tolerance = 1e-4;
     private const double SiUnitMultiplier = 1;
-    private const double KilometersTonsHoursMultiplier = 0.07716049383;
-    private const double ImperialUnitMultiplier = 0.00005632604;
-    private const double SgsUnitMultiplier = 0.00001;
     private readonly double _value;
 
     public static Force Zero => new Force(0);
@@ -21,21 +18,6 @@ public class Force
     public static Force FromSiUnit(double value)
     {
         return new Force(value * SiUnitMultiplier);
-    }
-
-    public static Force FromKilometersTonsHours(double value)
-    {
-        return new Force(value * KilometersTonsHoursMultiplier);
-    }
-
-    public static Force FromImperialUnit(double value)
-    {
-        return new Force(value * ImperialUnitMultiplier);
-    }
-
-    public static Force FromSgsUnit(double value)
-    {
-        return new Force(value * SgsUnitMultiplier);
     }
 
     public static Force operator +(Force a, Force b)
@@ -69,21 +51,6 @@ public class Force
     public double ToSiUnit()
     {
         return _value / SiUnitMultiplier;
-    }
-
-    public double ToKilometersTonsHours()
-    {
-        return _value / KilometersTonsHoursMultiplier;
-    }
-
-    public double ToImperialUnit()
-    {
-        return _value / ImperialUnitMultiplier;
-    }
-
-    public double ToSgsUnit()
-    {
-        return _value / SgsUnitMultiplier;
     }
 
     public override string ToString()

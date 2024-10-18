@@ -8,7 +8,6 @@ public class Mass
     private const double SiUnitMultiplier = 1;
     private const double KilometersTonsHoursMultiplier = 1000;
     private const double ImperialUnitMultiplier = 0.453592;
-    private const double SgsUnitMultiplier = 0.001;
     private readonly double _value;
 
     public static Mass Zero => new(0);
@@ -32,11 +31,6 @@ public class Mass
     public static Mass FromImperialUnit(double value)
     {
         return new Mass(value * ImperialUnitMultiplier);
-    }
-
-    public static Mass FromSgsUnit(double value)
-    {
-        return new Mass(value * SgsUnitMultiplier);
     }
 
     public static Mass operator +(Mass left, Mass right)
@@ -75,11 +69,6 @@ public class Mass
     public double ToImperialUnit()
     {
         return _value / ImperialUnitMultiplier;
-    }
-
-    public double ToSgsUnit()
-    {
-        return _value / SgsUnitMultiplier;
     }
 
     public override string ToString()

@@ -6,9 +6,6 @@ public class Acceleration
 {
     private const double Tolerance = 1e-4;
     private const double SiUnitMultiplier = 1;
-    private const double KilometersTonsHoursMultiplier = 0.0000771604938;
-    private const double ImperialUnitMultiplier = 0.000124177778;
-    private const double SgsUnitMultiplier = 0.01;
     private readonly double _value;
 
     public static Acceleration Zero => new(0);
@@ -21,21 +18,6 @@ public class Acceleration
     public static Acceleration FromSiUnit(double value)
     {
         return new Acceleration(value * SiUnitMultiplier);
-    }
-
-    public static Acceleration FromKilometersTonsHours(double value)
-    {
-        return new Acceleration(value * KilometersTonsHoursMultiplier);
-    }
-
-    public static Acceleration FromImperialUnit(double value)
-    {
-        return new Acceleration(value * ImperialUnitMultiplier);
-    }
-
-    public static Acceleration FromSgsUnit(double value)
-    {
-        return new Acceleration(value * SgsUnitMultiplier);
     }
 
     public static Acceleration operator +(Acceleration left, Acceleration right)
@@ -69,21 +51,6 @@ public class Acceleration
     public double ToSiUnit()
     {
         return _value / SiUnitMultiplier;
-    }
-
-    public double ToKilometersTonsHours()
-    {
-        return _value / KilometersTonsHoursMultiplier;
-    }
-
-    public double ToImperialUnit()
-    {
-        return _value / ImperialUnitMultiplier;
-    }
-
-    public double ToSgsUnit()
-    {
-        return _value / SgsUnitMultiplier;
     }
 
     public override string ToString()
