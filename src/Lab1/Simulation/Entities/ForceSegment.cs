@@ -16,7 +16,7 @@ public class ForceSegment : IRoutePart
 
     public SimulationResult SimulatePart(IMovable movable)
     {
-        if (!movable.TryApplyForce(_force))
+        if (movable.TryApplyForce(_force) is false)
         {
             IErrorWriter writer = new ForceLimitViolatedWriter(_force, null);
             return new SimulationResult.SimulationFailure(writer);
