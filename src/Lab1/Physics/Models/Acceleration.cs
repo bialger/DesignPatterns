@@ -8,12 +8,12 @@ public class Acceleration
     private const double SiUnitMultiplier = 1;
     private readonly double _value;
 
-    public static Acceleration Zero => new(0);
-
     private Acceleration(double value)
     {
         _value = value;
     }
+
+    public static Acceleration Zero => new(0);
 
     public static Acceleration FromSiUnit(double value)
     {

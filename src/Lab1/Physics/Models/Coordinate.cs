@@ -11,12 +11,12 @@ public class Coordinate
     private const double SgsUnitMultiplier = 0.01;
     private readonly double _value;
 
-    public static Coordinate Zero => new(0);
-
     private Coordinate(double value)
     {
         _value = value;
     }
+
+    public static Coordinate Zero => new(0);
 
     public static Coordinate FromSiUnit(double value)
     {

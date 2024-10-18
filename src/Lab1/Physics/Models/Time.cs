@@ -5,13 +5,13 @@ public class Time
     private const double Tolerance = 1e-4;
     private readonly TimeSpan _value;
 
-    public static Time Zero => new(TimeSpan.Zero);
-
     public Time(TimeSpan value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value.Ticks);
         _value = value;
     }
+
+    public static Time Zero => new(TimeSpan.Zero);
 
     public static Time FromSiUnit(double value)
     {

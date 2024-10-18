@@ -10,12 +10,12 @@ public class Velocity
     private const double ImperialUnitMultiplier = 0.44704;
     private readonly double _value;
 
-    public static Velocity Zero => new(0);
-
     private Velocity(double value)
     {
         _value = value;
     }
+
+    public static Velocity Zero => new(0);
 
     public static Velocity FromSiUnit(double value)
     {

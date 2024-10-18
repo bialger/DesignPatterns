@@ -10,13 +10,13 @@ public class Mass
     private const double ImperialUnitMultiplier = 0.453592;
     private readonly double _value;
 
-    public static Mass Zero => new(0);
-
     private Mass(double value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value);
         _value = value;
     }
+
+    public static Mass Zero => new(0);
 
     public static Mass FromSiUnit(double value)
     {

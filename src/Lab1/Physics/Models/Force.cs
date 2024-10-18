@@ -8,12 +8,12 @@ public class Force
     private const double SiUnitMultiplier = 1;
     private readonly double _value;
 
-    public static Force Zero => new Force(0);
-
     private Force(double value)
     {
         _value = value;
     }
+
+    public static Force Zero => new Force(0);
 
     public static Force FromSiUnit(double value)
     {
