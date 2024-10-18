@@ -9,7 +9,7 @@ public class SimulationTests
 {
     [Theory]
     [MemberData(nameof(DataFirst))]
-    public void Simulate_ShouldSucceed_PowerSegmentUpToPermittedSpeedThenBasicSegment(
+    public void Simulate_ShouldSucceed_WhenPowerSegmentUpToPermittedSpeedThenBasicSegment(
         Train train,
         ForceSegment segmentForce,
         BasicSegment segmentBasic,
@@ -25,13 +25,13 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationSuccess);
+        Assert.IsType<SimulationResult.SimulationSuccess>(result);
         Assert.Equal(wholeTime, ((SimulationResult.SimulationSuccess)result).SimulationTime);
     }
 
     [Theory]
     [MemberData(nameof(DataSecond))]
-    public void Simulate_ShouldFail_PowerSegmentMoreThanPermittedSpeedThenBasicSegment(
+    public void Simulate_ShouldFail_WhenPowerSegmentMoreThanPermittedSpeedThenBasicSegment(
         Train train,
         ForceSegment segmentForce,
         BasicSegment segmentBasic,
@@ -46,14 +46,14 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationFailure);
-        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is SpeedLimitViolatedWriter);
+        Assert.IsType<SimulationResult.SimulationFailure>(result);
+        Assert.IsType<SpeedLimitViolatedWriter>(((SimulationResult.SimulationFailure)result).ErrorWriter);
     }
 
     [Theory]
     [MemberData(nameof(DataThird))]
     public void
-        Simulate_ShouldSucceed_PowerSegmentUpToPermittedStationSpeedThenBasicSegmentThenStationThenBasicSegment(
+        Simulate_ShouldSucceed_WhenPowerSegmentUpToPermittedStationSpeedThenBasicSegmentThenStationThenBasicSegment(
             Train train,
             ForceSegment segmentForce,
             BasicSegment segmentBasic,
@@ -73,14 +73,14 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationSuccess);
+        Assert.IsType<SimulationResult.SimulationSuccess>(result);
         Assert.Equal(wholeTime, ((SimulationResult.SimulationSuccess)result).SimulationTime);
     }
 
     [Theory]
     [MemberData(nameof(DataFourth))]
     public void
-        Simulate_ShouldFail_PowerSegmentMoreThanPermittedStationSpeedThenStationThenBasicSegment(
+        Simulate_ShouldFail_WhenPowerSegmentMoreThanPermittedStationSpeedThenStationThenBasicSegment(
             Train train,
             ForceSegment segmentForce,
             Station station,
@@ -97,14 +97,14 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationFailure);
-        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is SpeedLimitViolatedWriter);
+        Assert.IsType<SimulationResult.SimulationFailure>(result);
+        Assert.IsType<SpeedLimitViolatedWriter>(((SimulationResult.SimulationFailure)result).ErrorWriter);
     }
 
     [Theory]
     [MemberData(nameof(DataFifth))]
     public void
-        Simulate_ShouldFail_PowerSegmentMoreThanPermittedRouteSpeedNotStationThenBasicSegmentThenStationThenBasicSegment(
+        Simulate_ShouldFail_WhenPowerSegmentMoreThanPermittedRouteSpeedNotStationThenBasicSegmentThenStationThenBasicSegment(
             Train train,
             ForceSegment segmentForce,
             BasicSegment segmentBasic,
@@ -123,14 +123,14 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationFailure);
-        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is SpeedLimitViolatedWriter);
+        Assert.IsType<SimulationResult.SimulationFailure>(result);
+        Assert.IsType<SpeedLimitViolatedWriter>(((SimulationResult.SimulationFailure)result).ErrorWriter);
     }
 
     [Theory]
     [MemberData(nameof(DataSixth))]
     public void
-        Simulate_ShouldSucceed_MultipleAccelerationsAndDecelerations(
+        Simulate_ShouldSucceed_WhenMultipleAccelerationsAndDecelerations(
             Train train,
             ForceSegment accelerateFirst,
             BasicSegment firstBasic,
@@ -158,13 +158,13 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationSuccess);
+        Assert.IsType<SimulationResult.SimulationSuccess>(result);
         Assert.Equal(wholeTime, ((SimulationResult.SimulationSuccess)result).SimulationTime);
     }
 
     [Theory]
     [MemberData(nameof(DataSeventh))]
-    public void Simulate_ShouldFail_BasicSegment(Train train, BasicSegment segmentBasic, Velocity routeLimit)
+    public void Simulate_ShouldFail_WhenBasicSegment(Train train, BasicSegment segmentBasic, Velocity routeLimit)
     {
         var parts = new List<IRoutePart>
         {
@@ -174,13 +174,13 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationFailure);
-        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is ObjectStoppedWriter);
+        Assert.IsType<SimulationResult.SimulationFailure>(result);
+        Assert.IsType<ObjectStoppedWriter>(((SimulationResult.SimulationFailure)result).ErrorWriter);
     }
 
     [Theory]
     [MemberData(nameof(DataEighth))]
-    public void Simulate_ShouldFail_ForceSegmentsAccelerateThenDecelerate(
+    public void Simulate_ShouldFail_WhenForceSegmentsAccelerateThenDecelerate(
         Train train,
         ForceSegment firstForce,
         ForceSegment secondForce,
@@ -195,8 +195,8 @@ public class SimulationTests
 
         SimulationResult result = route.Simulate(train);
 
-        Assert.True(result is SimulationResult.SimulationFailure);
-        Assert.True(((SimulationResult.SimulationFailure)result).ErrorWriter is ObjectStoppedWriter);
+        Assert.IsType<SimulationResult.SimulationFailure>(result);
+        Assert.IsType<ObjectStoppedWriter>(((SimulationResult.SimulationFailure)result).ErrorWriter);
     }
 
     public static IEnumerable<object[]> DataFirst =>
