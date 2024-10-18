@@ -81,10 +81,7 @@ public class Mass
 
     public override bool Equals(object? obj)
     {
-        if (obj is null) return false;
-        if (ReferenceEquals(this, obj)) return true;
-        if (obj.GetType() != GetType()) return false;
-        return Equals((Mass)obj);
+        return obj is Mass other && Equals(other);
     }
 
     public override int GetHashCode()
@@ -92,7 +89,7 @@ public class Mass
         return _value.GetHashCode();
     }
 
-    private bool Equals(Mass other)
+    public bool Equals(Mass other)
     {
         return Math.Abs(_value - other._value) < Tolerance;
     }

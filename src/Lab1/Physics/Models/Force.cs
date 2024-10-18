@@ -63,10 +63,7 @@ public class Force
 
     public override bool Equals(object? obj)
     {
-        if (obj is null) return false;
-        if (ReferenceEquals(this, obj)) return true;
-        if (obj.GetType() != GetType()) return false;
-        return Equals((Force)obj);
+        return obj is Force other && Equals(other);
     }
 
     public override int GetHashCode()
@@ -74,7 +71,7 @@ public class Force
         return _value.GetHashCode();
     }
 
-    private bool Equals(Force other)
+    public bool Equals(Force other)
     {
         return Math.Abs(_value - other._value) < Tolerance;
     }

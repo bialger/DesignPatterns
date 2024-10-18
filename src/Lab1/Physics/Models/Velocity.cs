@@ -85,10 +85,7 @@ public class Velocity
 
     public override bool Equals(object? obj)
     {
-        if (obj is null) return false;
-        if (ReferenceEquals(this, obj)) return true;
-        if (obj.GetType() != GetType()) return false;
-        return Equals((Velocity)obj);
+        return obj is Velocity other && Equals(other);
     }
 
     public override int GetHashCode()
@@ -96,7 +93,7 @@ public class Velocity
         return _value.GetHashCode();
     }
 
-    private bool Equals(Velocity other)
+    public bool Equals(Velocity other)
     {
         return Math.Abs(_value - other._value) < Tolerance;
     }

@@ -103,10 +103,7 @@ public class Time
 
     public override bool Equals(object? obj)
     {
-        if (obj is null) return false;
-        if (ReferenceEquals(this, obj)) return true;
-        if (obj.GetType() != GetType()) return false;
-        return Equals((Time)obj);
+        return obj is Time other && Equals(other);
     }
 
     public override int GetHashCode()
@@ -114,7 +111,7 @@ public class Time
         return _value.GetHashCode();
     }
 
-    private bool Equals(Time other)
+    public bool Equals(Time other)
     {
         return Math.Abs(_value - other._value) < Tolerance;
     }

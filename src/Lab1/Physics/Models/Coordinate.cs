@@ -91,10 +91,7 @@ public class Coordinate
 
     public override bool Equals(object? obj)
     {
-        if (obj is null) return false;
-        if (ReferenceEquals(this, obj)) return true;
-        if (obj.GetType() != GetType()) return false;
-        return Equals((Coordinate)obj);
+        return obj is Coordinate other && Equals(other);
     }
 
     public override int GetHashCode()
@@ -102,7 +99,7 @@ public class Coordinate
         return _value.GetHashCode();
     }
 
-    private bool Equals(Coordinate other)
+    public bool Equals(Coordinate other)
     {
         return Math.Abs(_value - other._value) < Tolerance;
     }
