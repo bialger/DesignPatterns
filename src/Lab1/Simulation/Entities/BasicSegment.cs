@@ -14,29 +14,6 @@ public class BasicSegment : IRoutePart
 
     public SimulationResult SimulatePart(IMovable movable)
     {
-        Coordinate currentPosition = Coordinate.Zero;
-        Time currentTime = Time.Zero;
-
-        while (currentPosition < _length)
-        {
-            Coordinate deltaPosition = movable.DoElementaryMovement();
-
-            if (deltaPosition == Coordinate.Zero)
-            {
-                IErrorWriter writer = new ObjectStoppedWriter();
-                return new SimulationResult.SimulationFailure(writer);
-            }
-
-            if (deltaPosition < Coordinate.Zero)
-            {
-                IErrorWriter writer = new ObjectMovedBackwardsWriter();
-                return new SimulationResult.SimulationFailure(writer);
-            }
-
-            currentPosition += deltaPosition;
-            currentTime += movable.ElementaryTime;
-        }
-
-        return new SimulationResult.SimulationSuccess(currentTime);
+        return movable.SimulateDistance(_length);
     }
 }

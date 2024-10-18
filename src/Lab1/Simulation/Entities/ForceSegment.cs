@@ -5,13 +5,13 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 
 public class ForceSegment : IRoutePart
 {
+    private readonly Coordinate _length;
     private readonly Force _force;
-    private readonly BasicSegment _segment;
 
     public ForceSegment(Coordinate length, Force force)
     {
+        _length = length;
         _force = force;
-        _segment = new BasicSegment(length);
     }
 
     public SimulationResult SimulatePart(IMovable movable)
@@ -22,7 +22,7 @@ public class ForceSegment : IRoutePart
             return new SimulationResult.SimulationFailure(writer);
         }
 
-        SimulationResult segmentResult = _segment.SimulatePart(movable);
+        SimulationResult segmentResult = movable.SimulateDistance(_length);
 
         movable.TryApplyForce(Force.Zero);
         return segmentResult;
