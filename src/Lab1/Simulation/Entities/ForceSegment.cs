@@ -42,7 +42,7 @@ public class ForceSegment : IRoutePart
             }
 
             currentPosition += deltaPosition;
-            currentTime += movable.GetElementaryTime();
+            currentTime += movable.ElementaryTime;
         }
 
         movable.TryApplyForce(Force.Zero);

@@ -4,13 +4,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab1.Simulation.Entities;
 
 public interface IMovable
 {
+    Velocity ObjectVelocity { get; }
+
+    Time ElementaryTime { get; }
+
     bool TryApplyForce(Force force);
 
     Coordinate DoElementaryMovement();
-
-    Velocity GetVelocity();
-
-    Acceleration GetAcceleration();
-
-    Time GetElementaryTime();
 }

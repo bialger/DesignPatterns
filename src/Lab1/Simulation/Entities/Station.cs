@@ -16,9 +16,9 @@ public class Station : IRoutePart
 
     public SimulationResult SimulatePart(IMovable movable)
     {
-        if (movable.GetVelocity() > _speedLimit)
+        if (movable.ObjectVelocity > _speedLimit)
         {
-            IErrorWriter writer = new SpeedLimitViolatedWriter("Speed limit violated on station: " + movable.GetVelocity() + " is more than " + _speedLimit);
+            IErrorWriter writer = new SpeedLimitViolatedWriter("Speed limit violated on station: " + movable.ObjectVelocity + " is more than " + _speedLimit);
             return new SimulationResult.SimulationFailure(writer);
         }
 

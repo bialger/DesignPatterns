@@ -34,7 +34,7 @@ public class BasicSegment : IRoutePart
             }
 
             currentPosition += deltaPosition;
-            currentTime += movable.GetElementaryTime();
+            currentTime += movable.ElementaryTime;
         }
 
         return new SimulationResult.SimulationSuccess(currentTime);

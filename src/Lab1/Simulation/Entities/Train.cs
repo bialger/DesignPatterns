@@ -14,6 +14,10 @@ public class Train : IMovable
         _forceLimit = forceLimit;
     }
 
+    public Velocity ObjectVelocity => _point.PointVelocity;
+
+    public Time ElementaryTime => _point.SimulationPrecision;
+
     public bool TryApplyForce(Force force)
     {
         if (force > _forceLimit || force < Force.Zero - _forceLimit)
@@ -28,20 +32,5 @@ public class Train : IMovable
     public Coordinate DoElementaryMovement()
     {
         return _point.DoElementaryMovement();
-    }
-
-    public Velocity GetVelocity()
-    {
-        return _point.PointVelocity;
-    }
-
-    public Acceleration GetAcceleration()
-    {
-        return _point.PointAcceleration;
-    }
-
-    public Time GetElementaryTime()
-    {
-        return _point.SimulationPrecision;
     }
 }
