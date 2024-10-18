@@ -1,48 +1,31 @@
-﻿using System.Text;
-
-namespace Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
+﻿namespace Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
 
 public class Time
 {
     private const double Tolerance = 1e-4;
-    private const double SiUnitMultiplier = 1;
-    private const double KilometersTonsHoursMultiplier = 3600;
-    private const double ImperialUnitMultiplier = 3600;
-    private const double SgsUnitMultiplier = 1;
-    private const double MinutesMultiplier = 60;
-    private readonly double _value;
+    private readonly TimeSpan _value;
 
-    public static Time Zero => new(0);
+    public static Time Zero => new(TimeSpan.Zero);
 
-    private Time(double value)
+    public Time(TimeSpan value)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(value);
+        ArgumentOutOfRangeException.ThrowIfNegative(value.Ticks);
         _value = value;
     }
 
     public static Time FromSiUnit(double value)
     {
-        return new Time(value * SiUnitMultiplier);
+        return new Time(TimeSpan.FromSeconds(value));
     }
 
     public static Time FromKilometersTonsHours(double value)
     {
-        return new Time(value * KilometersTonsHoursMultiplier);
-    }
-
-    public static Time FromImperialUnit(double value)
-    {
-        return new Time(value * ImperialUnitMultiplier);
-    }
-
-    public static Time FromSgsUnit(double value)
-    {
-        return new Time(value * SgsUnitMultiplier);
+        return new Time(TimeSpan.FromHours(value));
     }
 
     public static Time FromMinutes(double value)
     {
-        return new Time(value * MinutesMultiplier);
+        return new Time(TimeSpan.FromMinutes(value));
     }
 
     public static Time operator +(Time left, Time right)
@@ -70,35 +53,22 @@ public class Time
 
     public double ToSiUnit()
     {
-        return _value / SiUnitMultiplier;
+        return _value.TotalSeconds;
     }
 
     public double ToKilometersTonsHours()
     {
-        return _value / KilometersTonsHoursMultiplier;
-    }
-
-    public double ToImperialUnit()
-    {
-        return _value / ImperialUnitMultiplier;
-    }
-
-    public double ToSgsUnit()
-    {
-        return _value / SgsUnitMultiplier;
+        return _value.TotalHours;
     }
 
     public double ToMinutes()
     {
-        return _value / MinutesMultiplier;
+        return _value.TotalMinutes;
     }
 
     public override string ToString()
     {
-        var result = new StringBuilder();
-        result.Append(_value);
-        result.Append(" s");
-        return result.ToString();
+        return _value.ToString();
     }
 
     public override bool Equals(object? obj)
@@ -113,6 +83,6 @@ public class Time
 
     public bool Equals(Time other)
     {
-        return Math.Abs(_value - other._value) < Tolerance;
+        return Math.Abs(_value.TotalSeconds - other._value.TotalSeconds) < Tolerance;
     }
 }
