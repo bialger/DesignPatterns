@@ -6,12 +6,6 @@ public class MaterialPointSimulator
 {
     private readonly Mass _mass;
 
-    public Time SimulationPrecision { get; }
-
-    private Velocity PointVelocity { get; set; }
-
-    private Acceleration PointAcceleration { get; set; }
-
     public MaterialPointSimulator(Mass mass, Time simulationPrecision)
     {
         _mass = mass;
@@ -20,6 +14,12 @@ public class MaterialPointSimulator
         PointAcceleration = Acceleration.Zero;
     }
 
+    public Time SimulationPrecision { get; }
+
+    public Velocity PointVelocity { get; private set; }
+
+    public Acceleration PointAcceleration { get; private set; }
+
     public void ApplyForce(Force force)
     {
         PointAcceleration = force.DivideBy(_mass);
@@ -27,22 +27,7 @@ public class MaterialPointSimulator
 
     public Coordinate DoElementaryMovement()
     {
-        UpdatePointVelocity();
-        return PointVelocity.MultiplyBy(SimulationPrecision);
-    }
-
-    public Velocity GetPointVelocity()
-    {
-        return PointVelocity;
-    }
-
-    public Acceleration GetPointAcceleration()
-    {
-        return PointAcceleration;
-    }
-
-    private void UpdatePointVelocity()
-    {
         PointVelocity += PointAcceleration.MultiplyBy(SimulationPrecision);
+        return PointVelocity.MultiplyBy(SimulationPrecision);
     }
 }

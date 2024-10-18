@@ -32,12 +32,12 @@ public class Train : IMovable
 
     public Velocity GetVelocity()
     {
-        return _point.GetPointVelocity();
+        return _point.PointVelocity;
     }
 
     public Acceleration GetAcceleration()
     {
-        return _point.GetPointAcceleration();
+        return _point.PointAcceleration;
     }
 
     public Time GetElementaryTime()
