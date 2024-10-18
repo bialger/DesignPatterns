@@ -2,15 +2,10 @@
 
 public class ObjectStoppedWriter : IErrorWriter
 {
-    private string ErrorMessage { get; }
+    public string ErrorMessage { get; }
 
     public ObjectStoppedWriter(string errorMessage)
     {
         ErrorMessage = errorMessage;
-    }
-
-    public string GetErrorMessage()
-    {
-        return ErrorMessage;
     }
 }

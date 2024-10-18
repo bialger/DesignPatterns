@@ -2,5 +2,5 @@
 
 public interface IErrorWriter
 {
-    string GetErrorMessage();
+    string ErrorMessage { get; }
 }
