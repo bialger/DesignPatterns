@@ -4,4 +4,9 @@
         <RootNamespace>Itmo.ObjectOrientedProgramming.Lab1</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <Folder Include="Physics\Services\" />
+      <Folder Include="Simulation\Services\" />
+    </ItemGroup>
+
 </Project>

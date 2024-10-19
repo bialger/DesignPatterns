@@ -1,0 +1,100 @@
+﻿using System.Text;
+
+namespace Itmo.ObjectOrientedProgramming.Lab1.Physics.Models;
+
+public class Velocity
+{
+    private const double Tolerance = 1e-8;
+    private const double SiUnitMultiplier = 1;
+    private const double KilometersTonsHoursMultiplier = 0.2777777778;
+    private const double ImperialUnitMultiplier = 0.44704;
+    private readonly double _value;
+
+    private Velocity(double value)
+    {
+        _value = value;
+    }
+
+    public static Velocity Zero => new(0);
+
+    public static Velocity FromSiUnit(double value)
+    {
+        return new Velocity(value * SiUnitMultiplier);
+    }
+
+    public static Velocity FromKilometersTonsHours(double value)
+    {
+        return new Velocity(value * KilometersTonsHoursMultiplier);
+    }
+
+    public static Velocity FromImperialUnit(double value)
+    {
+        return new Velocity(value * ImperialUnitMultiplier);
+    }
+
+    public static Velocity operator +(Velocity left, Velocity right)
+    {
+        return new Velocity(left._value + right._value);
+    }
+
+    public static Velocity operator -(Velocity left, Velocity right)
+    {
+        return new Velocity(left._value - right._value);
+    }
+
+    public static bool operator >(Velocity left, Velocity right) => left._value > right._value;
+
+    public static bool operator <(Velocity left, Velocity right) => left._value < right._value;
+
+    public static bool operator ==(Velocity left, Velocity right) => left.Equals(right);
+
+    public static bool operator !=(Velocity left, Velocity right) => !left.Equals(right);
+
+    public Velocity ScaleBy(double factor)
+    {
+        return new Velocity(_value * factor);
+    }
+
+    public Coordinate MultiplyBy(Time time)
+    {
+        return Coordinate.FromSiUnit(ToSiUnit() * time.ToSiUnit());
+    }
+
+    public double ToSiUnit()
+    {
+        return _value / SiUnitMultiplier;
+    }
+
+    public double ToKilometersTonsHours()
+    {
+        return _value / KilometersTonsHoursMultiplier;
+    }
+
+    public double ToImperialUnit()
+    {
+        return _value / ImperialUnitMultiplier;
+    }
+
+    public override string ToString()
+    {
+        var result = new StringBuilder();
+        result.Append(_value);
+        result.Append(" m/s");
+        return result.ToString();
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Velocity other && Equals(other);
+    }
+
+    public override int GetHashCode()
+    {
+        return _value.GetHashCode();
+    }
+
+    public bool Equals(Velocity other)
+    {
+        return Math.Abs(_value - other._value) < Tolerance;
+    }
+}
