@@ -1,0 +1,70 @@
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
+using Xunit;
+
+namespace Lab2.Tests;
+
+public class EducationalProgramsTests
+{
+    [Fact]
+    public void ChangeProperty_ShouldFail_WhenLabWorkCreatedOneEditedAnother()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var secondUser = new User("Second", generator);
+        var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
+
+        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
+
+        Assert.False(lab1.TryChangeCriteria("New criteria", secondUser));
+        Assert.False(lab1.TryChangeName("New name", secondUser));
+        Assert.False(lab1.TryChangeDescription("New description", secondUser));
+    }
+
+    [Fact]
+    public void ChangeProperty_ShouldFail_WhenLectureMaterialsCreatedOneEditedAnother()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var secondUser = new User("Second", generator);
+        var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
+
+        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+
+        Assert.False(lecture1.TryChangeContent("New criteria", secondUser));
+        Assert.False(lecture1.TryChangeName("New name", secondUser));
+        Assert.False(lecture1.TryChangeDescription("New description", secondUser));
+    }
+
+    [Fact]
+    public void ChangeProperty_ShouldFail_WhenSubjectCreatedOneEditedAnother()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var secondUser = new User("Second", generator);
+        var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
+        var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
+        var subjectBuilder = new Subject.SubjectBuilder(generator);
+
+        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
+        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
+        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
+        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
+        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        ISubjectTest test = new Exam(new Score(100));
+        subjectBuilder.SetName("Subject")
+            .SetAuthor(firstUser)
+            .SetEndTest(test)
+            .AddScoredWork(lab1)
+            .AddScoredWork(lab2)
+            .AddScoredWork(lab3)
+            .AddScoredWork(lab4)
+            .AddMaterial(lecture1);
+
+        Subject? subject = subjectBuilder.Build();
+
+        Assert.NotNull(subject);
+        Assert.False(subject.TryChangeName("New name", secondUser));
+    }
+}
