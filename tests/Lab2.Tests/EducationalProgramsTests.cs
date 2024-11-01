@@ -130,4 +130,62 @@ public class EducationalProgramsTests
         Assert.NotNull(subjectClone.ParentId);
         Assert.Equal(subject.Id, subjectClone.ParentId);
     }
+
+    [Fact]
+    public void CreateSubject_ShouldFail_WhenSumOfScoresNotEqualMaxValueWithExam()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
+        var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
+        var subjectBuilder = new Subject.SubjectBuilder(generator);
+
+        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
+        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
+        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
+        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(20), "Criteria 4");
+        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        ISubjectTest test = new Exam(new Score(15));
+        subjectBuilder.SetName("Subject")
+            .SetAuthor(firstUser)
+            .SetEndTest(test)
+            .AddScoredWork(lab1)
+            .AddScoredWork(lab2)
+            .AddScoredWork(lab3)
+            .AddScoredWork(lab4)
+            .AddMaterial(lecture1);
+
+        Subject? subject = subjectBuilder.Build();
+
+        Assert.Null(subject);
+    }
+
+    [Fact]
+    public void CreateSubject_ShouldFail_WhenSumOfScoresNotEqualMaxValueWithPass()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
+        var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
+        var subjectBuilder = new Subject.SubjectBuilder(generator);
+
+        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
+        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
+        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
+        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
+        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        ISubjectTest test = new Pass(new Score(15));
+        subjectBuilder.SetName("Subject")
+            .SetAuthor(firstUser)
+            .SetEndTest(test)
+            .AddScoredWork(lab1)
+            .AddScoredWork(lab2)
+            .AddScoredWork(lab3)
+            .AddScoredWork(lab4)
+            .AddMaterial(lecture1);
+
+        Subject? subject = subjectBuilder.Build();
+
+        Assert.Null(subject);
+    }
 }
