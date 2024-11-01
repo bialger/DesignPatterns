@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
-public class EducationalProgram : IUnique, IAuthored
+public class EducationalProgram : IUnique
 {
     private readonly User _author;
 

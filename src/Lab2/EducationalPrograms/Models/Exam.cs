@@ -1,6 +1,4 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
-
-namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+﻿namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
 
 public class Exam : ISubjectTest
 {
@@ -21,9 +19,4 @@ public class Exam : ISubjectTest
     public Score Scores { get; }
 
     public IReadOnlyDictionary<Score, string> Grades { get; }
-
-    public ISubjectTest Clone()
-    {
-        return new Exam(Scores);
-    }
 }
