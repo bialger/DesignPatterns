@@ -122,7 +122,8 @@ public class Subject : IUnique, INamed, IAuthored, IParented, IEquatable<Subject
 
         public Subject? Build()
         {
-            if (_author is null || _name is null || _endTest is null || _scoredWorks.Sum(work => work.Score.Value) != Score.MaxValue)
+            if (_author is null || _name is null || _endTest is null ||
+                _scoredWorks.Sum(work => work.Score.Value) + _endTest.Scores.Value != Score.MaxValue)
             {
                 return null;
             }
