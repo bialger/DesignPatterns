@@ -52,7 +52,7 @@ public class EducationalProgramsTests
         IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
         IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
         INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
-        ISubjectTest test = new Exam(new Score(100));
+        ISubjectTest test = new Exam(new Score(15));
         subjectBuilder.SetName("Subject")
             .SetAuthor(firstUser)
             .SetEndTest(test)
@@ -66,5 +66,68 @@ public class EducationalProgramsTests
 
         Assert.NotNull(subject);
         Assert.False(subject.TryChangeName("New name", secondUser));
+    }
+
+    [Fact]
+    public void CloneEntity_CopyContainsParentId_WhenLabWorkCloned()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
+
+        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
+
+        IScored lab1Clone = lab1.Clone();
+
+        Assert.NotNull(lab1Clone.ParentId);
+        Assert.Equal(lab1.Id, lab1Clone.ParentId);
+    }
+
+    [Fact]
+    public void CloneEntity_CopyContainsParentId_WhenLectureMaterialsCloned()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
+
+        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+
+        INotScored lecture1Clone = lecture1.Clone();
+
+        Assert.NotNull(lecture1Clone.ParentId);
+        Assert.Equal(lecture1.Id, lecture1Clone.ParentId);
+    }
+
+    [Fact]
+    public void CloneEntity_CopyContainsParentId_WhenSubjectCloned()
+    {
+        var generator = new IdentifierGenerator(new Identifier(0));
+        var firstUser = new User("First", generator);
+        var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
+        var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
+        var subjectBuilder = new Subject.SubjectBuilder(generator);
+
+        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
+        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
+        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
+        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
+        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        ISubjectTest test = new Exam(new Score(15));
+        subjectBuilder.SetName("Subject")
+            .SetAuthor(firstUser)
+            .SetEndTest(test)
+            .AddScoredWork(lab1)
+            .AddScoredWork(lab2)
+            .AddScoredWork(lab3)
+            .AddScoredWork(lab4)
+            .AddMaterial(lecture1);
+
+        Subject? subject = subjectBuilder.Build();
+
+        Assert.NotNull(subject);
+        Subject subjectClone = subject.Clone();
+
+        Assert.NotNull(subjectClone.ParentId);
+        Assert.Equal(subject.Id, subjectClone.ParentId);
     }
 }
