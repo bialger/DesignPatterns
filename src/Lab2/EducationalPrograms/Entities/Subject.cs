@@ -122,8 +122,22 @@ public class Subject : IUnique, IEquatable<Subject>
 
         public Subject? Build()
         {
-            if (_author is null || _name is null || _endTest is null ||
-                _scoredWorks.Sum(work => work.Score.Value) + _endTest.Scores.Value != Score.MaxValue)
+            if (_author is null)
+            {
+                throw new ArgumentNullException($"No author specified");
+            }
+
+            if (_name is null)
+            {
+                throw new ArgumentNullException($"No name specified");
+            }
+
+            if (_endTest is null)
+            {
+                throw new ArgumentNullException($"No end test specified");
+            }
+
+            if (_scoredWorks.Sum(work => work.Score.Value) + _endTest.Scores.Value != Score.MaxValue)
             {
                 return null;
             }

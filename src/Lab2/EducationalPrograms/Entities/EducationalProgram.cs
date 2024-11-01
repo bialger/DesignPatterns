@@ -72,11 +72,21 @@ public class EducationalProgram : IUnique
             return this;
         }
 
-        public EducationalProgram? Build()
+        public EducationalProgram Build()
         {
-            if (_author is null || _name is null || _supervisor is null)
+            if (_author is null)
             {
-                return null;
+                throw new ArgumentNullException($"No author specified");
+            }
+
+            if (_name is null)
+            {
+                throw new ArgumentNullException($"No name specified");
+            }
+
+            if (_supervisor is null)
+            {
+                throw new ArgumentNullException($"No supervisor specified");
             }
 
             return new EducationalProgram(_generator.NewId(), _author, _name, _supervisor, _subjectsPerSemesters);
