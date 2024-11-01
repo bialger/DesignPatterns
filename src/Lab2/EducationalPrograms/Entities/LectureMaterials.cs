@@ -8,7 +8,7 @@ public class LectureMaterials : INotScored
     private readonly User _author;
     private readonly IdentifierGenerator _generator;
 
-    public LectureMaterials(
+    private LectureMaterials(
         IdentifierGenerator generator,
         User author,
         string name,
@@ -69,5 +69,22 @@ public class LectureMaterials : INotScored
     public LectureMaterials Clone()
     {
         return new LectureMaterials(_generator, _author, Name, Description, Id, Content);
+    }
+
+    public class LectureMMaterialsFactory : INotScoredFactory
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly User _author;
+
+        public LectureMMaterialsFactory(IdentifierGenerator generator, User author)
+        {
+            _generator = generator;
+            _author = author;
+        }
+
+        public INotScored Create(string name, string description, string content)
+        {
+            return new LectureMaterials(_generator, _author, name, description, null, content);
+        }
     }
 }

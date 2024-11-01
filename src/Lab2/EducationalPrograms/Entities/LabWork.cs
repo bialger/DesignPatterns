@@ -8,7 +8,7 @@ public class LabWork : IScored
     private readonly User _author;
     private readonly IdentifierGenerator _generator;
 
-    public LabWork(
+    private LabWork(
         IdentifierGenerator generator,
         User author,
         string name,
@@ -73,5 +73,22 @@ public class LabWork : IScored
     public LabWork Clone()
     {
         return new LabWork(_generator, _author, Name, Description, Id, Score, Criteria);
+    }
+
+    public class LabWorkFactory : IScoredFactory
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly User _author;
+
+        public LabWorkFactory(IdentifierGenerator generator, User author)
+        {
+            _generator = generator;
+            _author = author;
+        }
+
+        public IScored Create(string name, string description, Point score, string criteria)
+        {
+            return new LabWork(_generator, _author, name, description, null, score, criteria);
+        }
     }
 }
