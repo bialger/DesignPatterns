@@ -1,6 +1,8 @@
-﻿namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public interface IUnique
 {
-    Guid Id { get; }
+    Identifier Id { get; }
 }

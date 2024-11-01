@@ -1,20 +1,31 @@
-﻿namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
+
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public class LectureMaterials : INotScored
 {
     private readonly User _author;
+    private readonly IdentifierGenerator _generator;
 
-    public LectureMaterials(User author, string name, string description, Guid? parentId, string content)
+    public LectureMaterials(
+        IdentifierGenerator generator,
+        User author,
+        string name,
+        string description,
+        Identifier? parentId,
+        string content)
     {
+        _generator = generator;
         _author = author;
         Name = name;
         Description = description;
         ParentId = parentId;
         Content = content;
-        Id = Guid.NewGuid();
+        Id = _generator.NewId();
     }
 
-    public Guid Id { get; }
+    public Identifier Id { get; }
 
     public string AuthorName => _author.Name;
 
@@ -22,13 +33,13 @@ public class LectureMaterials : INotScored
 
     public string Description { get; private set; }
 
-    public Guid? ParentId { get; }
+    public Identifier? ParentId { get; }
 
     public string Content { get; private set; }
 
     public bool TryChangeName(string newName, User user)
     {
-        if (user.Id != _author.Id) return false;
+        if (user.Id.Equals(_author.Id) is false) return false;
 
         Name = newName;
         return true;
@@ -36,7 +47,7 @@ public class LectureMaterials : INotScored
 
     public bool TryChangeDescription(string newDescription, User user)
     {
-        if (user.Id != _author.Id) return false;
+        if (user.Id.Equals(_author.Id) is false) return false;
 
         Description = newDescription;
         return true;
@@ -44,7 +55,7 @@ public class LectureMaterials : INotScored
 
     public bool TryChangeContent(string newContent, User user)
     {
-        if (user.Id != _author.Id) return false;
+        if (user.Id.Equals(_author.Id) is false) return false;
 
         Content = newContent;
         return true;
@@ -57,6 +68,6 @@ public class LectureMaterials : INotScored
 
     public LectureMaterials Clone()
     {
-        return new LectureMaterials(_author, Name, Description, Id, Content);
+        return new LectureMaterials(_generator, _author, Name, Description, Id, Content);
     }
 }

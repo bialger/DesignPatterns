@@ -1,6 +1,8 @@
-﻿namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public interface IParented
 {
-    Guid? ParentId { get; }
+    Identifier? ParentId { get; }
 }

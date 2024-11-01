@@ -13,8 +13,8 @@ public class EntityRepository<T> where T : IUnique
         _objects.Add(obj);
     }
 
-    public T? Find(Guid id)
+    public T? Find(Identifier id)
     {
-        return _objects.FirstOrDefault(obj => obj.Id == id);
+        return _objects.FirstOrDefault(obj => obj.Id.Equals(id));
     }
 }

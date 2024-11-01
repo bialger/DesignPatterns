@@ -1,14 +1,17 @@
-﻿namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
+
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public class User : IUnique
 {
-    public User(string name)
+    public User(string name, IdentifierGenerator generator)
     {
         Name = name;
-        Id = Guid.NewGuid();
+        Id = generator.NewId();
     }
 
-    public Guid Id { get; }
+    public Identifier Id { get; }
 
     public string Name { get; }
 }

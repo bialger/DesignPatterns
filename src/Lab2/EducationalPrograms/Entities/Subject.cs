@@ -1,29 +1,35 @@
-﻿namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
+
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public class Subject : IUnique, INamed, IAuthored, IParented, IEquatable<Subject>
 {
     private readonly User _author;
+    private readonly IdentifierGenerator _generator;
 
     public Subject(
+        IdentifierGenerator generator,
         User author,
-        Guid? parentId,
+        Identifier? parentId,
         string name,
         ISubjectTest endTest,
         IEnumerable<IScored> scoredWorks,
         IEnumerable<INotScored> materials)
     {
+        _generator = generator;
         _author = author;
         ParentId = parentId;
         Name = name;
         EndTest = endTest;
         ScoredWorks = scoredWorks;
         Materials = materials;
-        Id = Guid.NewGuid();
+        Id = _generator.NewId();
     }
 
-    public Guid Id { get; }
+    public Identifier Id { get; }
 
-    public Guid? ParentId { get; }
+    public Identifier? ParentId { get; }
 
     public string Name { get; private set; }
 
@@ -47,7 +53,7 @@ public class Subject : IUnique, INamed, IAuthored, IParented, IEquatable<Subject
     {
         IEnumerable<IScored> newScoredWorks = ScoredWorks.Select(work => work.Clone());
         IEnumerable<INotScored> newMaterials = Materials.Select(material => material.Clone());
-        return new Subject(_author, Id, Name, EndTest.Clone(), newScoredWorks, newMaterials);
+        return new Subject(_generator, _author, Id, Name, EndTest.Clone(), newScoredWorks, newMaterials);
     }
 
     public bool Equals(Subject? other)

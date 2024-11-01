@@ -1,23 +1,33 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public class LabWork : IScored
 {
     private readonly User _author;
+    private readonly IdentifierGenerator _generator;
 
-    public LabWork(User author, string name, string description, Guid? parentId, Point score, string criteria)
+    public LabWork(
+        IdentifierGenerator generator,
+        User author,
+        string name,
+        string description,
+        Identifier? parentId,
+        Point score,
+        string criteria)
     {
+        _generator = generator;
         _author = author;
         Name = name;
         Description = description;
         ParentId = parentId;
         Score = score;
         Criteria = criteria;
-        Id = Guid.NewGuid();
+        Id = _generator.NewId();
     }
 
-    public Guid Id { get; }
+    public Identifier Id { get; }
 
     public string AuthorName => _author.Name;
 
@@ -25,7 +35,7 @@ public class LabWork : IScored
 
     public string Description { get; private set; }
 
-    public Guid? ParentId { get; }
+    public Identifier? ParentId { get; }
 
     public Point Score { get; }
 
@@ -33,7 +43,7 @@ public class LabWork : IScored
 
     public bool TryChangeName(string newName, User user)
     {
-        if (user.Id != _author.Id) return false;
+        if (user.Id.Equals(_author.Id) is false) return false;
 
         Name = newName;
         return true;
@@ -41,7 +51,7 @@ public class LabWork : IScored
 
     public bool TryChangeDescription(string newDescription, User user)
     {
-        if (user.Id != _author.Id) return false;
+        if (user.Id.Equals(_author.Id) is false) return false;
 
         Description = newDescription;
         return true;
@@ -49,7 +59,7 @@ public class LabWork : IScored
 
     public bool TryChangeCriteria(string newCriteria, User user)
     {
-        if (user.Id != _author.Id) return false;
+        if (user.Id.Equals(_author.Id) is false) return false;
 
         Criteria = newCriteria;
         return true;
@@ -62,6 +72,6 @@ public class LabWork : IScored
 
     public LabWork Clone()
     {
-        return new LabWork(_author, Name, Description, Id, Score, Criteria);
+        return new LabWork(_generator, _author, Name, Description, Id, Score, Criteria);
     }
 }
