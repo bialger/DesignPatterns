@@ -8,7 +8,7 @@ public class IdentifierGenerator
 
     public IdentifierGenerator(Identifier seed)
     {
-        _currentId = seed;
+        _currentId = seed.Next();
     }
 
     public Identifier NewId()
