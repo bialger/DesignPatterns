@@ -8,7 +8,7 @@ public class Subject : IUnique, INamed, IAuthored, IParented, IEquatable<Subject
     private readonly User _author;
     private readonly IdentifierGenerator _generator;
 
-    public Subject(
+    private Subject(
         IdentifierGenerator generator,
         User author,
         Identifier? parentId,
@@ -69,5 +69,65 @@ public class Subject : IUnique, INamed, IAuthored, IParented, IEquatable<Subject
     public override int GetHashCode()
     {
         return Id.GetHashCode();
+    }
+
+    public class SubjectBuilder
+    {
+        private readonly List<IScored> _scoredWorks;
+        private readonly List<INotScored> _materials;
+        private readonly IdentifierGenerator _generator;
+        private User? _author;
+        private string? _name;
+        private ISubjectTest? _endTest;
+
+        public SubjectBuilder(IdentifierGenerator generator)
+        {
+            _scoredWorks = new List<IScored>();
+            _materials = new List<INotScored>();
+            _generator = generator;
+            _author = null;
+            _name = null;
+            _endTest = null;
+        }
+
+        public SubjectBuilder SetAuthor(User author)
+        {
+            _author = author;
+            return this;
+        }
+
+        public SubjectBuilder SetName(string name)
+        {
+            _name = name;
+            return this;
+        }
+
+        public SubjectBuilder SetEndTest(ISubjectTest endTest)
+        {
+            _endTest = endTest;
+            return this;
+        }
+
+        public SubjectBuilder AddScoredWork(IScored scoredWork)
+        {
+            _scoredWorks.Add(scoredWork);
+            return this;
+        }
+
+        public SubjectBuilder AddMaterial(INotScored material)
+        {
+            _materials.Add(material);
+            return this;
+        }
+
+        public Subject? Build()
+        {
+            if (_author is null || _name is null || _endTest is null || _scoredWorks.Sum(work => work.Score.Value) != Score.MaxValue)
+            {
+                return null;
+            }
+
+            return new Subject(_generator, _author, null, _name, _endTest, _scoredWorks, _materials);
+        }
     }
 }
