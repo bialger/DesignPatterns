@@ -1,4 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
@@ -41,28 +42,28 @@ public class LabWork : IScored
 
     public string Criteria { get; private set; }
 
-    public bool TryChangeName(string newName, User user)
+    public ChangeResult TryChangeName(string newName, User user)
     {
-        if (user.Id.Equals(_author.Id) is false) return false;
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
         Name = newName;
-        return true;
+        return new ChangeResult.Success();
     }
 
-    public bool TryChangeDescription(string newDescription, User user)
+    public ChangeResult TryChangeDescription(string newDescription, User user)
     {
-        if (user.Id.Equals(_author.Id) is false) return false;
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
         Description = newDescription;
-        return true;
+        return new ChangeResult.Success();
     }
 
-    public bool TryChangeCriteria(string newCriteria, User user)
+    public ChangeResult TryChangeCriteria(string newCriteria, User user)
     {
-        if (user.Id.Equals(_author.Id) is false) return false;
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
         Criteria = newCriteria;
-        return true;
+        return new ChangeResult.Success();
     }
 
     IScored IScored.Clone()

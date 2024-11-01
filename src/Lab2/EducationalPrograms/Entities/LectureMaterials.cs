@@ -1,4 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
@@ -37,28 +38,28 @@ public class LectureMaterials : INotScored
 
     public string Content { get; private set; }
 
-    public bool TryChangeName(string newName, User user)
+    public ChangeResult TryChangeName(string newName, User user)
     {
-        if (user.Id.Equals(_author.Id) is false) return false;
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
         Name = newName;
-        return true;
+        return new ChangeResult.Success();
     }
 
-    public bool TryChangeDescription(string newDescription, User user)
+    public ChangeResult TryChangeDescription(string newDescription, User user)
     {
-        if (user.Id.Equals(_author.Id) is false) return false;
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
         Description = newDescription;
-        return true;
+        return new ChangeResult.Success();
     }
 
-    public bool TryChangeContent(string newContent, User user)
+    public ChangeResult TryChangeContent(string newContent, User user)
     {
-        if (user.Id.Equals(_author.Id) is false) return false;
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
         Content = newContent;
-        return true;
+        return new ChangeResult.Success();
     }
 
     INotScored INotScored.Clone()

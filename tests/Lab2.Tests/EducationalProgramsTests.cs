@@ -1,5 +1,6 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 using Xunit;
 
@@ -17,9 +18,9 @@ public class EducationalProgramsTests
 
         IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
 
-        Assert.False(lab1.TryChangeCriteria("New criteria", secondUser));
-        Assert.False(lab1.TryChangeName("New name", secondUser));
-        Assert.False(lab1.TryChangeDescription("New description", secondUser));
+        Assert.IsType<ChangeResult.NotAuthorFailure>(lab1.TryChangeCriteria("New criteria", secondUser));
+        Assert.IsType<ChangeResult.NotAuthorFailure>(lab1.TryChangeName("New name", secondUser));
+        Assert.IsType<ChangeResult.NotAuthorFailure>(lab1.TryChangeDescription("New description", secondUser));
     }
 
     [Fact]
@@ -32,9 +33,9 @@ public class EducationalProgramsTests
 
         INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
 
-        Assert.False(lecture1.TryChangeContent("New criteria", secondUser));
-        Assert.False(lecture1.TryChangeName("New name", secondUser));
-        Assert.False(lecture1.TryChangeDescription("New description", secondUser));
+        Assert.IsType<ChangeResult.NotAuthorFailure>(lecture1.TryChangeContent("New criteria", secondUser));
+        Assert.IsType<ChangeResult.NotAuthorFailure>(lecture1.TryChangeName("New name", secondUser));
+        Assert.IsType<ChangeResult.NotAuthorFailure>(lecture1.TryChangeDescription("New description", secondUser));
     }
 
     [Fact]
@@ -65,7 +66,7 @@ public class EducationalProgramsTests
         Subject? subject = subjectBuilder.Build();
 
         Assert.NotNull(subject);
-        Assert.False(subject.TryChangeName("New name", secondUser));
+        Assert.IsType<ChangeResult.NotAuthorFailure>(subject.TryChangeName("New name", secondUser));
     }
 
     [Fact]

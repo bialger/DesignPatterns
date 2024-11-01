@@ -1,4 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
@@ -16,11 +17,11 @@ public interface IScored : IUnique
 
     string Criteria { get; }
 
-    bool TryChangeName(string newName, User user);
+    ChangeResult TryChangeName(string newName, User user);
 
-    bool TryChangeDescription(string newDescription, User user);
+    ChangeResult TryChangeDescription(string newDescription, User user);
 
-    bool TryChangeCriteria(string newCriteria, User user);
+    ChangeResult TryChangeCriteria(string newCriteria, User user);
 
     IScored Clone();
 }

@@ -1,4 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
@@ -14,11 +15,11 @@ public interface INotScored : IUnique
 
     string Content { get; }
 
-    bool TryChangeName(string newName, User user);
+    ChangeResult TryChangeName(string newName, User user);
 
-    bool TryChangeDescription(string newDescription, User user);
+    ChangeResult TryChangeDescription(string newDescription, User user);
 
-    bool TryChangeContent(string newContent, User user);
+    ChangeResult TryChangeContent(string newContent, User user);
 
     INotScored Clone();
 }

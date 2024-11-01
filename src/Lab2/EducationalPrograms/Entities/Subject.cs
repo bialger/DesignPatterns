@@ -1,4 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
@@ -41,12 +42,12 @@ public class Subject : IUnique, IEquatable<Subject>
 
     public IEnumerable<INotScored> Materials { get; }
 
-    public bool TryChangeName(string newName, User user)
+    public ChangeResult TryChangeName(string newName, User user)
     {
-        if (user.Id.Equals(_author.Id) is false) return false;
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
         Name = newName;
-        return true;
+        return new ChangeResult.Success();
     }
 
     public Subject Clone()
