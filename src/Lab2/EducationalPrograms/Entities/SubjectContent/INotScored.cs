@@ -1,7 +1,7 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 
-namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
 
 public interface INotScored : IUnique
 {

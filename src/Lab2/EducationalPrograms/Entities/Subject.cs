@@ -1,4 +1,5 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 

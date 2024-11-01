@@ -2,27 +2,29 @@
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
 using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
-namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
 
-public class LectureMaterials : INotScored
+public class LabWork : IScored
 {
     private readonly User _author;
     private readonly IdentifierGenerator _generator;
 
-    private LectureMaterials(
+    private LabWork(
         IdentifierGenerator generator,
         User author,
         string name,
         string description,
         Identifier? parentId,
-        string content)
+        Score score,
+        string criteria)
     {
         _generator = generator;
         _author = author;
         Name = name;
         Description = description;
         ParentId = parentId;
-        Content = content;
+        Score = score;
+        Criteria = criteria;
         Id = _generator.NewId();
     }
 
@@ -36,7 +38,9 @@ public class LectureMaterials : INotScored
 
     public Identifier? ParentId { get; }
 
-    public string Content { get; private set; }
+    public Score Score { get; }
+
+    public string Criteria { get; private set; }
 
     public ChangeResult TryChangeName(string newName, User user)
     {
@@ -54,38 +58,38 @@ public class LectureMaterials : INotScored
         return new ChangeResult.Success();
     }
 
-    public ChangeResult TryChangeContent(string newContent, User user)
+    public ChangeResult TryChangeCriteria(string newCriteria, User user)
     {
         if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
 
-        Content = newContent;
+        Criteria = newCriteria;
         return new ChangeResult.Success();
     }
 
-    INotScored INotScored.Clone()
+    IScored IScored.Clone()
     {
         return Clone();
     }
 
-    public LectureMaterials Clone()
+    public LabWork Clone()
     {
-        return new LectureMaterials(_generator, _author, Name, Description, Id, Content);
+        return new LabWork(_generator, _author, Name, Description, Id, Score, Criteria);
     }
 
-    public class LectureMaterialsFactory : INotScoredFactory
+    public class LabWorkFactory : IScoredFactory
     {
         private readonly IdentifierGenerator _generator;
         private readonly User _author;
 
-        public LectureMaterialsFactory(IdentifierGenerator generator, User author)
+        public LabWorkFactory(IdentifierGenerator generator, User author)
         {
             _generator = generator;
             _author = author;
         }
 
-        public INotScored Create(string name, string description, string content)
+        public IScored Create(string name, string description, Score score, string criteria)
         {
-            return new LectureMaterials(_generator, _author, name, description, null, content);
+            return new LabWork(_generator, _author, name, description, null, score, criteria);
         }
     }
 }

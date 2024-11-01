@@ -1,6 +1,6 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
 
-namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
 
 public interface IScoredFactory
 {
