@@ -71,12 +71,12 @@ public class LectureMaterials : INotScored
         return new LectureMaterials(_generator, _author, Name, Description, Id, Content);
     }
 
-    public class LectureMMaterialsFactory : INotScoredFactory
+    public class LectureMaterialsFactory : INotScoredFactory
     {
         private readonly IdentifierGenerator _generator;
         private readonly User _author;
 
-        public LectureMMaterialsFactory(IdentifierGenerator generator, User author)
+        public LectureMaterialsFactory(IdentifierGenerator generator, User author)
         {
             _generator = generator;
             _author = author;
