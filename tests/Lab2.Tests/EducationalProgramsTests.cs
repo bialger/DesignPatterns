@@ -63,10 +63,11 @@ public class EducationalProgramsTests
             .AddScoredWork(lab4)
             .AddMaterial(lecture1);
 
-        Subject? subject = subjectBuilder.Build();
+        SubjectBuildResult subjectResult = subjectBuilder.Build();
+        Subject? subject = (subjectResult as SubjectBuildResult.Success)?.NewSubject;
 
-        Assert.NotNull(subject);
-        Assert.IsType<ChangeResult.NotAuthorFailure>(subject.TryChangeName("New name", secondUser));
+        Assert.IsType<SubjectBuildResult.Success>(subjectResult);
+        Assert.IsType<ChangeResult.NotAuthorFailure>(subject?.TryChangeName("New name", secondUser));
     }
 
     [Fact]
@@ -123,13 +124,14 @@ public class EducationalProgramsTests
             .AddScoredWork(lab4)
             .AddMaterial(lecture1);
 
-        Subject? subject = subjectBuilder.Build();
+        SubjectBuildResult subjectResult = subjectBuilder.Build();
+        Subject? subject = (subjectResult as SubjectBuildResult.Success)?.NewSubject;
 
-        Assert.NotNull(subject);
-        Subject subjectClone = subject.Clone();
+        Assert.IsType<SubjectBuildResult.Success>(subjectResult);
+        Subject? subjectClone = subject?.Clone();
 
-        Assert.NotNull(subjectClone.ParentId);
-        Assert.Equal(subject.Id, subjectClone.ParentId);
+        Assert.NotNull(subjectClone?.ParentId);
+        Assert.Equal(subject?.Id, subjectClone.ParentId);
     }
 
     [Fact]
@@ -156,9 +158,9 @@ public class EducationalProgramsTests
             .AddScoredWork(lab4)
             .AddMaterial(lecture1);
 
-        Subject? subject = subjectBuilder.Build();
+        SubjectBuildResult subjectResult = subjectBuilder.Build();
 
-        Assert.Null(subject);
+        Assert.IsType<SubjectBuildResult.NotMaxScoreFailure>(subjectResult);
     }
 
     [Fact]
@@ -185,8 +187,8 @@ public class EducationalProgramsTests
             .AddScoredWork(lab4)
             .AddMaterial(lecture1);
 
-        Subject? subject = subjectBuilder.Build();
+        SubjectBuildResult subjectResult = subjectBuilder.Build();
 
-        Assert.Null(subject);
+        Assert.IsType<SubjectBuildResult.NotMaxScoreFailure>(subjectResult);
     }
 }

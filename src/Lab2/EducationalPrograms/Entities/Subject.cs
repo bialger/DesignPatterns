@@ -121,7 +121,7 @@ public class Subject : IUnique, IEquatable<Subject>
             return this;
         }
 
-        public Subject? Build()
+        public SubjectBuildResult Build()
         {
             if (_author is null)
             {
@@ -139,11 +139,16 @@ public class Subject : IUnique, IEquatable<Subject>
             }
 
             if (_scoredWorks.Sum(work => work.Score.Value) + _endTest.Scores.Value != Score.MaxValue)
-            {
-                return null;
-            }
+                return new SubjectBuildResult.NotMaxScoreFailure();
 
-            return new Subject(_generator, _author, null, _name, _endTest, _scoredWorks, _materials);
+            return new SubjectBuildResult.Success(new Subject(
+                _generator,
+                _author,
+                null,
+                _name,
+                _endTest,
+                _scoredWorks,
+                _materials));
         }
     }
 }
