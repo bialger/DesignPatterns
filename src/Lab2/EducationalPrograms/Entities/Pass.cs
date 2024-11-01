@@ -4,19 +4,19 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public class Pass : ISubjectTest
 {
-    public Pass(Point minPoints)
+    public Pass(Score minScores)
     {
-        Points = new Point(0);
-        Grades = new Dictionary<Point, string>
+        Scores = new Score(0);
+        Grades = new Dictionary<Score, string>
         {
-            { minPoints, "Pass" },
-            { new Point(0), "Fail" },
+            { minScores, "Pass" },
+            { new Score(0), "Fail" },
         };
     }
 
-    public Point Points { get; }
+    public Score Scores { get; }
 
-    public IReadOnlyDictionary<Point, string> Grades { get; }
+    public IReadOnlyDictionary<Score, string> Grades { get; }
 
     public ISubjectTest Clone()
     {

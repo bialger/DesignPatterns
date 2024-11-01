@@ -4,9 +4,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public interface ISubjectTest
 {
-    Point Points { get; }
+    Score Scores { get; }
 
-    IReadOnlyDictionary<Point, string> Grades { get; }
+    IReadOnlyDictionary<Score, string> Grades { get; }
 
     ISubjectTest Clone();
 }

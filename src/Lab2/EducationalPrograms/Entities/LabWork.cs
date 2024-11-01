@@ -14,7 +14,7 @@ public class LabWork : IScored
         string name,
         string description,
         Identifier? parentId,
-        Point score,
+        Score score,
         string criteria)
     {
         _generator = generator;
@@ -37,7 +37,7 @@ public class LabWork : IScored
 
     public Identifier? ParentId { get; }
 
-    public Point Score { get; }
+    public Score Score { get; }
 
     public string Criteria { get; private set; }
 
@@ -86,7 +86,7 @@ public class LabWork : IScored
             _author = author;
         }
 
-        public IScored Create(string name, string description, Point score, string criteria)
+        public IScored Create(string name, string description, Score score, string criteria)
         {
             return new LabWork(_generator, _author, name, description, null, score, criteria);
         }

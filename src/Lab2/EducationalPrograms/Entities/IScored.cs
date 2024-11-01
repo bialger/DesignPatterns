@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public interface IScored : IUnique, IAuthored, INamed, IDescribed, IParented
 {
-    Point Score { get; }
+    Score Score { get; }
 
     string Criteria { get; }
 

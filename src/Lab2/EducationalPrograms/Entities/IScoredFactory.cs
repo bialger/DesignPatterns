@@ -4,5 +4,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public interface IScoredFactory
 {
-    IScored Create(string name, string description, Point score, string criteria);
+    IScored Create(string name, string description, Score score, string criteria);
 }

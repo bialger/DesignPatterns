@@ -1,26 +1,26 @@
 ﻿namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
 
-public class Point : IEquatable<Point>
+public class Score : IEquatable<Score>
 {
-    public Point(int value)
+    public Score(int value)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(value);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(value, MaxValue);
         Value = value;
     }
 
-    public int MaxValue { get; } = 100;
+    public static int MaxValue => 100;
 
     public int Value { get; }
 
-    public bool Equals(Point? other)
+    public bool Equals(Score? other)
     {
         return other is not null && Value == other.Value;
     }
 
     public override bool Equals(object? obj)
     {
-        return obj is Point point && Equals(point);
+        return obj is Score point && Equals(point);
     }
 
     public override int GetHashCode()

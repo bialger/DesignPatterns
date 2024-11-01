@@ -4,26 +4,26 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 
 public class Exam : ISubjectTest
 {
-    public Exam(Point score)
+    public Exam(Score score)
     {
-        Points = score;
-        Grades = new Dictionary<Point, string>
+        Scores = score;
+        Grades = new Dictionary<Score, string>
         {
-            { new Point(90), "A" },
-            { new Point(84), "B" },
-            { new Point(74), "C" },
-            { new Point(68), "D" },
-            { new Point(60), "E" },
-            { new Point(0), "F" },
+            { new Score(90), "A" },
+            { new Score(84), "B" },
+            { new Score(74), "C" },
+            { new Score(68), "D" },
+            { new Score(60), "E" },
+            { new Score(0), "F" },
         };
     }
 
-    public Point Points { get; }
+    public Score Scores { get; }
 
-    public IReadOnlyDictionary<Point, string> Grades { get; }
+    public IReadOnlyDictionary<Score, string> Grades { get; }
 
     public ISubjectTest Clone()
     {
-        return new Exam(Points);
+        return new Exam(Scores);
     }
 }
