@@ -12,7 +12,7 @@ public class EducationalProgram : IUnique
         User author,
         string name,
         User supervisor,
-        IReadOnlyDictionary<Subject, int> subjectsPerSemesters)
+        IReadOnlyDictionary<int, IEnumerable<Subject>> subjectsPerSemesters)
     {
         Id = id;
         _author = author;
@@ -29,11 +29,11 @@ public class EducationalProgram : IUnique
 
     public User Supervisor { get; }
 
-    public IReadOnlyDictionary<Subject, int> SubjectsPerSemesters { get; }
+    public IReadOnlyDictionary<int, IEnumerable<Subject>> SubjectsPerSemesters { get; }
 
     public class EducationalProgramBuilder
     {
-        private readonly Dictionary<Subject, int> _subjectsPerSemesters;
+        private readonly Dictionary<int, List<Subject>> _subjectsPerSemesters;
         private readonly IdentifierGenerator _generator;
         private User? _author;
         private string? _name;
@@ -68,7 +68,12 @@ public class EducationalProgram : IUnique
 
         public EducationalProgramBuilder AddSubject(Subject subject, int semester)
         {
-            _subjectsPerSemesters.Add(subject, semester);
+            if (_subjectsPerSemesters.ContainsKey(semester) is false)
+            {
+                _subjectsPerSemesters[semester] = new List<Subject>();
+            }
+
+            _subjectsPerSemesters[semester].Add(subject);
             return this;
         }
 
@@ -89,7 +94,9 @@ public class EducationalProgram : IUnique
                 throw new ArgumentNullException($"No supervisor specified");
             }
 
-            return new EducationalProgram(_generator.NewId(), _author, _name, _supervisor, _subjectsPerSemesters);
+            IReadOnlyDictionary<int, IEnumerable<Subject>> subjectsPerSemesters = _subjectsPerSemesters
+                .ToDictionary(pair => pair.Key, pair => pair.Value.AsEnumerable());
+            return new EducationalProgram(_generator.NewId(), _author, _name, _supervisor, subjectsPerSemesters);
         }
     }
 }
