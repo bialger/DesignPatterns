@@ -30,9 +30,9 @@ public class EducationalProgram : IUnique
 
     public User Supervisor { get; }
 
-    public IEnumerable<Subject>? FindSubjectBySemester(int semester)
+    public IEnumerable<Subject> FindSubjectBySemester(int semester)
     {
-        return _subjectsPerSemesters.GetValueOrDefault(semester);
+        return _subjectsPerSemesters.TryGetValue(semester, out IEnumerable<Subject>? bySemester) ? bySemester : [];
     }
 
     public class EducationalProgramBuilder
