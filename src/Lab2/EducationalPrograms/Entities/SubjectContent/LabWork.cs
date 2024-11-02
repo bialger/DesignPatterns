@@ -84,7 +84,7 @@ public class LabWork : IScored
         private Score? _score;
         private string? _criteria;
 
-        public LabWorkBuilder(IdentifierGenerator generator, Identifier? parentId)
+        public LabWorkBuilder(IdentifierGenerator generator, Identifier? parentId = null)
         {
             _generator = generator;
             _parentId = parentId;

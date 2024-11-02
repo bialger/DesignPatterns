@@ -78,7 +78,7 @@ public class LectureMaterials : INotScored
         private string? _description;
         private string? _content;
 
-        public LectureMaterialsBuilder(IdentifierGenerator generator, Identifier? parentId)
+        public LectureMaterialsBuilder(IdentifierGenerator generator, Identifier? parentId = null)
         {
             _generator = generator;
             _parentId = parentId;
