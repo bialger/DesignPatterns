@@ -108,20 +108,11 @@ public class Subject : IUnique
 
         public SubjectBuildResult Build()
         {
-            if (_author is null)
-            {
-                throw new ArgumentNullException($"No author specified");
-            }
+            if (_author is null) throw new ArgumentNullException($"No author specified");
 
-            if (_name is null)
-            {
-                throw new ArgumentNullException($"No name specified");
-            }
+            if (_name is null) throw new ArgumentNullException($"No name specified");
 
-            if (_endTest is null)
-            {
-                throw new ArgumentNullException($"No end test specified");
-            }
+            if (_endTest is null) throw new ArgumentNullException($"No end test specified");
 
             if (_endTest.CanBePassed(new Score(_scoredWorks.Sum(work => work.Score.Value))) is false)
                 return new SubjectBuildResult.NotMaxScoreFailure();
@@ -151,6 +142,9 @@ public class Subject : IUnique
         public SubjectBuilder CreateFromOther(Subject other)
         {
             var builder = new SubjectBuilder(_generator);
+            var labWorkCreatingDirector = new LabWork.LabWorkCreatingDirector(_generator, _author);
+            var lectureMaterialsCreatingDirector =
+                new LectureMaterials.LectureMaterialsCreatingDirector(_generator, _author);
             builder.SetAuthor(_author)
                 .SetName(other.Name)
                 .SetEndTest(other.EndTest)
@@ -158,12 +152,12 @@ public class Subject : IUnique
 
             foreach (LabWork scoredWork in other.ScoredWorks)
             {
-                builder.AddScoredWork(scoredWork);
+                builder.AddScoredWork(labWorkCreatingDirector.CreateFromOther(scoredWork).Build());
             }
 
             foreach (LectureMaterials material in other.Materials)
             {
-                builder.AddMaterial(material);
+                builder.AddMaterial(lectureMaterialsCreatingDirector.CreateFromOther(material).Build());
             }
 
             return builder;
