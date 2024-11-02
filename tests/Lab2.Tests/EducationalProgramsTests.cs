@@ -109,6 +109,7 @@ public class EducationalProgramsTests
         var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
         var subjectBuilder = new Subject.SubjectBuilder(generator);
+        var subjectCreatingDirector = new Subject.SubjectCreatingDirector(generator, firstUser);
 
         IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
         IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
@@ -129,10 +130,16 @@ public class EducationalProgramsTests
         Subject? subject = (subjectResult as SubjectBuildResult.Success)?.NewSubject;
 
         Assert.IsType<SubjectBuildResult.Success>(subjectResult);
-        Subject? subjectClone = subject?.Clone();
 
-        Assert.NotNull(subjectClone?.ParentId);
-        Assert.Equal(subject?.Id, subjectClone.ParentId);
+        if (subject != null)
+        {
+            SubjectBuildResult subjectCopyResult = subjectCreatingDirector.CreateFromOther(subject).Build();
+            Assert.IsType<SubjectBuildResult.Success>(subjectCopyResult);
+            Subject? subjectClone = (subjectCopyResult as SubjectBuildResult.Success)?.NewSubject;
+
+            Assert.NotNull(subjectClone?.ParentId);
+            Assert.Equal(subject.Id, subjectClone.ParentId);
+        }
     }
 
     [Fact]

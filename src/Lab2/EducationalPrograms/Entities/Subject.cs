@@ -8,10 +8,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 public class Subject : IUnique
 {
     private readonly User _author;
-    private readonly IdentifierGenerator _generator;
 
     private Subject(
-        IdentifierGenerator generator,
+        Identifier id,
         User author,
         Identifier? parentId,
         string name,
@@ -19,14 +18,13 @@ public class Subject : IUnique
         IEnumerable<IScored> scoredWorks,
         IEnumerable<INotScored> materials)
     {
-        _generator = generator;
         _author = author;
+        Id = id;
         ParentId = parentId;
         Name = name;
         EndTest = endTest;
         ScoredWorks = scoredWorks;
         Materials = materials;
-        Id = _generator.NewId();
     }
 
     public Identifier Id { get; }
@@ -51,18 +49,12 @@ public class Subject : IUnique
         return new ChangeResult.Success();
     }
 
-    public Subject Clone()
-    {
-        IEnumerable<IScored> newScoredWorks = ScoredWorks.Select(work => work.Clone());
-        IEnumerable<INotScored> newMaterials = Materials.Select(material => material.Clone());
-        return new Subject(_generator, _author, Id, Name, EndTest, newScoredWorks, newMaterials);
-    }
-
     public class SubjectBuilder
     {
         private readonly List<IScored> _scoredWorks;
         private readonly List<INotScored> _materials;
         private readonly IdentifierGenerator _generator;
+        private Identifier? _parentId;
         private User? _author;
         private string? _name;
         private ISubjectTest? _endTest;
@@ -72,6 +64,7 @@ public class Subject : IUnique
             _scoredWorks = new List<IScored>();
             _materials = new List<INotScored>();
             _generator = generator;
+            _parentId = null;
             _author = null;
             _name = null;
             _endTest = null;
@@ -92,6 +85,12 @@ public class Subject : IUnique
         public SubjectBuilder SetEndTest(ISubjectTest endTest)
         {
             _endTest = endTest;
+            return this;
+        }
+
+        public SubjectBuilder AddParentId(Identifier parentId)
+        {
+            _parentId = parentId;
             return this;
         }
 
@@ -128,13 +127,46 @@ public class Subject : IUnique
                 return new SubjectBuildResult.NotMaxScoreFailure();
 
             return new SubjectBuildResult.Success(new Subject(
-                _generator,
+                _generator.NewId(),
                 _author,
-                null,
+                _parentId,
                 _name,
                 _endTest,
                 _scoredWorks,
                 _materials));
+        }
+    }
+
+    public class SubjectCreatingDirector
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly User _author;
+
+        public SubjectCreatingDirector(IdentifierGenerator generator, User author)
+        {
+            _generator = generator;
+            _author = author;
+        }
+
+        public SubjectBuilder CreateFromOther(Subject other)
+        {
+            var builder = new SubjectBuilder(_generator);
+            builder.SetAuthor(_author)
+                .SetName(other.Name)
+                .SetEndTest(other.EndTest)
+                .AddParentId(other.Id);
+
+            foreach (IScored scoredWork in other.ScoredWorks)
+            {
+                builder.AddScoredWork(scoredWork.Clone());
+            }
+
+            foreach (INotScored material in other.Materials)
+            {
+                builder.AddMaterial(material.Clone());
+            }
+
+            return builder;
         }
     }
 }
