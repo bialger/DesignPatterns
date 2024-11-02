@@ -4,7 +4,7 @@ using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
 
-public class LectureMaterials
+public class LectureMaterials : INotScored
 {
     private readonly User _author;
 
@@ -60,7 +60,16 @@ public class LectureMaterials
         return new ChangeResult.Success();
     }
 
-    public class LectureMaterialsBuilder
+    public INotScoredBuilder Direct(IdentifierGenerator generator)
+    {
+        return new LectureMaterialsBuilder(generator, Id)
+            .SetAuthor(_author)
+            .SetName(Name)
+            .SetDescription(Description)
+            .SetContent(Content);
+    }
+
+    public class LectureMaterialsBuilder : INotScoredBuilder
     {
         private readonly IdentifierGenerator _generator;
         private readonly Identifier? _parentId;
@@ -80,31 +89,31 @@ public class LectureMaterials
             _parentId = parentId;
         }
 
-        public LectureMaterialsBuilder SetAuthor(User author)
+        public INotScoredBuilder SetAuthor(User author)
         {
             _author = author;
             return this;
         }
 
-        public LectureMaterialsBuilder SetName(string name)
+        public INotScoredBuilder SetName(string name)
         {
             _name = name;
             return this;
         }
 
-        public LectureMaterialsBuilder SetDescription(string description)
+        public INotScoredBuilder SetDescription(string description)
         {
             _description = description;
             return this;
         }
 
-        public LectureMaterialsBuilder SetContent(string content)
+        public INotScoredBuilder SetContent(string content)
         {
             _content = content;
             return this;
         }
 
-        public LectureMaterials Build()
+        public INotScored Build()
         {
             if (_author is null)
             {
@@ -130,7 +139,7 @@ public class LectureMaterials
         }
     }
 
-    public class LectureMaterialsFactory
+    public class LectureMaterialsFactory : INotScoredFactory
     {
         private readonly IdentifierGenerator _generator;
         private readonly User _author;
@@ -141,30 +150,9 @@ public class LectureMaterials
             _author = author;
         }
 
-        public LectureMaterials Create(string name, string description, string content)
+        public INotScored Create(string name, string description, string content)
         {
             return new LectureMaterials(_generator.NewId(), _author, name, description, null, content);
-        }
-    }
-
-    public class LectureMaterialsCreatingDirector
-    {
-        private readonly IdentifierGenerator _generator;
-        private readonly User _author;
-
-        public LectureMaterialsCreatingDirector(IdentifierGenerator generator, User author)
-        {
-            _generator = generator;
-            _author = author;
-        }
-
-        public LectureMaterialsBuilder CreateFromOther(LectureMaterials other)
-        {
-            return new LectureMaterialsBuilder(_generator, other.Id)
-                .SetAuthor(_author)
-                .SetName(other.Name)
-                .SetDescription(other.Description)
-                .SetContent(other.Content);
         }
     }
 }
