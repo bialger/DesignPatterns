@@ -2,7 +2,5 @@
 
 public interface ISubjectTest
 {
-    Score Scores { get; }
-
-    IReadOnlyDictionary<Score, string> Grades { get; }
+    bool CanBePassed(Score score);
 }

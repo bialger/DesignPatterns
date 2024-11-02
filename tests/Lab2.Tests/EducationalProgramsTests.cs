@@ -173,12 +173,12 @@ public class EducationalProgramsTests
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
         var subjectBuilder = new Subject.SubjectBuilder(generator);
 
-        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
-        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
-        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
-        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
+        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria 1");
+        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(15), "Criteria 2");
+        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(15), "Criteria 3");
+        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(15), "Criteria 4");
         INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
-        ISubjectTest test = new Pass(new Score(15));
+        ISubjectTest test = new Pass(new Score(60));
         subjectBuilder.SetName("Subject")
             .SetAuthor(firstUser)
             .SetEndTest(test)

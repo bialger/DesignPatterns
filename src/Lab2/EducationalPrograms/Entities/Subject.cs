@@ -139,7 +139,7 @@ public class Subject : IUnique, IEquatable<Subject>
                 throw new ArgumentNullException($"No end test specified");
             }
 
-            if (_scoredWorks.Sum(work => work.Score.Value) + _endTest.Scores.Value != Score.MaxValue)
+            if (_endTest.CanBePassed(new Score(_scoredWorks.Sum(work => work.Score.Value))) is false)
                 return new SubjectBuildResult.NotMaxScoreFailure();
 
             return new SubjectBuildResult.Success(new Subject(

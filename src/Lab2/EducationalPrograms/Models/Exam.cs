@@ -2,21 +2,17 @@
 
 public class Exam : ISubjectTest
 {
+    private readonly Score _validScore = new Score(100);
+
+    private readonly Score _examScore;
+
     public Exam(Score score)
     {
-        Scores = score;
-        Grades = new Dictionary<Score, string>
-        {
-            { new Score(90), "A" },
-            { new Score(84), "B" },
-            { new Score(74), "C" },
-            { new Score(68), "D" },
-            { new Score(60), "E" },
-            { new Score(0), "F" },
-        };
+        _examScore = score;
     }
 
-    public Score Scores { get; }
-
-    public IReadOnlyDictionary<Score, string> Grades { get; }
+    public bool CanBePassed(Score score)
+    {
+        return score.Value + _examScore.Value == _validScore.Value;
+    }
 }

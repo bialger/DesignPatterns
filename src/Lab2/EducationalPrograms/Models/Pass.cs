@@ -2,17 +2,15 @@
 
 public class Pass : ISubjectTest
 {
+    private readonly Score _minScores;
+
     public Pass(Score minScores)
     {
-        Scores = new Score(0);
-        Grades = new Dictionary<Score, string>
-        {
-            { minScores, "Pass" },
-            { new Score(0), "Fail" },
-        };
+        _minScores = minScores;
     }
 
-    public Score Scores { get; }
-
-    public IReadOnlyDictionary<Score, string> Grades { get; }
+    public bool CanBePassed(Score score)
+    {
+        return score.Value >= _minScores.Value;
+    }
 }
