@@ -76,6 +76,88 @@ public class LabWork : IScored
         return new LabWork(_generator, _author, Name, Description, Id, Score, Criteria);
     }
 
+    public class LabWorkBuilder : IScoredBuilder
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly Identifier? _parentId;
+        private User? _author;
+        private string? _name;
+        private string? _description;
+        private Score? _score;
+        private string? _criteria;
+
+        public LabWorkBuilder(IdentifierGenerator generator, Identifier? parentId)
+        {
+            _generator = generator;
+            _parentId = parentId;
+            _author = null;
+            _name = null;
+            _description = null;
+            _score = null;
+            _criteria = null;
+        }
+
+        public IScoredBuilder SetAuthor(User author)
+        {
+            _author = author;
+            return this;
+        }
+
+        public IScoredBuilder SetName(string name)
+        {
+            _name = name;
+            return this;
+        }
+
+        public IScoredBuilder SetDescription(string description)
+        {
+            _description = description;
+            return this;
+        }
+
+        public IScoredBuilder SetScore(Score score)
+        {
+            _score = score;
+            return this;
+        }
+
+        public IScoredBuilder SetCriteria(string criteria)
+        {
+            _criteria = criteria;
+            return this;
+        }
+
+        public IScored Build()
+        {
+            if (_author is null)
+            {
+                throw new ArgumentNullException($"Author is not set");
+            }
+
+            if (_name is null)
+            {
+                throw new ArgumentNullException($"Name is not set");
+            }
+
+            if (_description is null)
+            {
+                throw new ArgumentNullException($"Description is not set");
+            }
+
+            if (_score is null)
+            {
+                throw new ArgumentNullException($"Score is not set");
+            }
+
+            if (_criteria is null)
+            {
+                throw new ArgumentNullException($"Criteria is not set");
+            }
+
+            return new LabWork(_generator, _author, _name, _description, _parentId, _score, _criteria);
+        }
+    }
+
     public class LabWorkFactory : IScoredFactory
     {
         private readonly IdentifierGenerator _generator;
@@ -90,6 +172,28 @@ public class LabWork : IScored
         public IScored Create(string name, string description, Score score, string criteria)
         {
             return new LabWork(_generator, _author, name, description, null, score, criteria);
+        }
+    }
+
+    public class LabWorkCreatingDirector
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly User _author;
+
+        public LabWorkCreatingDirector(IdentifierGenerator generator, User author)
+        {
+            _generator = generator;
+            _author = author;
+        }
+
+        public IScoredBuilder CreateFromOther(LabWork other)
+        {
+            return new LabWorkBuilder(_generator, other.ParentId)
+                .SetAuthor(_author)
+                .SetName(other.Name)
+                .SetDescription(other.Description)
+                .SetScore(other.Score)
+                .SetCriteria(other.Criteria);
         }
     }
 }

@@ -72,6 +72,76 @@ public class LectureMaterials : INotScored
         return new LectureMaterials(_generator, _author, Name, Description, Id, Content);
     }
 
+    public class LectureMaterialsBuilder : INotScoredBuilder
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly Identifier? _parentId;
+        private User? _author;
+        private string? _name;
+        private string? _description;
+        private string? _content;
+
+        public LectureMaterialsBuilder(IdentifierGenerator generator, Identifier? parentId)
+        {
+            _generator = generator;
+            _parentId = parentId;
+            _author = null;
+            _name = null;
+            _description = null;
+            _content = null;
+            _parentId = parentId;
+        }
+
+        public INotScoredBuilder SetAuthor(User author)
+        {
+            _author = author;
+            return this;
+        }
+
+        public INotScoredBuilder SetName(string name)
+        {
+            _name = name;
+            return this;
+        }
+
+        public INotScoredBuilder SetDescription(string description)
+        {
+            _description = description;
+            return this;
+        }
+
+        public INotScoredBuilder SetContent(string content)
+        {
+            _content = content;
+            return this;
+        }
+
+        public INotScored Build()
+        {
+            if (_author is null)
+            {
+                throw new ArgumentNullException($"Author is not set");
+            }
+
+            if (_name is null)
+            {
+                throw new ArgumentNullException($"Name is not set");
+            }
+
+            if (_description is null)
+            {
+                throw new ArgumentNullException($"Description is not set");
+            }
+
+            if (_content is null)
+            {
+                throw new ArgumentNullException($"Content is not set");
+            }
+
+            return new LectureMaterials(_generator, _author, _name, _description, _parentId, _content);
+        }
+    }
+
     public class LectureMaterialsFactory : INotScoredFactory
     {
         private readonly IdentifierGenerator _generator;
@@ -86,6 +156,27 @@ public class LectureMaterials : INotScored
         public INotScored Create(string name, string description, string content)
         {
             return new LectureMaterials(_generator, _author, name, description, null, content);
+        }
+    }
+
+    public class LectureMaterialsCreatingDirector
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly User _author;
+
+        public LectureMaterialsCreatingDirector(IdentifierGenerator generator, User author)
+        {
+            _generator = generator;
+            _author = author;
+        }
+
+        public INotScoredBuilder CreateFromOther(LectureMaterials other)
+        {
+            return new LectureMaterialsBuilder(_generator, other.ParentId)
+                .SetAuthor(_author)
+                .SetName(other.Name)
+                .SetDescription(other.Description)
+                .SetContent(other.Content);
         }
     }
 }
