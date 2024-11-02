@@ -49,22 +49,42 @@ public class Subject : IUnique
         return new ChangeResult.Success();
     }
 
+    public SubjectBuilder Direct(IdentifierGenerator generator)
+    {
+        SubjectBuilder builder = new SubjectBuilder(generator, Id)
+            .SetAuthor(_author)
+            .SetName(Name)
+            .SetEndTest(EndTest);
+
+        foreach (IScored scoredWork in ScoredWorks)
+        {
+            builder.AddScoredWork(scoredWork.Direct(generator).Build());
+        }
+
+        foreach (INotScored material in Materials)
+        {
+            builder.AddMaterial(material.Direct(generator).Build());
+        }
+
+        return builder;
+    }
+
     public class SubjectBuilder
     {
         private readonly List<IScored> _scoredWorks;
         private readonly List<INotScored> _materials;
         private readonly IdentifierGenerator _generator;
-        private Identifier? _parentId;
+        private readonly Identifier? _parentId;
         private User? _author;
         private string? _name;
         private ISubjectTest? _endTest;
 
-        public SubjectBuilder(IdentifierGenerator generator)
+        public SubjectBuilder(IdentifierGenerator generator, Identifier? parentId = null)
         {
             _scoredWorks = new List<IScored>();
             _materials = new List<INotScored>();
             _generator = generator;
-            _parentId = null;
+            _parentId = parentId;
             _author = null;
             _name = null;
             _endTest = null;
@@ -85,12 +105,6 @@ public class Subject : IUnique
         public SubjectBuilder SetEndTest(ISubjectTest endTest)
         {
             _endTest = endTest;
-            return this;
-        }
-
-        public SubjectBuilder AddParentId(Identifier parentId)
-        {
-            _parentId = parentId;
             return this;
         }
 
@@ -125,39 +139,6 @@ public class Subject : IUnique
                 _endTest,
                 _scoredWorks,
                 _materials));
-        }
-    }
-
-    public class SubjectCreatingDirector
-    {
-        private readonly IdentifierGenerator _generator;
-        private readonly User _author;
-
-        public SubjectCreatingDirector(IdentifierGenerator generator, User author)
-        {
-            _generator = generator;
-            _author = author;
-        }
-
-        public SubjectBuilder CreateFromOther(Subject other)
-        {
-            var builder = new SubjectBuilder(_generator);
-            builder.SetAuthor(_author)
-                .SetName(other.Name)
-                .SetEndTest(other.EndTest)
-                .AddParentId(other.Id);
-
-            foreach (IScored scoredWork in other.ScoredWorks)
-            {
-                builder.AddScoredWork(scoredWork.Direct(_generator).Build());
-            }
-
-            foreach (INotScored material in other.Materials)
-            {
-                builder.AddMaterial(material.Direct(_generator).Build());
-            }
-
-            return builder;
         }
     }
 }
