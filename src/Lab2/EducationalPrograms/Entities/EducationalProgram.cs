@@ -6,6 +6,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
 public class EducationalProgram : IUnique
 {
     private readonly User _author;
+    private readonly IReadOnlyDictionary<int, IEnumerable<Subject>> _subjectsPerSemesters;
 
     public EducationalProgram(
         Identifier id,
@@ -18,7 +19,7 @@ public class EducationalProgram : IUnique
         _author = author;
         Name = name;
         Supervisor = supervisor;
-        SubjectsPerSemesters = subjectsPerSemesters;
+        _subjectsPerSemesters = subjectsPerSemesters;
     }
 
     public Identifier Id { get; }
@@ -29,7 +30,10 @@ public class EducationalProgram : IUnique
 
     public User Supervisor { get; }
 
-    public IReadOnlyDictionary<int, IEnumerable<Subject>> SubjectsPerSemesters { get; }
+    public IEnumerable<Subject>? FindSubjectBySemester(int semester)
+    {
+        return _subjectsPerSemesters.GetValueOrDefault(semester);
+    }
 
     public class EducationalProgramBuilder
     {
