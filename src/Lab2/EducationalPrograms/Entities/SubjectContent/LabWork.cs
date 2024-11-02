@@ -4,7 +4,7 @@ using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
 
-public class LabWork : IScored
+public class LabWork
 {
     private readonly User _author;
 
@@ -64,7 +64,7 @@ public class LabWork : IScored
         return new ChangeResult.Success();
     }
 
-    public class LabWorkBuilder : IScoredBuilder
+    public class LabWorkBuilder
     {
         private readonly IdentifierGenerator _generator;
         private readonly Identifier? _parentId;
@@ -85,37 +85,37 @@ public class LabWork : IScored
             _criteria = null;
         }
 
-        public IScoredBuilder SetAuthor(User author)
+        public LabWorkBuilder SetAuthor(User author)
         {
             _author = author;
             return this;
         }
 
-        public IScoredBuilder SetName(string name)
+        public LabWorkBuilder SetName(string name)
         {
             _name = name;
             return this;
         }
 
-        public IScoredBuilder SetDescription(string description)
+        public LabWorkBuilder SetDescription(string description)
         {
             _description = description;
             return this;
         }
 
-        public IScoredBuilder SetScore(Score score)
+        public LabWorkBuilder SetScore(Score score)
         {
             _score = score;
             return this;
         }
 
-        public IScoredBuilder SetCriteria(string criteria)
+        public LabWorkBuilder SetCriteria(string criteria)
         {
             _criteria = criteria;
             return this;
         }
 
-        public IScored Build()
+        public LabWork Build()
         {
             if (_author is null)
             {
@@ -146,7 +146,7 @@ public class LabWork : IScored
         }
     }
 
-    public class LabWorkFactory : IScoredFactory
+    public class LabWorkFactory
     {
         private readonly IdentifierGenerator _generator;
         private readonly User _author;
@@ -157,7 +157,7 @@ public class LabWork : IScored
             _author = author;
         }
 
-        public IScored Create(string name, string description, Score score, string criteria)
+        public LabWork Create(string name, string description, Score score, string criteria)
         {
             return new LabWork(_generator.NewId(), _author, name, description, null, score, criteria);
         }
@@ -174,7 +174,7 @@ public class LabWork : IScored
             _author = author;
         }
 
-        public IScoredBuilder CreateFromOther(LabWork other)
+        public LabWorkBuilder CreateFromOther(LabWork other)
         {
             return new LabWorkBuilder(_generator, other.Id)
                 .SetAuthor(_author)

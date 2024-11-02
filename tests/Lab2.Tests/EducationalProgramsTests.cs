@@ -17,7 +17,7 @@ public class EducationalProgramsTests
         var secondUser = new User("Second", generator);
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
 
-        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
+        LabWork lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
 
         Assert.IsType<ChangeResult.NotAuthorFailure>(lab1.TryChangeCriteria("New criteria", secondUser));
         Assert.IsType<ChangeResult.NotAuthorFailure>(lab1.TryChangeName("New name", secondUser));
@@ -32,7 +32,7 @@ public class EducationalProgramsTests
         var secondUser = new User("Second", generator);
         var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
 
-        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        LectureMaterials lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
 
         Assert.IsType<ChangeResult.NotAuthorFailure>(lecture1.TryChangeContent("New criteria", secondUser));
         Assert.IsType<ChangeResult.NotAuthorFailure>(lecture1.TryChangeName("New name", secondUser));
@@ -49,11 +49,11 @@ public class EducationalProgramsTests
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
         var subjectBuilder = new Subject.SubjectBuilder(generator);
 
-        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
-        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
-        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
-        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
-        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        LabWork lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
+        LabWork lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
+        LabWork lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
+        LabWork lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
+        LectureMaterials lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
         ISubjectTest test = new Exam(new Score(15));
         subjectBuilder.SetName("Subject")
             .SetAuthor(firstUser)
@@ -79,9 +79,9 @@ public class EducationalProgramsTests
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
         var labWorkDirector = new LabWork.LabWorkCreatingDirector(generator, firstUser);
 
-        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
+        LabWork lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
 
-        IScored lab1Clone = labWorkDirector.CreateFromOther((LabWork)lab1).Build();
+        LabWork lab1Clone = labWorkDirector.CreateFromOther(lab1).Build();
 
         Assert.NotNull(lab1Clone.ParentId);
         Assert.Equal(lab1.Id, lab1Clone.ParentId);
@@ -95,9 +95,9 @@ public class EducationalProgramsTests
         var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
         var lectureMaterialsDirector = new LectureMaterials.LectureMaterialsCreatingDirector(generator, firstUser);
 
-        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        LectureMaterials lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
 
-        INotScored lecture1Clone = lectureMaterialsDirector.CreateFromOther((LectureMaterials)lecture1).Build();
+        LectureMaterials lecture1Clone = lectureMaterialsDirector.CreateFromOther(lecture1).Build();
 
         Assert.NotNull(lecture1Clone.ParentId);
         Assert.Equal(lecture1.Id, lecture1Clone.ParentId);
@@ -113,11 +113,11 @@ public class EducationalProgramsTests
         var subjectBuilder = new Subject.SubjectBuilder(generator);
         var subjectCreatingDirector = new Subject.SubjectCreatingDirector(generator, firstUser);
 
-        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
-        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
-        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
-        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
-        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        LabWork lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
+        LabWork lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
+        LabWork lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
+        LabWork lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(25), "Criteria 4");
+        LectureMaterials lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
         ISubjectTest test = new Exam(new Score(15));
         subjectBuilder.SetName("Subject")
             .SetAuthor(firstUser)
@@ -153,11 +153,11 @@ public class EducationalProgramsTests
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
         var subjectBuilder = new Subject.SubjectBuilder(generator);
 
-        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
-        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
-        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
-        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(20), "Criteria 4");
-        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        LabWork lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(20), "Criteria 1");
+        LabWork lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(20), "Criteria 2");
+        LabWork lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(20), "Criteria 3");
+        LabWork lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(20), "Criteria 4");
+        LectureMaterials lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
         ISubjectTest test = new Exam(new Score(15));
         subjectBuilder.SetName("Subject")
             .SetAuthor(firstUser)
@@ -182,11 +182,11 @@ public class EducationalProgramsTests
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
         var subjectBuilder = new Subject.SubjectBuilder(generator);
 
-        IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria 1");
-        IScored lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(15), "Criteria 2");
-        IScored lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(15), "Criteria 3");
-        IScored lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(15), "Criteria 4");
-        INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
+        LabWork lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria 1");
+        LabWork lab2 = labWorkFactory.Create("Lab2", "Second lab", new Score(15), "Criteria 2");
+        LabWork lab3 = labWorkFactory.Create("Lab3", "Third lab", new Score(15), "Criteria 3");
+        LabWork lab4 = labWorkFactory.Create("Lab4", "Fourth lab", new Score(15), "Criteria 4");
+        LectureMaterials lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
         ISubjectTest test = new Pass(new Score(60));
         subjectBuilder.SetName("Subject")
             .SetAuthor(firstUser)

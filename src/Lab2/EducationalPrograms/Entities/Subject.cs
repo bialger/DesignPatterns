@@ -15,8 +15,8 @@ public class Subject : IUnique
         Identifier? parentId,
         string name,
         ISubjectTest endTest,
-        IEnumerable<IScored> scoredWorks,
-        IEnumerable<INotScored> materials)
+        IEnumerable<LabWork> scoredWorks,
+        IEnumerable<LectureMaterials> materials)
     {
         _author = author;
         Id = id;
@@ -37,9 +37,9 @@ public class Subject : IUnique
 
     public ISubjectTest EndTest { get; }
 
-    public IEnumerable<IScored> ScoredWorks { get; }
+    public IEnumerable<LabWork> ScoredWorks { get; }
 
-    public IEnumerable<INotScored> Materials { get; }
+    public IEnumerable<LectureMaterials> Materials { get; }
 
     public ChangeResult TryChangeName(string newName, User user)
     {
@@ -51,8 +51,8 @@ public class Subject : IUnique
 
     public class SubjectBuilder
     {
-        private readonly List<IScored> _scoredWorks;
-        private readonly List<INotScored> _materials;
+        private readonly List<LabWork> _scoredWorks;
+        private readonly List<LectureMaterials> _materials;
         private readonly IdentifierGenerator _generator;
         private Identifier? _parentId;
         private User? _author;
@@ -61,8 +61,8 @@ public class Subject : IUnique
 
         public SubjectBuilder(IdentifierGenerator generator)
         {
-            _scoredWorks = new List<IScored>();
-            _materials = new List<INotScored>();
+            _scoredWorks = new List<LabWork>();
+            _materials = new List<LectureMaterials>();
             _generator = generator;
             _parentId = null;
             _author = null;
@@ -94,13 +94,13 @@ public class Subject : IUnique
             return this;
         }
 
-        public SubjectBuilder AddScoredWork(IScored scoredWork)
+        public SubjectBuilder AddScoredWork(LabWork scoredWork)
         {
             _scoredWorks.Add(scoredWork);
             return this;
         }
 
-        public SubjectBuilder AddMaterial(INotScored material)
+        public SubjectBuilder AddMaterial(LectureMaterials material)
         {
             _materials.Add(material);
             return this;
@@ -156,12 +156,12 @@ public class Subject : IUnique
                 .SetEndTest(other.EndTest)
                 .AddParentId(other.Id);
 
-            foreach (IScored scoredWork in other.ScoredWorks)
+            foreach (LabWork scoredWork in other.ScoredWorks)
             {
                 builder.AddScoredWork(scoredWork);
             }
 
-            foreach (INotScored material in other.Materials)
+            foreach (LectureMaterials material in other.Materials)
             {
                 builder.AddMaterial(material);
             }
