@@ -7,10 +7,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.Subje
 public class LabWork : IScored
 {
     private readonly User _author;
-    private readonly IdentifierGenerator _generator;
 
     private LabWork(
-        IdentifierGenerator generator,
+        Identifier id,
         User author,
         string name,
         string description,
@@ -18,14 +17,13 @@ public class LabWork : IScored
         Score score,
         string criteria)
     {
-        _generator = generator;
+        Id = id;
         _author = author;
         Name = name;
         Description = description;
         ParentId = parentId;
         Score = score;
         Criteria = criteria;
-        Id = _generator.NewId();
     }
 
     public Identifier Id { get; }
@@ -64,16 +62,6 @@ public class LabWork : IScored
 
         Criteria = newCriteria;
         return new ChangeResult.Success();
-    }
-
-    IScored IScored.Clone()
-    {
-        return Clone();
-    }
-
-    public LabWork Clone()
-    {
-        return new LabWork(_generator, _author, Name, Description, Id, Score, Criteria);
     }
 
     public class LabWorkBuilder : IScoredBuilder
@@ -154,7 +142,7 @@ public class LabWork : IScored
                 throw new ArgumentNullException($"Criteria is not set");
             }
 
-            return new LabWork(_generator, _author, _name, _description, _parentId, _score, _criteria);
+            return new LabWork(_generator.NewId(), _author, _name, _description, _parentId, _score, _criteria);
         }
     }
 
@@ -171,7 +159,7 @@ public class LabWork : IScored
 
         public IScored Create(string name, string description, Score score, string criteria)
         {
-            return new LabWork(_generator, _author, name, description, null, score, criteria);
+            return new LabWork(_generator.NewId(), _author, name, description, null, score, criteria);
         }
     }
 
@@ -188,7 +176,7 @@ public class LabWork : IScored
 
         public IScoredBuilder CreateFromOther(LabWork other)
         {
-            return new LabWorkBuilder(_generator, other.ParentId)
+            return new LabWorkBuilder(_generator, other.Id)
                 .SetAuthor(_author)
                 .SetName(other.Name)
                 .SetDescription(other.Description)

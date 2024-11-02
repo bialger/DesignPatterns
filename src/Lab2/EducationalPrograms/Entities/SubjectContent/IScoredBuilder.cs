@@ -13,4 +13,6 @@ public interface IScoredBuilder
     IScoredBuilder SetScore(Score score);
 
     IScoredBuilder SetCriteria(string criteria);
+
+    IScored Build();
 }

@@ -77,10 +77,11 @@ public class EducationalProgramsTests
         var generator = new IdentifierGenerator(new Identifier(0));
         var firstUser = new User("First", generator);
         var labWorkFactory = new LabWork.LabWorkFactory(generator, firstUser);
+        var labWorkDirector = new LabWork.LabWorkCreatingDirector(generator, firstUser);
 
         IScored lab1 = labWorkFactory.Create("Lab1", "First lab", new Score(10), "Criteria");
 
-        IScored lab1Clone = lab1.Clone();
+        IScored lab1Clone = labWorkDirector.CreateFromOther((LabWork)lab1).Build();
 
         Assert.NotNull(lab1Clone.ParentId);
         Assert.Equal(lab1.Id, lab1Clone.ParentId);
@@ -92,10 +93,11 @@ public class EducationalProgramsTests
         var generator = new IdentifierGenerator(new Identifier(0));
         var firstUser = new User("First", generator);
         var lectureMaterialsFactory = new LectureMaterials.LectureMaterialsFactory(generator, firstUser);
+        var lectureMaterialsDirector = new LectureMaterials.LectureMaterialsCreatingDirector(generator, firstUser);
 
         INotScored lecture1 = lectureMaterialsFactory.Create("Lecture1", "First lecture", "Content");
 
-        INotScored lecture1Clone = lecture1.Clone();
+        INotScored lecture1Clone = lectureMaterialsDirector.CreateFromOther((LectureMaterials)lecture1).Build();
 
         Assert.NotNull(lecture1Clone.ParentId);
         Assert.Equal(lecture1.Id, lecture1Clone.ParentId);

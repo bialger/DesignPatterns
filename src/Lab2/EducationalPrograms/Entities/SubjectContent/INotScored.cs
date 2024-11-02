@@ -20,6 +20,4 @@ public interface INotScored : IUnique
     ChangeResult TryChangeDescription(string newDescription, User user);
 
     ChangeResult TryChangeContent(string newContent, User user);
-
-    INotScored Clone();
 }

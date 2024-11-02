@@ -7,23 +7,21 @@ namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.Subje
 public class LectureMaterials : INotScored
 {
     private readonly User _author;
-    private readonly IdentifierGenerator _generator;
 
     private LectureMaterials(
-        IdentifierGenerator generator,
+        Identifier id,
         User author,
         string name,
         string description,
         Identifier? parentId,
         string content)
     {
-        _generator = generator;
+        Id = id;
         _author = author;
         Name = name;
         Description = description;
         ParentId = parentId;
         Content = content;
-        Id = _generator.NewId();
     }
 
     public Identifier Id { get; }
@@ -60,16 +58,6 @@ public class LectureMaterials : INotScored
 
         Content = newContent;
         return new ChangeResult.Success();
-    }
-
-    INotScored INotScored.Clone()
-    {
-        return Clone();
-    }
-
-    public LectureMaterials Clone()
-    {
-        return new LectureMaterials(_generator, _author, Name, Description, Id, Content);
     }
 
     public class LectureMaterialsBuilder : INotScoredBuilder
@@ -138,7 +126,7 @@ public class LectureMaterials : INotScored
                 throw new ArgumentNullException($"Content is not set");
             }
 
-            return new LectureMaterials(_generator, _author, _name, _description, _parentId, _content);
+            return new LectureMaterials(_generator.NewId(), _author, _name, _description, _parentId, _content);
         }
     }
 
@@ -155,7 +143,7 @@ public class LectureMaterials : INotScored
 
         public INotScored Create(string name, string description, string content)
         {
-            return new LectureMaterials(_generator, _author, name, description, null, content);
+            return new LectureMaterials(_generator.NewId(), _author, name, description, null, content);
         }
     }
 
@@ -172,7 +160,7 @@ public class LectureMaterials : INotScored
 
         public INotScoredBuilder CreateFromOther(LectureMaterials other)
         {
-            return new LectureMaterialsBuilder(_generator, other.ParentId)
+            return new LectureMaterialsBuilder(_generator, other.Id)
                 .SetAuthor(_author)
                 .SetName(other.Name)
                 .SetDescription(other.Description)

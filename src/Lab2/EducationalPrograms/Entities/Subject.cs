@@ -158,12 +158,12 @@ public class Subject : IUnique
 
             foreach (IScored scoredWork in other.ScoredWorks)
             {
-                builder.AddScoredWork(scoredWork.Clone());
+                builder.AddScoredWork(scoredWork);
             }
 
             foreach (INotScored material in other.Materials)
             {
-                builder.AddMaterial(material.Clone());
+                builder.AddMaterial(material);
             }
 
             return builder;

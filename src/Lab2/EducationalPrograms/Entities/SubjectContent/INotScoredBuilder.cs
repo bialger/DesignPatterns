@@ -9,4 +9,6 @@ public interface INotScoredBuilder
     INotScoredBuilder SetDescription(string description);
 
     INotScoredBuilder SetContent(string content);
+
+    INotScored Build();
 }

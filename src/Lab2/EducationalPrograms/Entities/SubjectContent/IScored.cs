@@ -22,6 +22,4 @@ public interface IScored : IUnique
     ChangeResult TryChangeDescription(string newDescription, User user);
 
     ChangeResult TryChangeCriteria(string newCriteria, User user);
-
-    IScored Clone();
 }
