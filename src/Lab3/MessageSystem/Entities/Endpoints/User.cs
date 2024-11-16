@@ -4,45 +4,52 @@ namespace Itmo.ObjectOrientedProgramming.Lab3.MessageSystem.Entities.Endpoints;
 
 public class User : IMessageEndpoint
 {
-    private readonly Dictionary<string, MessageStatus> _messages;
+    private readonly List<MessageAndStatus> _messages;
 
     public User()
     {
         _messages = [];
     }
 
+    public IEnumerable<string> Messages => _messages.Select(item => item.Message);
+
     public void SendMessage(string message)
     {
-        if (_messages.ContainsKey(message)) return;
-
-        _messages[message] = new MessageStatus();
+        _messages.Add(new MessageAndStatus(message));
     }
 
     public UserReadMessageResult ReadMessage(string message)
     {
-        if (_messages.ContainsKey(message) is false)
-        {
-            return new UserReadMessageResult.NoSuchMessageFailure();
-        }
-
-        return _messages[message].TryMarkAsRead()
-            ? new UserReadMessageResult.Success()
-            : new UserReadMessageResult.AlreadyReadFailure();
+        return _messages
+            .Where(item => item.Message == message)
+            .Select<MessageAndStatus, UserReadMessageResult>(item =>
+                item.TryMarkAsRead()
+                    ? new UserReadMessageResult.Success()
+                    : new UserReadMessageResult.AlreadyReadFailure())
+            .DefaultIfEmpty(new UserReadMessageResult.NoSuchMessageFailure())
+            .First();
     }
 
     public MessageCheckResult CheckMessage(string message)
     {
-        if (_messages.ContainsKey(message) is false)
-        {
-            return new MessageCheckResult.NotContains();
-        }
-
-        return new MessageCheckResult.Contains(_messages[message].IsRead);
+        return _messages
+            .Where(item => item.Message == message)
+            .Select(item => new MessageCheckResult.Contains(item.IsRead))
+            .DefaultIfEmpty<MessageCheckResult>(new MessageCheckResult.NotContains())
+            .First();
     }
 
-    private class MessageStatus
+    private class MessageAndStatus : IEquatable<MessageAndStatus>
     {
-        public bool IsRead { get; private set; } = false;
+        public MessageAndStatus(string message)
+        {
+            Message = message;
+            IsRead = false;
+        }
+
+        public string Message { get; }
+
+        public bool IsRead { get; private set; }
 
         public bool TryMarkAsRead()
         {
@@ -50,6 +57,21 @@ public class User : IMessageEndpoint
 
             IsRead = true;
             return true;
+        }
+
+        public bool Equals(MessageAndStatus? other)
+        {
+            return other is not null && Message == other.Message;
+        }
+
+        public override bool Equals(object? obj)
+        {
+            return obj is MessageAndStatus other && Equals(other);
+        }
+
+        public override int GetHashCode()
+        {
+            return Message.GetHashCode(StringComparison.Ordinal);
         }
     }
 }
