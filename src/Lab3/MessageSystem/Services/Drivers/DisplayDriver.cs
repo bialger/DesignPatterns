@@ -22,6 +22,6 @@ public class DisplayDriver : IDisplayDriver
 
     public void Clean()
     {
-        throw new NotImplementedException();
+        _writer.Clean();
     }
 }
