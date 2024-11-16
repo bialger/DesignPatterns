@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.MessageSystem.Entities.Endpoints;
 
-public class User : IMessageEndpoint
+public class User
 {
     private readonly List<MessageAndStatus> _messages;
 

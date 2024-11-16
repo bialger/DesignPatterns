@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.MessageSystem.Entities.Endpoints;
 
-public class Messenger : IMessageEndpoint
+public class Messenger
 {
     private readonly IWriter _writer;
 

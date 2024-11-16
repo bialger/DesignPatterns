@@ -3,7 +3,7 @@ using System.Drawing;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.MessageSystem.Entities.Endpoints;
 
-public class Display : IMessageEndpoint
+public class Display
 {
     private readonly IDisplayDriver _displayDriver;
 

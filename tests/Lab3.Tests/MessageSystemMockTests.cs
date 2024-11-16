@@ -18,8 +18,8 @@ public class MessageSystemMockTests
         var minImportanceLevel = new ImportanceLevel(3);
         var badMessage = new Message("Rewrite this", "Please, rewrite this project in Rust.", new ImportanceLevel(2));
         var topicBuilder = new Topic.TopicBuilder();
-        IMessageEndpoint substituteEndpoint = Substitute.For<IMessageEndpoint>();
-        IAddressee endpointAddressee = new EndpointAddressee(substituteEndpoint);
+        User substituteEndpoint = Substitute.For<User>();
+        IAddressee endpointAddressee = new UserAddressee(substituteEndpoint);
         var filteringAddressee = new FilteringAddressee(endpointAddressee, minImportanceLevel);
         Topic topic = topicBuilder
             .AddAddressee(filteringAddressee)
@@ -37,9 +37,9 @@ public class MessageSystemMockTests
     {
         var goodMessage = new Message("Network", "Please, fix the network connection ASAP.", new ImportanceLevel(0));
         var topicBuilder = new Topic.TopicBuilder();
-        ILogger substituteLogger = Substitute.For<ILogger>();
-        IMessageEndpoint substituteEndpoint = Substitute.For<IMessageEndpoint>();
-        IAddressee endpointAddressee = new EndpointAddressee(substituteEndpoint);
+        Logger substituteLogger = Substitute.For<Logger>(new ConsoleWriter());
+        User substituteEndpoint = Substitute.For<User>();
+        IAddressee endpointAddressee = new UserAddressee(substituteEndpoint);
         var loggingAddressee = new LoggingAddressee(endpointAddressee, substituteLogger);
         Topic topic = topicBuilder
             .AddAddressee(loggingAddressee)
@@ -56,7 +56,7 @@ public class MessageSystemMockTests
     public void SendMessage_ShouldWriteProperly_WhenMessageSendViaMessenger()
     {
         var goodMessage = new Message("Network", "Please, fix the network connection ASAP.", new ImportanceLevel(0));
-        IWriter substituteWriter = Substitute.For<IWriter>();
+        ConsoleWriter substituteWriter = Substitute.For<ConsoleWriter>();
         var messenger = new Messenger(substituteWriter);
 
         messenger.SendMessage(goodMessage.ToString());

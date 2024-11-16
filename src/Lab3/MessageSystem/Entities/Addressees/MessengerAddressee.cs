@@ -4,18 +4,18 @@ using Itmo.ObjectOrientedProgramming.Lab3.MessageSystem.Models.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.MessageSystem.Entities.Addressees;
 
-public class EndpointAddressee : IAddressee
+public class MessengerAddressee : IAddressee
 {
-    private readonly IMessageEndpoint _endpoint;
+    private readonly Messenger _user;
 
-    public EndpointAddressee(IMessageEndpoint endpoint)
+    public MessengerAddressee(Messenger user)
     {
-        _endpoint = endpoint;
+        _user = user;
     }
 
     public MessageDeliveryResult PassMessage(Message message)
     {
-        _endpoint.SendMessage(message.ToString());
+        _user.SendMessage(message.ToString());
         return new MessageDeliveryResult.Success();
     }
 }

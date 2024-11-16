@@ -57,7 +57,7 @@ public class MessageSystemTests
         var goodMessage = new Message("Rewrite this", "Please, rewrite this project in Rust.", new ImportanceLevel(3));
         var topicBuilder = new Topic.TopicBuilder();
         var userEndpoint = new User();
-        IAddressee endpointAddressee = new EndpointAddressee(userEndpoint);
+        IAddressee endpointAddressee = new UserAddressee(userEndpoint);
         var filteringAddressee = new FilteringAddressee(endpointAddressee, minImportanceLevel);
         Topic topic = topicBuilder
             .AddAddressee(filteringAddressee)
