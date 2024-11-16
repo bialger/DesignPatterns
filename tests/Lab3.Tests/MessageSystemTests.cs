@@ -70,5 +70,6 @@ public class MessageSystemTests
 
         Assert.IsType<TopicSendMessageResult.Failure>(result);
         Assert.IsType<MessageCheckResult.Contains>(checkResult);
+        Assert.Single(userEndpoint.Messages);
     }
 }
