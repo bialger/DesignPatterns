@@ -53,7 +53,7 @@ public class MessageSystemMockTests
     }
 
     [Fact]
-    public void PassMessage_ShouldWriteProperly_WhenMessageSendViaMessenger()
+    public void SendMessage_ShouldWriteProperly_WhenMessageSendViaMessenger()
     {
         var goodMessage = new Message("Network", "Please, fix the network connection ASAP.", new ImportanceLevel(0));
         IWriter substituteWriter = Substitute.For<IWriter>();
