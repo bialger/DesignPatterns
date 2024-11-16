@@ -18,16 +18,22 @@ public class Topic
 
     public TopicSendMessageResult PassMessage(Message message)
     {
-        return _addressees.Select(addressee => addressee.PassMessage(message))
-            .OfType<MessageDeliveryResult.Failure>()
-            .Any()
-            ? new TopicSendMessageResult.Failure()
-            : new TopicSendMessageResult.Success();
+        TopicSendMessageResult result = new TopicSendMessageResult.Success();
+
+        foreach (IAddressee addressee in _addressees)
+        {
+            if (addressee.PassMessage(message) is not MessageDeliveryResult.Success)
+            {
+                result = new TopicSendMessageResult.Failure();
+            }
+        }
+
+        return result;
     }
 
     public class TopicBuilder
     {
-        private readonly List<IAddressee> _addressees = [];
+        private readonly List<IAddressee> _addressees = new();
         private string _name = string.Empty;
 
         public TopicBuilder AddAddressee(IAddressee addressee)

@@ -14,17 +14,19 @@ public class GroupAddressee : IAddressee
 
     public MessageDeliveryResult PassMessage(Message message)
     {
+        MessageDeliveryResult result = new MessageDeliveryResult.Success();
+
         foreach (IAddressee addressee in _addressees)
         {
-            MessageDeliveryResult result = addressee.PassMessage(message);
+            MessageDeliveryResult deliveryResult = addressee.PassMessage(message);
 
-            if (result is MessageDeliveryResult.Failure)
+            if (deliveryResult is not MessageDeliveryResult.Success)
             {
-                return result;
+                result = deliveryResult;
             }
         }
 
-        return new MessageDeliveryResult.Success();
+        return result;
     }
 
     public class GroupAddresseeBuilder
