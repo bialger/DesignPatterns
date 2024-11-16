@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab3.MessageSystem.Services.Loggers;
 
-public class Logger
+public class Logger : ILogger
 {
     private readonly IWriter _writer;
 
