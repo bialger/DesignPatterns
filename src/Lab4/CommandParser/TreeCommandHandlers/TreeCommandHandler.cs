@@ -4,13 +4,6 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeCommandHandlers;
 
 public class TreeCommandHandler : CommandHandlerBase
 {
-    private readonly ICommandHandler _nextLevelHandler;
-
-    public TreeCommandHandler(ICommandHandler nextLevelHandler)
-    {
-        _nextLevelHandler = nextLevelHandler;
-    }
-
     public override ICommandBuilder? Handle(IEnumerator<string> arguments)
     {
         if (arguments.Current != "tree")
@@ -23,6 +16,6 @@ public class TreeCommandHandler : CommandHandlerBase
             return null;
         }
 
-        return _nextLevelHandler.Handle(arguments);
+        return NextHandler?.Handle(arguments);
     }
 }
