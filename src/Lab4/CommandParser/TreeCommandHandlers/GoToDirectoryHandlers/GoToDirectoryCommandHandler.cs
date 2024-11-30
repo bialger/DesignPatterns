@@ -13,6 +13,11 @@ public class GoToDirectoryCommandHandler : CommandHandlerBase
 
     public override ICommandBuilder? Handle(IEnumerator<string> arguments)
     {
+        if (arguments.Current != "goto")
+        {
+            return NextHandler?.Handle(arguments);
+        }
+
         var commandBuilder = new GoToDirectoryCommand.GoToDirectoryCommandBuilder();
 
         if (!arguments.MoveNext())

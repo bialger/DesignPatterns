@@ -13,6 +13,11 @@ public class CreateDirectoryTreeCommandHandler : CommandHandlerBase
 
     public override ICommandBuilder? Handle(IEnumerator<string> arguments)
     {
+        if (arguments.Current != "list")
+        {
+            return NextHandler?.Handle(arguments);
+        }
+
         var commandBuilder = new CreateDirectoryTreeCommand.CreateDirectoryTreeCommandBuilder();
 
         if (!arguments.MoveNext())

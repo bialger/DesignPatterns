@@ -13,6 +13,11 @@ public class ConnectCommandHandler : CommandHandlerBase
 
     public override ICommandBuilder? Handle(IEnumerator<string> arguments)
     {
+        if (arguments.Current != "connect")
+        {
+            return NextHandler?.Handle(arguments);
+        }
+
         var commandBuilder = new ConnectCommand.ConnectCommandBuilder();
 
         if (!arguments.MoveNext())
