@@ -5,7 +5,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="CommandParser\ConnectionCommandHandlers\" />
       <Folder Include="CommandParser\FileCommandHandlers\CopyFileHandlers\" />
       <Folder Include="CommandParser\FileCommandHandlers\DeleteFileHandlers\" />
       <Folder Include="CommandParser\FileCommandHandlers\MoveFileHandlers\" />
