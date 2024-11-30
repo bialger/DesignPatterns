@@ -5,7 +5,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="CommandParser\" />
+      <Folder Include="CommandParser\ConnectionCommandHandlers\" />
+      <Folder Include="CommandParser\FileCommandHandlers\" />
+      <Folder Include="CommandParser\TreeCommandHandlers\" />
     </ItemGroup>
 
 </Project>
