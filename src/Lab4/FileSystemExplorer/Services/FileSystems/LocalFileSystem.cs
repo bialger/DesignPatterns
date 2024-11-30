@@ -109,7 +109,7 @@ public class LocalFileSystem : IFileSystem
         return new DirectoryOperationResult.Success(root.Accept(visitor));
     }
 
-    public FileOperationResult ShowFile(string path)
+    public FileOperationResult ReadFile(string path)
     {
         if (string.IsNullOrWhiteSpace(path))
         {
@@ -240,7 +240,7 @@ public class LocalFileSystem : IFileSystem
 
         if (resolvedNewPath is null)
         {
-            return new FileOperationResult.UnknownFailure("Can't resolve new path");
+            return new FileOperationResult.NotExistsFailure();
         }
 
         if (new FileInfo(resolvedNewPath).Attributes.HasFlag(FileAttributes.Directory))

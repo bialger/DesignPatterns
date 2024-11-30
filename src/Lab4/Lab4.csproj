@@ -6,7 +6,6 @@
 
     <ItemGroup>
       <Folder Include="CommandParser\" />
-      <Folder Include="FileSystemExplorer\Entities\" />
     </ItemGroup>
 
 </Project>

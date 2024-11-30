@@ -12,7 +12,7 @@ public interface IFileSystem
 
     DirectoryOperationResult CreateDirectoryTree(int depth, OutputFormatter outputFormatter);
 
-    FileOperationResult ShowFile(string path);
+    FileOperationResult ReadFile(string path);
 
     FileOperationResult CopyFile(string sourcePath, string destinationPath);
 
