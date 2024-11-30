@@ -7,6 +7,16 @@ public class ConnectTypeCommandHandler : ConnectDataCommandHandlerBase
 {
     public override ConnectCommand.ConnectCommandBuilder? Handle(IEnumerator<string> arguments, ConnectCommand.ConnectCommandBuilder builder)
     {
+        if (arguments.Current != "-m")
+        {
+            return NextHandler?.Handle(arguments, builder);
+        }
+
+        if (!arguments.MoveNext())
+        {
+            return null;
+        }
+
         IFileSystem? fileSystem = arguments.Current switch
         {
             "local" => new LocalFileSystem(null),
