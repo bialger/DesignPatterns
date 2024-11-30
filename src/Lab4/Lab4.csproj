@@ -6,8 +6,13 @@
 
     <ItemGroup>
       <Folder Include="CommandParser\ConnectionCommandHandlers\" />
-      <Folder Include="CommandParser\FileCommandHandlers\" />
-      <Folder Include="CommandParser\TreeCommandHandlers\" />
+      <Folder Include="CommandParser\FileCommandHandlers\CopyFileHandlers\" />
+      <Folder Include="CommandParser\FileCommandHandlers\DeleteFileHandlers\" />
+      <Folder Include="CommandParser\FileCommandHandlers\MoveFileHandlers\" />
+      <Folder Include="CommandParser\FileCommandHandlers\ReadFileHandlers\" />
+      <Folder Include="CommandParser\FileCommandHandlers\RenameFileHandlers\" />
+      <Folder Include="CommandParser\TreeCommandHandlers\CreateDirectoryTreeHandlers\" />
+      <Folder Include="CommandParser\TreeCommandHandlers\GoToDirectoryHandlers\" />
     </ItemGroup>
 
 </Project>

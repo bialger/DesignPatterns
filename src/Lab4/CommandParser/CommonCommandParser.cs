@@ -14,12 +14,11 @@ public class CommonCommandParser : ICommandParser
     public IEnumerable<ICommandBuilder> Parse(IEnumerable<string> arguments)
     {
         using IEnumerator<string> request = arguments.GetEnumerator();
-        ICommandBuilder? builder = null;
         List<ICommandBuilder> result = [];
 
         while (request.MoveNext())
         {
-            builder = _handler.Handle(request, builder);
+            ICommandBuilder? builder = _handler.Handle(request);
 
             if (builder is not null)
             {
