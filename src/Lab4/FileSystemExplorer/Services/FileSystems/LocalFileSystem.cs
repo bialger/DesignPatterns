@@ -85,6 +85,29 @@ public class LocalFileSystem : IFileSystem
             return new DirectoryOperationResult.IsFileFailure();
         }
 
+        try
+        {
+            IEnumerable<string> accessCheck = Directory.EnumerateFileSystemEntries(potentialPath);
+
+            // Check the ability to access anything in the directory
+            foreach (string tmp in accessCheck)
+            {
+                break;
+            }
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return new DirectoryOperationResult.AccessDeniedFailure();
+        }
+        catch (IOException)
+        {
+            return new DirectoryOperationResult.IsFileFailure();
+        }
+        catch (Exception e)
+        {
+            return new DirectoryOperationResult.UnknownFailure(e.Message);
+        }
+
         _rootPath = potentialPath;
         return new DirectoryOperationResult.Success(_rootPath);
     }
@@ -164,6 +187,11 @@ public class LocalFileSystem : IFileSystem
             return new FileOperationResult.NotExistsFailure();
         }
 
+        if (File.Exists(resolvedSourcePath) is false)
+        {
+            return new FileOperationResult.NotExistsFailure();
+        }
+
         if (new FileInfo(resolvedSourcePath).Attributes.HasFlag(FileAttributes.Directory) ||
             new FileInfo(resolvedDestinationPath).Attributes.HasFlag(FileAttributes.Directory))
         {
@@ -195,6 +223,11 @@ public class LocalFileSystem : IFileSystem
         string? resolvedPath = ResolvePath(path);
 
         if (resolvedPath is null)
+        {
+            return new FileOperationResult.NotExistsFailure();
+        }
+
+        if (File.Exists(resolvedPath) is false)
         {
             return new FileOperationResult.NotExistsFailure();
         }
@@ -245,6 +278,11 @@ public class LocalFileSystem : IFileSystem
             return new FileOperationResult.NotExistsFailure();
         }
 
+        if (File.Exists(resolvedOldPath) is false)
+        {
+            return new FileOperationResult.NotExistsFailure();
+        }
+
         if (new FileInfo(resolvedNewPath).Attributes.HasFlag(FileAttributes.Directory))
         {
             return new FileOperationResult.IsDirectoryFailure();
@@ -276,6 +314,11 @@ public class LocalFileSystem : IFileSystem
         string? resolvedDestinationPath = ResolvePath(destinationPath);
 
         if (resolvedDestinationPath is null || resolvedSourcePath is null)
+        {
+            return new FileOperationResult.NotExistsFailure();
+        }
+
+        if (File.Exists(resolvedSourcePath) is false)
         {
             return new FileOperationResult.NotExistsFailure();
         }
