@@ -6,15 +6,14 @@ public class CommonCommandParser : ICommandParser
 {
     private readonly ICommandHandler _handler;
 
-    private CommonCommandParser(ICommandHandler handler)
+    public CommonCommandParser(ICommandHandler handler)
     {
         _handler = handler;
     }
 
-    public IEnumerable<ICommandBuilder> Parse(IEnumerable<string> arguments)
+    public ICommand? Parse(IEnumerable<string> arguments)
     {
         using IEnumerator<string> request = arguments.GetEnumerator();
-        List<ICommandBuilder> result = [];
 
         while (request.MoveNext())
         {
@@ -22,39 +21,10 @@ public class CommonCommandParser : ICommandParser
 
             if (builder is not null)
             {
-                result.Add(builder);
+                return builder.Build();
             }
         }
 
-        return result;
-    }
-
-    public class CommonCommandParserBuilder
-    {
-        private ICommandHandler? _handler;
-
-        public CommonCommandParserBuilder AddHandler(ICommandHandler handler)
-        {
-            if (_handler is null)
-            {
-                _handler = handler;
-            }
-            else
-            {
-                _handler.AddNext(handler);
-            }
-
-            return this;
-        }
-
-        public ICommandParser Build()
-        {
-            if (_handler is null)
-            {
-                throw new ArgumentNullException(nameof(_handler), "Handler is not set.");
-            }
-
-            return new CommonCommandParser(_handler);
-        }
+        return null;
     }
 }

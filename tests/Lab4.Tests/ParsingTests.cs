@@ -10,20 +10,30 @@ public class ParsingTests
     [Fact]
     public void ShouldBeEqual_ParseArgumentsAndCreate_WhenParsedDisconnect()
     {
+        // Arrange
         ICommandHandler commandHandler = new DisconnectCommandHandler();
         List<string> args = ["disconnect"];
-        ICommandParser parser = new CommonCommandParser.CommonCommandParserBuilder().AddHandler(commandHandler).Build();
-        IEnumerable<ICommandBuilder> command = parser.Parse(args);
-        Assert.IsType<DisconnectCommand.DisconnectCommandBuilder>(command.First());
+        var parser = new CommonCommandParser(commandHandler);
+
+        // Act
+        ICommand? command = parser.Parse(args);
+
+        // Assert
+        Assert.IsType<DisconnectCommand.DisconnectCommandBuilder>(command);
     }
 
     [Fact]
     public void ShouldParseNothing_ParseArgumentsAndCreate_WhenParsedNotDisconnect()
     {
+        // Arrange
         ICommandHandler commandHandler = new DisconnectCommandHandler();
         List<string> args = ["discord"];
-        ICommandParser parser = new CommonCommandParser.CommonCommandParserBuilder().AddHandler(commandHandler).Build();
-        IEnumerable<ICommandBuilder> command = parser.Parse(args);
-        Assert.Empty(command);
+        var parser = new CommonCommandParser(commandHandler);
+
+        // Act
+        ICommand? command = parser.Parse(args);
+
+        // Assert
+        Assert.Null(command);
     }
 }

@@ -4,5 +4,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
 public interface ICommandParser
 {
-    IEnumerable<ICommandBuilder> Parse(IEnumerable<string> arguments);
+    ICommand? Parse(IEnumerable<string> arguments);
 }
