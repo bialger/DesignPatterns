@@ -1,5 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.Writers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileCommandHandlers.ReadFileHandlers;
 
@@ -20,11 +20,16 @@ public class ReadFileModeCommandHandler : ReadFileDataCommandHandlerBase
         }
 
         // No mode specified in the task
-        OutputFormatter? formatter = arguments.Current switch
+        IWriter? writer = arguments.Current switch
         {
-            "normal" => new OutputFormatter.OutputFormatterBuilder().Build(),
+            "console" => new ConsoleWriter(),
             _ => null,
         };
+
+        if (writer is not null)
+        {
+            builder.SetWriter(writer);
+        }
 
         if (arguments.MoveNext() && NextHandler is not null)
         {

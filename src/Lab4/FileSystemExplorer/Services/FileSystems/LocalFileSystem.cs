@@ -1,5 +1,6 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.FileTreeStructure;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.Writers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
 
@@ -134,7 +135,7 @@ public class LocalFileSystem : IFileSystem
         return new DirectoryOperationResult.Success(root.Accept(visitor));
     }
 
-    public FileOperationResult ReadFile(string path)
+    public FileOperationResult ReadFile(string path, IWriter writer)
     {
         if (string.IsNullOrWhiteSpace(path))
         {
@@ -160,7 +161,9 @@ public class LocalFileSystem : IFileSystem
 
         try
         {
-            return new FileOperationResult.Success(File.ReadAllText(resolvedPath));
+            string content = File.ReadAllText(resolvedPath);
+            writer.WriteLine(content);
+            return new FileOperationResult.Success(resolvedPath);
         }
         catch (UnauthorizedAccessException)
         {

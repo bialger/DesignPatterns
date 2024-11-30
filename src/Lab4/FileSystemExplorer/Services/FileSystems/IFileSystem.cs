@@ -1,4 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.Writers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
 
@@ -14,7 +15,7 @@ public interface IFileSystem
 
     DirectoryOperationResult CreateDirectoryTree(int depth, OutputFormatter outputFormatter);
 
-    FileOperationResult ReadFile(string path);
+    FileOperationResult ReadFile(string path, IWriter writer);
 
     FileOperationResult CopyFile(string sourcePath, string destinationPath);
 
