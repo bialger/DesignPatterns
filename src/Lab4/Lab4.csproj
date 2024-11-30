@@ -10,8 +10,6 @@
       <Folder Include="CommandParser\FileCommandHandlers\MoveFileHandlers\" />
       <Folder Include="CommandParser\FileCommandHandlers\ReadFileHandlers\" />
       <Folder Include="CommandParser\FileCommandHandlers\RenameFileHandlers\" />
-      <Folder Include="CommandParser\TreeCommandHandlers\CreateDirectoryTreeHandlers\" />
-      <Folder Include="CommandParser\TreeCommandHandlers\GoToDirectoryHandlers\" />
     </ItemGroup>
 
 </Project>
