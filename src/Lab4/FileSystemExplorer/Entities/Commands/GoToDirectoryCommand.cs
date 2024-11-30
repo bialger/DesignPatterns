@@ -77,12 +77,12 @@ public class GoToDirectoryCommand : ICommand, IEquatable<GoToDirectoryCommand>
         {
             if (_fileSystem is null)
             {
-                throw new InvalidOperationException("File system is not set.");
+                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set.");
             }
 
             if (_path is null)
             {
-                throw new InvalidOperationException("Path is not set.");
+                throw new ArgumentNullException(nameof(_path), "Path is not set.");
             }
 
             return new GoToDirectoryCommand(_fileSystem, _path);

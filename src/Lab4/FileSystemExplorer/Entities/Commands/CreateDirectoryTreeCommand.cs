@@ -62,7 +62,7 @@ public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTr
     public class CreateDirectoryTreeCommandBuilder : ICommandBuilder
     {
         private IFileSystem? _fileSystem;
-        private int? _depth;
+        private int _depth = 1;
         private OutputFormatter _formatter = new OutputFormatter.OutputFormatterBuilder().Build();
 
         public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
@@ -87,15 +87,10 @@ public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTr
         {
             if (_fileSystem is null)
             {
-                throw new InvalidOperationException("File system is not set.");
+                throw new ArgumentNullException("File system is not set.");
             }
 
-            if (_depth is null)
-            {
-                throw new InvalidOperationException("Depth is not set.");
-            }
-
-            return new CreateDirectoryTreeCommand(_fileSystem, _depth.Value, _formatter);
+            return new CreateDirectoryTreeCommand(_fileSystem, _depth, _formatter);
         }
     }
 }

@@ -52,7 +52,7 @@ public class DisconnectCommand : ICommand, IEquatable<DisconnectCommand>
         {
             if (_fileSystem is null)
             {
-                throw new InvalidOperationException("File system is not set.");
+                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set.");
             }
 
             return new DisconnectCommand(_fileSystem);

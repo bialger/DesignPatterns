@@ -87,17 +87,17 @@ public class MoveFileCommand : ICommand, IEquatable<MoveFileCommand>
         {
             if (_fileSystem is null)
             {
-                throw new InvalidOperationException("File system is not set.");
+                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set");
             }
 
             if (_sourcePath is null)
             {
-                throw new InvalidOperationException("Source path is not set.");
+                throw new ArgumentNullException(nameof(_sourcePath), "Source path is not set.");
             }
 
             if (_destinationPath is null)
             {
-                throw new InvalidOperationException("Destination path is not set.");
+                throw new ArgumentNullException(nameof(_destinationPath), "Destination path is not set.");
             }
 
             return new MoveFileCommand(_fileSystem, _sourcePath, _destinationPath);

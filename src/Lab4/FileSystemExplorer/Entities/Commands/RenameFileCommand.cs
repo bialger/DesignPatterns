@@ -87,17 +87,17 @@ public class RenameFileCommand : ICommand, IEquatable<RenameFileCommand>
         {
             if (_fileSystem is null)
             {
-                throw new InvalidOperationException("File system is not set.");
+                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set");
             }
 
             if (_oldPath is null)
             {
-                throw new InvalidOperationException("Old path is not set.");
+                throw new ArgumentNullException(nameof(_oldPath), "Source path is not set.");
             }
 
             if (_newName is null)
             {
-                throw new InvalidOperationException("New name is not set.");
+                throw new ArgumentNullException(nameof(_newName), "Destination path is not set.");
             }
 
             return new RenameFileCommand(_fileSystem, _oldPath, _newName);
