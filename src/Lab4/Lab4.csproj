@@ -4,4 +4,9 @@
         <RootNamespace>Itmo.ObjectOrientedProgramming.Lab4</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <Folder Include="CommandParser\" />
+      <Folder Include="FileSystemExplorer\Entities\" />
+    </ItemGroup>
+
 </Project>

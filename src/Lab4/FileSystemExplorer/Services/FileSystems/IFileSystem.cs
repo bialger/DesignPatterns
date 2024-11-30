@@ -1,0 +1,24 @@
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
+
+namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
+
+public interface IFileSystem
+{
+    DirectoryOperationResult Connect(string path);
+
+    void Disconnect();
+
+    DirectoryOperationResult GoToDirectory(string path);
+
+    DirectoryOperationResult CreateDirectoryTree(int depth, OutputFormatter outputFormatter);
+
+    FileOperationResult ShowFile(string path);
+
+    FileOperationResult CopyFile(string sourcePath, string destinationPath);
+
+    FileOperationResult DeleteFile(string path);
+
+    FileOperationResult RenameFile(string oldPath, string newFilename);
+
+    FileOperationResult MoveFile(string sourcePath, string destinationPath);
+}
