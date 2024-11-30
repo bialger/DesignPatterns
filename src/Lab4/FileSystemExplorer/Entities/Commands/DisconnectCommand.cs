@@ -15,7 +15,7 @@ public class DisconnectCommand : ICommand, IEquatable<DisconnectCommand>
     public CommandExecutionResult Execute()
     {
         FileSystem.Disconnect();
-        return new CommandExecutionResult.Success("Disconnected successfully.");
+        return new CommandExecutionResult.Success($"Disconnected from {FileSystem.CurrentRoot} successfully.");
     }
 
     public bool Equals(DisconnectCommand? other)
