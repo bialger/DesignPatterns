@@ -5,9 +5,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class DeleteFileQueryHandler : CommandHandlerBase
 {
-    private readonly IDataCommandHandler<UnaryCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataCommandHandler<DeleteFileCommandParameters.Builder> _nextLevelHandler;
 
-    public DeleteFileQueryHandler(IDataCommandHandler<UnaryCommandParameters.Builder> nextLevelHandler)
+    public DeleteFileQueryHandler(IDataCommandHandler<DeleteFileCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }
@@ -19,14 +19,14 @@ public class DeleteFileQueryHandler : CommandHandlerBase
             return NextHandler?.Handle(arguments);
         }
 
-        var commandBuilder = new UnaryCommandParameters.Builder();
+        var commandBuilder = new DeleteFileCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
             return null;
         }
 
-        UnaryCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        DeleteFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

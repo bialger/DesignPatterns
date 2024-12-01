@@ -9,10 +9,10 @@ public class CopyFileCommand : ICommand, IEquatable<CopyFileCommand>
     private readonly string _sourcePath;
     private readonly string _destinationPath;
 
-    public CopyFileCommand(BinaryCommandParameters parameters)
+    public CopyFileCommand(CopyFileCommandParameters parameters)
     {
-        _sourcePath = parameters.FirstPath;
-        _destinationPath = parameters.SecondPath;
+        _sourcePath = parameters.SourcePath;
+        _destinationPath = parameters.DestinationPath;
     }
 
     public CommandExecutionResult Execute(CommandExecutionContext context)

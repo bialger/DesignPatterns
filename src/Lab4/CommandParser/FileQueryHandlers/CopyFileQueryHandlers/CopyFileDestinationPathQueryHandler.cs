@@ -2,13 +2,13 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.CopyFileQueryHandlers;
 
-public class CopyFileDestinationPathQueryHandler : DataCommandHandlerBase<BinaryCommandParameters.Builder>
+public class CopyFileDestinationPathQueryHandler : DataCommandHandlerBase<CopyFileCommandParameters.Builder>
 {
-    public override BinaryCommandParameters.Builder? Handle(
+    public override CopyFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        BinaryCommandParameters.Builder builder)
+        CopyFileCommandParameters.Builder builder)
     {
-        builder.WithSecondPath(arguments.Current);
+        builder.WithDestinationPath(arguments.Current);
 
         if (arguments.MoveNext() && NextHandler is not null) return NextHandler.Handle(arguments, builder);
 

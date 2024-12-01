@@ -8,7 +8,7 @@ public class GoToDirectoryCommand : ICommand, IEquatable<GoToDirectoryCommand>
 {
     private readonly string _path;
 
-    public GoToDirectoryCommand(UnaryCommandParameters parameters)
+    public GoToDirectoryCommand(GoToDirectoryCommandParameters parameters)
     {
         _path = parameters.Path;
     }

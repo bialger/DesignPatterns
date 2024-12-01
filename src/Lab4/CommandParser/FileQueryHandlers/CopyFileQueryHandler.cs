@@ -5,9 +5,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class CopyFileQueryHandler : CommandHandlerBase
 {
-    private readonly IDataCommandHandler<BinaryCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataCommandHandler<CopyFileCommandParameters.Builder> _nextLevelHandler;
 
-    public CopyFileQueryHandler(IDataCommandHandler<BinaryCommandParameters.Builder> nextLevelHandler)
+    public CopyFileQueryHandler(IDataCommandHandler<CopyFileCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }
@@ -19,14 +19,14 @@ public class CopyFileQueryHandler : CommandHandlerBase
             return NextHandler?.Handle(arguments);
         }
 
-        var commandBuilder = new BinaryCommandParameters.Builder();
+        var commandBuilder = new CopyFileCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
             return null;
         }
 
-        BinaryCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        CopyFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

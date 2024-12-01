@@ -8,7 +8,7 @@ public class DeleteFileCommand : ICommand, IEquatable<DeleteFileCommand>
 {
     private readonly string _path;
 
-    public DeleteFileCommand(UnaryCommandParameters parameters)
+    public DeleteFileCommand(DeleteFileCommandParameters parameters)
     {
         _path = parameters.Path;
     }

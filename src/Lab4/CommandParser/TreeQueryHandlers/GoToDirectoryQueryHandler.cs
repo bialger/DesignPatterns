@@ -5,9 +5,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers;
 
 public class GoToDirectoryQueryHandler : CommandHandlerBase
 {
-    private readonly IDataCommandHandler<UnaryCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataCommandHandler<GoToDirectoryCommandParameters.Builder> _nextLevelHandler;
 
-    public GoToDirectoryQueryHandler(IDataCommandHandler<UnaryCommandParameters.Builder> nextLevelHandler)
+    public GoToDirectoryQueryHandler(IDataCommandHandler<GoToDirectoryCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }
@@ -19,14 +19,14 @@ public class GoToDirectoryQueryHandler : CommandHandlerBase
             return NextHandler?.Handle(arguments);
         }
 
-        var commandBuilder = new UnaryCommandParameters.Builder();
+        var commandBuilder = new GoToDirectoryCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
             return null;
         }
 
-        UnaryCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        GoToDirectoryCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

@@ -9,10 +9,10 @@ public class RenameFileCommand : ICommand, IEquatable<RenameFileCommand>
     private readonly string _oldPath;
     private readonly string _newName;
 
-    public RenameFileCommand(BinaryCommandParameters parameters)
+    public RenameFileCommand(RenameFileCommandParameters parameters)
     {
-        _oldPath = parameters.FirstPath;
-        _newName = parameters.SecondPath;
+        _oldPath = parameters.OldPath;
+        _newName = parameters.NewName;
     }
 
     public CommandExecutionResult Execute(CommandExecutionContext context)

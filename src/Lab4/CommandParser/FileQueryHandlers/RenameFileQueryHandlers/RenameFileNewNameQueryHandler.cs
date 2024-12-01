@@ -2,13 +2,13 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.RenameFileQueryHandlers;
 
-public class RenameFileNewNameQueryHandler : DataCommandHandlerBase<BinaryCommandParameters.Builder>
+public class RenameFileNewNameQueryHandler : DataCommandHandlerBase<RenameFileCommandParameters.Builder>
 {
-    public override BinaryCommandParameters.Builder? Handle(
+    public override RenameFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        BinaryCommandParameters.Builder builder)
+        RenameFileCommandParameters.Builder builder)
     {
-        builder.WithSecondPath(arguments.Current);
+        builder.WithNewName(arguments.Current);
 
         if (arguments.MoveNext() && NextHandler is not null) return NextHandler.Handle(arguments, builder);
 

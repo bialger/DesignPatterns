@@ -3,4 +3,4 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 [GenerateBuilder]
-public partial record BinaryCommandParameters([RequiredValue] string FirstPath, [RequiredValue] string SecondPath);
+public partial record RenameFileCommandParameters([RequiredValue] string OldPath, [RequiredValue] string NewName);

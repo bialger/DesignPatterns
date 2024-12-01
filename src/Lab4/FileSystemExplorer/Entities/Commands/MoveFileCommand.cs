@@ -9,10 +9,10 @@ public class MoveFileCommand : ICommand, IEquatable<MoveFileCommand>
     private readonly string _sourcePath;
     private readonly string _destinationPath;
 
-    public MoveFileCommand(BinaryCommandParameters parameters)
+    public MoveFileCommand(MoveFileCommandParameters parameters)
     {
-        _sourcePath = parameters.FirstPath;
-        _destinationPath = parameters.SecondPath;
+        _sourcePath = parameters.SourcePath;
+        _destinationPath = parameters.DestinationPath;
     }
 
     public CommandExecutionResult Execute(CommandExecutionContext context)

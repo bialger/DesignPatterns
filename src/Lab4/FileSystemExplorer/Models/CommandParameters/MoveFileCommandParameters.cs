@@ -3,4 +3,6 @@
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 [GenerateBuilder]
-public partial record UnaryCommandParameters([RequiredValue] string Path);
+public partial record MoveFileCommandParameters(
+    [RequiredValue] string SourcePath,
+    [RequiredValue] string DestinationPath);

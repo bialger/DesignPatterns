@@ -2,13 +2,13 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.MoveFileQueryHandlers;
 
-public class MoveFileSourcePathQueryHandler : DataCommandHandlerBase<BinaryCommandParameters.Builder>
+public class MoveFileSourcePathQueryHandler : DataCommandHandlerBase<MoveFileCommandParameters.Builder>
 {
-    public override BinaryCommandParameters.Builder? Handle(
+    public override MoveFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        BinaryCommandParameters.Builder builder)
+        MoveFileCommandParameters.Builder builder)
     {
-        builder.WithFirstPath(arguments.Current);
+        builder.WithDestinationPath(arguments.Current);
 
         if (arguments.MoveNext() && NextHandler is not null) return NextHandler.Handle(arguments, builder);
 
