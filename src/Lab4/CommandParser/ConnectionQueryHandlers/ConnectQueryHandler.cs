@@ -5,6 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandl
 
 public class ConnectQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "connect";
     private readonly IDataQueryHandler<ConnectCommandParameters.Builder> _nextLevelHandler;
 
     public ConnectQueryHandler(IDataQueryHandler<ConnectCommandParameters.Builder> nextLevelHandler)
@@ -14,7 +15,7 @@ public class ConnectQueryHandler : IQueryHandlerBase
 
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "connect")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

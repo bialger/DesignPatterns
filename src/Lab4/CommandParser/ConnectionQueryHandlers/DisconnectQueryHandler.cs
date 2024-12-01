@@ -4,9 +4,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandl
 
 public class DisconnectQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "disconnect";
+
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "disconnect")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

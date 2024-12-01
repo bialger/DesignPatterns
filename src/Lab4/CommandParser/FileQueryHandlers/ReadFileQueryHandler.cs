@@ -5,6 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class ReadFileQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "show";
     private readonly IDataQueryHandler<ReadFileCommandParameters.Builder> _nextLevelHandler;
 
     public ReadFileQueryHandler(IDataQueryHandler<ReadFileCommandParameters.Builder> nextLevelHandler)
@@ -14,7 +15,7 @@ public class ReadFileQueryHandler : IQueryHandlerBase
 
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "show")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

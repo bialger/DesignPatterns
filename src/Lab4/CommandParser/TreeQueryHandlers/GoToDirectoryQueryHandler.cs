@@ -5,6 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers;
 
 public class GoToDirectoryQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "goto";
     private readonly IDataQueryHandler<GoToDirectoryCommandParameters.Builder> _nextLevelHandler;
 
     public GoToDirectoryQueryHandler(IDataQueryHandler<GoToDirectoryCommandParameters.Builder> nextLevelHandler)
@@ -14,7 +15,7 @@ public class GoToDirectoryQueryHandler : IQueryHandlerBase
 
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "goto")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

@@ -5,11 +5,14 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.Re
 
 public class ReadFileModeQueryHandler : IDataQueryHandlerBase<ReadFileCommandParameters.Builder>
 {
+    private const string ModeFlag = "-m";
+    private const string ConsoleModeName = "console";
+
     public override ReadFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
         ReadFileCommandParameters.Builder builder)
     {
-        if (arguments.Current != "-m")
+        if (arguments.Current != ModeFlag)
         {
             return NextHandler?.Handle(arguments, builder);
         }
@@ -19,10 +22,9 @@ public class ReadFileModeQueryHandler : IDataQueryHandlerBase<ReadFileCommandPar
             return null;
         }
 
-        // No mode specified in the task
         IWriter? writer = arguments.Current switch
         {
-            "console" => new ConsoleWriter(),
+            ConsoleModeName => new ConsoleWriter(),
             _ => null,
         };
 

@@ -4,9 +4,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers;
 
 public class TreeQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "tree";
+
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "tree")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

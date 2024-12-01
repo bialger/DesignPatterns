@@ -5,6 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class RenameFileQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "rename";
     private readonly IDataQueryHandler<RenameFileCommandParameters.Builder> _nextLevelHandler;
 
     public RenameFileQueryHandler(IDataQueryHandler<RenameFileCommandParameters.Builder> nextLevelHandler)
@@ -14,7 +15,7 @@ public class RenameFileQueryHandler : IQueryHandlerBase
 
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "rename")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

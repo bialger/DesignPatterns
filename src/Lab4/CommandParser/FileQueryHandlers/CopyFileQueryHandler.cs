@@ -5,6 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class CopyFileQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "copy";
     private readonly IDataQueryHandler<CopyFileCommandParameters.Builder> _nextLevelHandler;
 
     public CopyFileQueryHandler(IDataQueryHandler<CopyFileCommandParameters.Builder> nextLevelHandler)
@@ -14,7 +15,7 @@ public class CopyFileQueryHandler : IQueryHandlerBase
 
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "copy")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

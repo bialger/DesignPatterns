@@ -5,11 +5,14 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandl
 
 public class ConnectTypeQueryHandler : IDataQueryHandlerBase<ConnectCommandParameters.Builder>
 {
+    private const string TypeFlag = "-m";
+    private const string LocalTypeName = "local";
+
     public override ConnectCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
         ConnectCommandParameters.Builder builder)
     {
-        if (arguments.Current != "-m")
+        if (arguments.Current != TypeFlag)
         {
             return NextHandler?.Handle(arguments, builder);
         }
@@ -21,7 +24,7 @@ public class ConnectTypeQueryHandler : IDataQueryHandlerBase<ConnectCommandParam
 
         IFileSystem? fileSystem = arguments.Current switch
         {
-            "local" => new LocalFileSystem(null),
+            LocalTypeName => new LocalFileSystem(null),
             _ => null,
         };
 

@@ -4,11 +4,13 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers.Cr
 
 public class CreateDirectoryTreeDepthQueryHandler : IDataQueryHandlerBase<CreateDirectoryTreeCommandParameters.Builder>
 {
+    private const string DepthFlag = "-d";
+
     public override CreateDirectoryTreeCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
         CreateDirectoryTreeCommandParameters.Builder builder)
     {
-        if (arguments.Current != "-d")
+        if (arguments.Current != DepthFlag)
         {
             return NextHandler?.Handle(arguments, builder);
         }

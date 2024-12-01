@@ -4,9 +4,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class FileQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "file";
+
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "file")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

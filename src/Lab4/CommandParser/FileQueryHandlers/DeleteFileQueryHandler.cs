@@ -5,6 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class DeleteFileQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "delete";
     private readonly IDataQueryHandler<DeleteFileCommandParameters.Builder> _nextLevelHandler;
 
     public DeleteFileQueryHandler(IDataQueryHandler<DeleteFileCommandParameters.Builder> nextLevelHandler)
@@ -14,7 +15,7 @@ public class DeleteFileQueryHandler : IQueryHandlerBase
 
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "delete")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }

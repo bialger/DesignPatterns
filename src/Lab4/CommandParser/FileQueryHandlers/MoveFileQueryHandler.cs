@@ -5,6 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
 public class MoveFileQueryHandler : IQueryHandlerBase
 {
+    private const string CommandName = "move";
     private readonly IDataQueryHandler<MoveFileCommandParameters.Builder> _nextLevelHandler;
 
     public MoveFileQueryHandler(IDataQueryHandler<MoveFileCommandParameters.Builder> nextLevelHandler)
@@ -14,7 +15,7 @@ public class MoveFileQueryHandler : IQueryHandlerBase
 
     public override ICommand? Handle(IEnumerator<string> arguments)
     {
-        if (arguments.Current != "move")
+        if (arguments.Current != CommandName)
         {
             return NextHandler?.Handle(arguments);
         }
