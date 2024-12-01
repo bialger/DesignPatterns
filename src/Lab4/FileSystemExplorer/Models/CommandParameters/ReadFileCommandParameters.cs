@@ -4,4 +4,4 @@ using SourceKit.Generators.Builder.Annotations;
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 [GenerateBuilder]
-public partial record ReadFileCommandParameters([RequiredValue] string Path, [RequiredValue] IWriter Writer);
+public partial record ReadFileCommandParameters([RequiredValue] string Path, IWriter? Writer = null);

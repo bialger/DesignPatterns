@@ -13,7 +13,7 @@ public class ReadFileCommand : ICommand, IEquatable<ReadFileCommand>
     public ReadFileCommand(ReadFileCommandParameters parameters)
     {
         _path = parameters.Path;
-        _writer = parameters.Writer;
+        _writer = parameters.Writer ?? new ConsoleWriter();
     }
 
     public CommandExecutionResult Execute(CommandExecutionContext context)

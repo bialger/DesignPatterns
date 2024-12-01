@@ -4,4 +4,4 @@ using SourceKit.Generators.Builder.Annotations;
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 [GenerateBuilder]
-public partial record ConnectCommandParameters([RequiredValue] string Path, [RequiredValue] IFileSystem FileSystem);
+public partial record ConnectCommandParameters([RequiredValue] string Path, IFileSystem? FileSystem = null);
