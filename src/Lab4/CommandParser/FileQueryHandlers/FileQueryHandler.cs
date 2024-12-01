@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
-public class FileQueryHandler : CommandHandlerBase
+public class FileQueryHandler : IQueryHandlerBase
 {
     public override ICommand? Handle(IEnumerator<string> arguments)
     {

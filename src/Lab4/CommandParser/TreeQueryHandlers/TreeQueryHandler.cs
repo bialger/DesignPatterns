@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers;
 
-public class TreeQueryHandler : CommandHandlerBase
+public class TreeQueryHandler : IQueryHandlerBase
 {
     public override ICommand? Handle(IEnumerator<string> arguments)
     {

@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.MoveFileQueryHandlers;
 
-public class MoveFileSourcePathQueryHandler : DataCommandHandlerBase<MoveFileCommandParameters.Builder>
+public class MoveFileSourcePathQueryHandler : IDataQueryHandlerBase<MoveFileCommandParameters.Builder>
 {
     public override MoveFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,

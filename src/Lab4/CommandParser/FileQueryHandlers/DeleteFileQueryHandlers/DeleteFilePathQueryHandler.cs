@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.DeleteFileQueryHandlers;
 
-public class DeleteFilePathQueryHandler : DataCommandHandlerBase<DeleteFileCommandParameters.Builder>
+public class DeleteFilePathQueryHandler : IDataQueryHandlerBase<DeleteFileCommandParameters.Builder>
 {
     public override DeleteFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,

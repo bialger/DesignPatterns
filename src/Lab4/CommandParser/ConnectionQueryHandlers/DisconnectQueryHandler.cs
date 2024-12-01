@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandlers;
 
-public class DisconnectQueryHandler : CommandHandlerBase
+public class DisconnectQueryHandler : IQueryHandlerBase
 {
     public override ICommand? Handle(IEnumerator<string> arguments)
     {

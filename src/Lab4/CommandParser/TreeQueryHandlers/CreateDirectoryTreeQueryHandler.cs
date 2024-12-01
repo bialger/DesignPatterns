@@ -3,12 +3,12 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParam
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers;
 
-public class CreateDirectoryTreeQueryHandler : CommandHandlerBase
+public class CreateDirectoryTreeQueryHandler : IQueryHandlerBase
 {
-    private readonly IDataCommandHandler<CreateDirectoryTreeCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataQueryHandler<CreateDirectoryTreeCommandParameters.Builder> _nextLevelHandler;
 
     public CreateDirectoryTreeQueryHandler(
-        IDataCommandHandler<CreateDirectoryTreeCommandParameters.Builder> nextLevelHandler)
+        IDataQueryHandler<CreateDirectoryTreeCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }

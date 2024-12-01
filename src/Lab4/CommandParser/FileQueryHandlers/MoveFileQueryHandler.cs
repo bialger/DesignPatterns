@@ -3,11 +3,11 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParam
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
-public class MoveFileQueryHandler : CommandHandlerBase
+public class MoveFileQueryHandler : IQueryHandlerBase
 {
-    private readonly IDataCommandHandler<MoveFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataQueryHandler<MoveFileCommandParameters.Builder> _nextLevelHandler;
 
-    public MoveFileQueryHandler(IDataCommandHandler<MoveFileCommandParameters.Builder> nextLevelHandler)
+    public MoveFileQueryHandler(IDataQueryHandler<MoveFileCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }

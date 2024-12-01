@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystem
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandlers.ConnectQueryHandlers;
 
-public class ConnectTypeQueryHandler : DataCommandHandlerBase<ConnectCommandParameters.Builder>
+public class ConnectTypeQueryHandler : IDataQueryHandlerBase<ConnectCommandParameters.Builder>
 {
     public override ConnectCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,

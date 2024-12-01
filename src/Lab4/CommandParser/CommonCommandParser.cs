@@ -4,9 +4,9 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
 public class CommonCommandParser : ICommandParser
 {
-    private readonly ICommandHandler _handler;
+    private readonly IQueryHandler _handler;
 
-    public CommonCommandParser(ICommandHandler handler)
+    public CommonCommandParser(IQueryHandler handler)
     {
         _handler = handler;
     }

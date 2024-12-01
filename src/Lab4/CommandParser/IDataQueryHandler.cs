@@ -1,8 +1,8 @@
 ﻿namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
-public interface IDataCommandHandler<TBuilder>
+public interface IDataQueryHandler<TBuilder>
 {
-    IDataCommandHandler<TBuilder> AddNext(IDataCommandHandler<TBuilder> handler);
+    IDataQueryHandler<TBuilder> AddNext(IDataQueryHandler<TBuilder> handler);
 
     TBuilder? Handle(IEnumerator<string> arguments, TBuilder builder);
 }

@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers.CreateDirectoryTreeQueryHandlers;
 
-public class CreateDirectoryTreeDepthQueryHandler : DataCommandHandlerBase<CreateDirectoryTreeCommandParameters.Builder>
+public class CreateDirectoryTreeDepthQueryHandler : IDataQueryHandlerBase<CreateDirectoryTreeCommandParameters.Builder>
 {
     public override CreateDirectoryTreeCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,

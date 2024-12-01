@@ -3,11 +3,11 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParam
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandlers;
 
-public class ConnectQueryHandler : CommandHandlerBase
+public class ConnectQueryHandler : IQueryHandlerBase
 {
-    private readonly IDataCommandHandler<ConnectCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataQueryHandler<ConnectCommandParameters.Builder> _nextLevelHandler;
 
-    public ConnectQueryHandler(IDataCommandHandler<ConnectCommandParameters.Builder> nextLevelHandler)
+    public ConnectQueryHandler(IDataQueryHandler<ConnectCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }

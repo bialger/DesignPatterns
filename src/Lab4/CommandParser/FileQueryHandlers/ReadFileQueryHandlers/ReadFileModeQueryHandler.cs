@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.Writers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.ReadFileQueryHandlers;
 
-public class ReadFileModeQueryHandler : DataCommandHandlerBase<ReadFileCommandParameters.Builder>
+public class ReadFileModeQueryHandler : IDataQueryHandlerBase<ReadFileCommandParameters.Builder>
 {
     public override ReadFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,

@@ -3,11 +3,11 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParam
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
-public class RenameFileQueryHandler : CommandHandlerBase
+public class RenameFileQueryHandler : IQueryHandlerBase
 {
-    private readonly IDataCommandHandler<RenameFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataQueryHandler<RenameFileCommandParameters.Builder> _nextLevelHandler;
 
-    public RenameFileQueryHandler(IDataCommandHandler<RenameFileCommandParameters.Builder> nextLevelHandler)
+    public RenameFileQueryHandler(IDataQueryHandler<RenameFileCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }

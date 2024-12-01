@@ -11,9 +11,9 @@ public class ParsingTests
     public void ShouldBeEqual_ParseArgumentsAndCreate_WhenParsedDisconnect()
     {
         // Arrange
-        ICommandHandler commandHandler = new DisconnectQueryHandler();
+        IQueryHandler iQueryHandler = new DisconnectQueryHandler();
         List<string> args = ["disconnect"];
-        var parser = new CommonCommandParser(commandHandler);
+        var parser = new CommonCommandParser(iQueryHandler);
 
         // Act
         ICommand? command = parser.Parse(args);
@@ -26,9 +26,9 @@ public class ParsingTests
     public void ShouldParseNothing_ParseArgumentsAndCreate_WhenParsedNotDisconnect()
     {
         // Arrange
-        ICommandHandler commandHandler = new DisconnectQueryHandler();
+        IQueryHandler iQueryHandler = new DisconnectQueryHandler();
         List<string> args = ["discord"];
-        var parser = new CommonCommandParser(commandHandler);
+        var parser = new CommonCommandParser(iQueryHandler);
 
         // Act
         ICommand? command = parser.Parse(args);

@@ -2,9 +2,9 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
-public interface ICommandHandler
+public interface IQueryHandler
 {
-    ICommandHandler AddNext(ICommandHandler handler);
+    IQueryHandler AddNext(IQueryHandler handler);
 
     ICommand? Handle(IEnumerator<string> arguments);
 }

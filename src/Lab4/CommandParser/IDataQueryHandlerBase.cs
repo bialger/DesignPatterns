@@ -1,10 +1,10 @@
 ﻿namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
-public abstract class DataCommandHandlerBase<TBuilder> : IDataCommandHandler<TBuilder>
+public abstract class IDataQueryHandlerBase<TBuilder> : IDataQueryHandler<TBuilder>
 {
-    protected IDataCommandHandler<TBuilder>? NextHandler { get; private set; }
+    protected IDataQueryHandler<TBuilder>? NextHandler { get; private set; }
 
-    public IDataCommandHandler<TBuilder> AddNext(IDataCommandHandler<TBuilder> handler)
+    public IDataQueryHandler<TBuilder> AddNext(IDataQueryHandler<TBuilder> handler)
     {
         if (NextHandler is null)
         {

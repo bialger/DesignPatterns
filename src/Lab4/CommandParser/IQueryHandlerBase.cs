@@ -2,11 +2,11 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
-public abstract class CommandHandlerBase : ICommandHandler
+public abstract class IQueryHandlerBase : IQueryHandler
 {
-    protected ICommandHandler? NextHandler { get; private set; }
+    protected IQueryHandler? NextHandler { get; private set; }
 
-    public ICommandHandler AddNext(ICommandHandler handler)
+    public IQueryHandler AddNext(IQueryHandler handler)
     {
         if (NextHandler is null)
         {

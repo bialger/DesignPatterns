@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.CopyFileQueryHandlers;
 
-public class CopyFileDestinationPathQueryHandler : DataCommandHandlerBase<CopyFileCommandParameters.Builder>
+public class CopyFileDestinationPathQueryHandler : IDataQueryHandlerBase<CopyFileCommandParameters.Builder>
 {
     public override CopyFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,

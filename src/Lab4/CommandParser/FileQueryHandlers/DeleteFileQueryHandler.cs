@@ -3,11 +3,11 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParam
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 
-public class DeleteFileQueryHandler : CommandHandlerBase
+public class DeleteFileQueryHandler : IQueryHandlerBase
 {
-    private readonly IDataCommandHandler<DeleteFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IDataQueryHandler<DeleteFileCommandParameters.Builder> _nextLevelHandler;
 
-    public DeleteFileQueryHandler(IDataCommandHandler<DeleteFileCommandParameters.Builder> nextLevelHandler)
+    public DeleteFileQueryHandler(IDataQueryHandler<DeleteFileCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }
