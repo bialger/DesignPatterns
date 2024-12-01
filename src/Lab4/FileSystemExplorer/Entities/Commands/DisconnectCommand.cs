@@ -1,5 +1,6 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
@@ -8,6 +9,7 @@ public class DisconnectCommand : ICommand, IEquatable<DisconnectCommand>
     public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         context.FileSystem.Disconnect();
+        context.FileSystem = new NoneFileSystem();
         return new CommandExecutionResult.Success($"Disconnected from file system successfully.");
     }
 

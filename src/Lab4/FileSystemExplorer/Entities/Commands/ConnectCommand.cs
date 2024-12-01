@@ -13,7 +13,7 @@ public class ConnectCommand : ICommand, IEquatable<ConnectCommand>
     public ConnectCommand(ConnectCommandParameters parameters)
     {
         _path = parameters.Path;
-        _fileSystem = parameters.FileSystem ?? new NoneFileSystem();
+        _fileSystem = parameters.FileSystem ?? new LocalFileSystem(null);
     }
 
     public CommandExecutionResult Execute(CommandExecutionContext context)
