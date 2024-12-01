@@ -128,9 +128,20 @@ public class LocalFileSystem : IFileSystem
             return new DirectoryOperationResult.Success(outputFormatter.FormatDirectory(_rootPath, depth, depth));
         }
 
-        IFileTreeElement root = new LocalFileTreeElementFactory().Create(_rootPath);
-        var visitor = new FormattingFileTreeElementVisitor(depth, outputFormatter);
-        return new DirectoryOperationResult.Success(root.Accept(visitor));
+        try
+        {
+            IFileTreeElement root = new LocalFileTreeElementFactory().Create(_rootPath);
+            var visitor = new FormattingFileTreeElementVisitor(depth, outputFormatter);
+            return new DirectoryOperationResult.Success(root.Accept(visitor));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return new DirectoryOperationResult.AccessDeniedFailure();
+        }
+        catch (Exception e)
+        {
+            return new DirectoryOperationResult.UnknownFailure(e.Message);
+        }
     }
 
     public FileOperationResult ReadFile(string path, IWriter writer)
