@@ -6,12 +6,12 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers;
 public class CreateDirectoryTreeQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "list";
-    private readonly IDataQueryHandler<CreateDirectoryTreeCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<CreateDirectoryTreeCommandParameters.Builder> _nextLevelParametersHandler;
 
     public CreateDirectoryTreeQueryHandler(
-        IDataQueryHandler<CreateDirectoryTreeCommandParameters.Builder> nextLevelHandler)
+        IQueryParametersHandler<CreateDirectoryTreeCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -28,7 +28,7 @@ public class CreateDirectoryTreeQueryHandler : IQueryHandlerBase
             return new CreateDirectoryTreeCommand(commandBuilder.Build());
         }
 
-        CreateDirectoryTreeCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        CreateDirectoryTreeCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null) return null;
 

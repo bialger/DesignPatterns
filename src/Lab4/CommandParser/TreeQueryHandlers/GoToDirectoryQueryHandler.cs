@@ -6,11 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers;
 public class GoToDirectoryQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "goto";
-    private readonly IDataQueryHandler<GoToDirectoryCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<GoToDirectoryCommandParameters.Builder> _nextLevelParametersHandler;
 
-    public GoToDirectoryQueryHandler(IDataQueryHandler<GoToDirectoryCommandParameters.Builder> nextLevelHandler)
+    public GoToDirectoryQueryHandler(IQueryParametersHandler<GoToDirectoryCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -27,7 +27,7 @@ public class GoToDirectoryQueryHandler : IQueryHandlerBase
             return null;
         }
 
-        GoToDirectoryCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        GoToDirectoryCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

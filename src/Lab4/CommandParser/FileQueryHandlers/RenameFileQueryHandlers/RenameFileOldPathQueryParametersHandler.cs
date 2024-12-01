@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.RenameFileQueryHandlers;
 
-public class RenameFileOldPathQueryHandler : IDataQueryHandlerBase<RenameFileCommandParameters.Builder>
+public class RenameFileOldPathQueryParametersHandler : QueryParametersHandlerBase<RenameFileCommandParameters.Builder>
 {
     public override RenameFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,

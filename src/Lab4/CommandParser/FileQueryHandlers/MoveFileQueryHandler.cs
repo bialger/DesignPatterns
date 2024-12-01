@@ -6,11 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 public class MoveFileQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "move";
-    private readonly IDataQueryHandler<MoveFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<MoveFileCommandParameters.Builder> _nextLevelParametersHandler;
 
-    public MoveFileQueryHandler(IDataQueryHandler<MoveFileCommandParameters.Builder> nextLevelHandler)
+    public MoveFileQueryHandler(IQueryParametersHandler<MoveFileCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -27,7 +27,7 @@ public class MoveFileQueryHandler : IQueryHandlerBase
             return null;
         }
 
-        MoveFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        MoveFileCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

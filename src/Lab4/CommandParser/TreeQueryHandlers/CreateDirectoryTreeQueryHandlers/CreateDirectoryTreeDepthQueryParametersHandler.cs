@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers.CreateDirectoryTreeQueryHandlers;
 
-public class CreateDirectoryTreeDepthQueryHandler : IDataQueryHandlerBase<CreateDirectoryTreeCommandParameters.Builder>
+public class CreateDirectoryTreeDepthQueryParametersHandler : QueryParametersHandlerBase<CreateDirectoryTreeCommandParameters.Builder>
 {
     private const string DepthFlag = "-d";
 

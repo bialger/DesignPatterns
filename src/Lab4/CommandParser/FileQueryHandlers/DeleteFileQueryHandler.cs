@@ -6,11 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 public class DeleteFileQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "delete";
-    private readonly IDataQueryHandler<DeleteFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<DeleteFileCommandParameters.Builder> _nextLevelParametersHandler;
 
-    public DeleteFileQueryHandler(IDataQueryHandler<DeleteFileCommandParameters.Builder> nextLevelHandler)
+    public DeleteFileQueryHandler(IQueryParametersHandler<DeleteFileCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -27,7 +27,7 @@ public class DeleteFileQueryHandler : IQueryHandlerBase
             return null;
         }
 
-        DeleteFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        DeleteFileCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

@@ -6,11 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandl
 public class ConnectQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "connect";
-    private readonly IDataQueryHandler<ConnectCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<ConnectCommandParameters.Builder> _nextLevelParametersHandler;
 
-    public ConnectQueryHandler(IDataQueryHandler<ConnectCommandParameters.Builder> nextLevelHandler)
+    public ConnectQueryHandler(IQueryParametersHandler<ConnectCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -27,7 +27,7 @@ public class ConnectQueryHandler : IQueryHandlerBase
             return null;
         }
 
-        ConnectCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        ConnectCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

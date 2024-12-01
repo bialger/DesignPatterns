@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.Writers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.ReadFileQueryHandlers;
 
-public class ReadFileModeQueryHandler : IDataQueryHandlerBase<ReadFileCommandParameters.Builder>
+public class ReadFileModeQueryParametersHandler : QueryParametersHandlerBase<ReadFileCommandParameters.Builder>
 {
     private const string ModeFlag = "-m";
     private const string ConsoleModeName = "console";

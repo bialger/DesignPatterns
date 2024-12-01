@@ -6,11 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 public class ReadFileQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "show";
-    private readonly IDataQueryHandler<ReadFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<ReadFileCommandParameters.Builder> _nextLevelParametersHandler;
 
-    public ReadFileQueryHandler(IDataQueryHandler<ReadFileCommandParameters.Builder> nextLevelHandler)
+    public ReadFileQueryHandler(IQueryParametersHandler<ReadFileCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -27,7 +27,7 @@ public class ReadFileQueryHandler : IQueryHandlerBase
             return null;
         }
 
-        ReadFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        ReadFileCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

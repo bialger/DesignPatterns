@@ -6,11 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 public class RenameFileQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "rename";
-    private readonly IDataQueryHandler<RenameFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<RenameFileCommandParameters.Builder> _nextLevelParametersHandler;
 
-    public RenameFileQueryHandler(IDataQueryHandler<RenameFileCommandParameters.Builder> nextLevelHandler)
+    public RenameFileQueryHandler(IQueryParametersHandler<RenameFileCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -27,7 +27,7 @@ public class RenameFileQueryHandler : IQueryHandlerBase
             return null;
         }
 
-        RenameFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        RenameFileCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

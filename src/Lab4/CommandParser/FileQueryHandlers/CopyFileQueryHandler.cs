@@ -6,11 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
 public class CopyFileQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "copy";
-    private readonly IDataQueryHandler<CopyFileCommandParameters.Builder> _nextLevelHandler;
+    private readonly IQueryParametersHandler<CopyFileCommandParameters.Builder> _nextLevelParametersHandler;
 
-    public CopyFileQueryHandler(IDataQueryHandler<CopyFileCommandParameters.Builder> nextLevelHandler)
+    public CopyFileQueryHandler(IQueryParametersHandler<CopyFileCommandParameters.Builder> nextLevelHandler)
     {
-        _nextLevelHandler = nextLevelHandler;
+        _nextLevelParametersHandler = nextLevelHandler;
     }
 
     public override ICommand? Handle(IEnumerator<string> arguments)
@@ -27,7 +27,7 @@ public class CopyFileQueryHandler : IQueryHandlerBase
             return null;
         }
 
-        CopyFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+        CopyFileCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
 
         if (builder is null)
         {

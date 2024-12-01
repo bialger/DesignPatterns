@@ -3,7 +3,7 @@ using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystem
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandlers.ConnectQueryHandlers;
 
-public class ConnectTypeQueryHandler : IDataQueryHandlerBase<ConnectCommandParameters.Builder>
+public class ConnectTypeQueryParametersHandler : QueryParametersHandlerBase<ConnectCommandParameters.Builder>
 {
     private const string TypeFlag = "-m";
     private const string LocalTypeName = "local";

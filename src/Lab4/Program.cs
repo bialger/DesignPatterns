@@ -27,16 +27,16 @@ public class Program
 
     public static void Main(string[] args)
     {
-        IQueryHandler chain = new ConnectQueryHandler(new ConnectDirectoryQueryHandler().AddNext(new ConnectTypeQueryHandler()))
+        IQueryHandler chain = new ConnectQueryHandler(new ConnectDirectoryQueryParametersHandler().AddNext(new ConnectTypeQueryParametersHandler()))
             .AddNext(new TreeQueryHandler())
-            .AddNext(new CreateDirectoryTreeQueryHandler(new CreateDirectoryTreeDepthQueryHandler()))
-            .AddNext(new GoToDirectoryQueryHandler(new GoToDirectoryPathQueryHandler()))
+            .AddNext(new CreateDirectoryTreeQueryHandler(new CreateDirectoryTreeDepthQueryParametersHandler()))
+            .AddNext(new GoToDirectoryQueryHandler(new GoToDirectoryPathQueryParametersHandler()))
             .AddNext(new FileQueryHandler())
-            .AddNext(new CopyFileQueryHandler(new CopyFileSourcePathQueryHandler().AddNext(new CopyFileDestinationPathQueryHandler())))
-            .AddNext(new MoveFileQueryHandler(new MoveFileSourcePathQueryHandler().AddNext(new MoveFileDestinationPathQueryHandler())))
-            .AddNext(new RenameFileQueryHandler(new RenameFileOldPathQueryHandler().AddNext(new RenameFileNewNameQueryHandler())))
-            .AddNext(new DeleteFileQueryHandler(new DeleteFilePathQueryHandler()))
-            .AddNext(new ReadFileQueryHandler(new ReadFilePathQueryHandler().AddNext(new ReadFileModeQueryHandler())))
+            .AddNext(new CopyFileQueryHandler(new CopyFileSourcePathQueryParametersHandler().AddNext(new CopyFileDestinationPathQueryParametersHandler())))
+            .AddNext(new MoveFileQueryHandler(new MoveFileSourcePathQueryParametersHandler().AddNext(new MoveFileDestinationPathQueryParametersHandler())))
+            .AddNext(new RenameFileQueryHandler(new RenameFileOldPathQueryParametersHandler().AddNext(new RenameFileNewNameQueryParametersHandler())))
+            .AddNext(new DeleteFileQueryHandler(new DeleteFilePathQueryParametersHandler()))
+            .AddNext(new ReadFileQueryHandler(new ReadFilePathQueryParametersHandler().AddNext(new ReadFileModeQueryParametersHandler())))
             .AddNext(new DisconnectQueryHandler());
 
         _parser = new CommonCommandParser(chain);
