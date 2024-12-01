@@ -15,7 +15,7 @@ public class RenameFileCommand : ICommand, IEquatable<RenameFileCommand>
         _newName = parameters.SecondPath;
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         FileOperationResult result = context.FileSystem.RenameFile(_oldPath, _newName);
 

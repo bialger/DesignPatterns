@@ -16,7 +16,7 @@ public class ReadFileCommand : ICommand, IEquatable<ReadFileCommand>
         _writer = parameters.Writer;
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         FileOperationResult result = context.FileSystem.ReadFile(_path, _writer);
 

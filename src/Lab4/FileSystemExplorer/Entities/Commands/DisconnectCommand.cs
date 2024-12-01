@@ -5,7 +5,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Comman
 
 public class DisconnectCommand : ICommand, IEquatable<DisconnectCommand>
 {
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         context.FileSystem.Disconnect();
         return new CommandExecutionResult.Success($"Disconnected from file system successfully.");

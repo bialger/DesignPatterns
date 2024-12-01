@@ -13,7 +13,7 @@ public class DeleteFileCommand : ICommand, IEquatable<DeleteFileCommand>
         _path = parameters.Path;
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         FileOperationResult result = context.FileSystem.DeleteFile(_path);
 

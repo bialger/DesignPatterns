@@ -15,7 +15,7 @@ public class CopyFileCommand : ICommand, IEquatable<CopyFileCommand>
         _destinationPath = parameters.SecondPath;
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         FileOperationResult result = context.FileSystem.CopyFile(_sourcePath, _destinationPath);
 

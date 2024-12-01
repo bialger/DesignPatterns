@@ -13,7 +13,7 @@ public class GoToDirectoryCommand : ICommand, IEquatable<GoToDirectoryCommand>
         _path = parameters.Path;
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         DirectoryOperationResult directoryResult = context.FileSystem.GoToDirectory(_path);
 

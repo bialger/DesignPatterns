@@ -2,7 +2,7 @@
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
 
-public class Context
+public class CommandExecutionContext
 {
     public IFileSystem FileSystem { get; set; } = new NoneFileSystem();
 }

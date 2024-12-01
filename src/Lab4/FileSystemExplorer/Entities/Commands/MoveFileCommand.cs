@@ -15,7 +15,7 @@ public class MoveFileCommand : ICommand, IEquatable<MoveFileCommand>
         _destinationPath = parameters.SecondPath;
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         FileOperationResult result = context.FileSystem.MoveFile(_sourcePath, _destinationPath);
 

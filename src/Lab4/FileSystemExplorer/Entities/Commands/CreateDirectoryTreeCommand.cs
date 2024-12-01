@@ -16,7 +16,7 @@ public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTr
         _formatter = parameters.Formatter ?? new OutputFormatter.OutputFormatterBuilder().Build();
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         DirectoryOperationResult directoryResult = context.FileSystem.CreateDirectoryTree(_depth, _formatter);
 

@@ -16,7 +16,7 @@ public class ConnectCommand : ICommand, IEquatable<ConnectCommand>
         _fileSystem = parameters.FileSystem;
     }
 
-    public CommandExecutionResult Execute(Context context)
+    public CommandExecutionResult Execute(CommandExecutionContext context)
     {
         DirectoryOperationResult directoryResult = _fileSystem.Connect(_path);
 

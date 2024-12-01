@@ -5,5 +5,5 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Comman
 
 public interface ICommand : IEquatable<ICommand>
 {
-    CommandExecutionResult Execute(Context context);
+    CommandExecutionResult Execute(CommandExecutionContext context);
 }
