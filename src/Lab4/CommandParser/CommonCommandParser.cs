@@ -17,11 +17,11 @@ public class CommonCommandParser : ICommandParser
 
         while (request.MoveNext())
         {
-            ICommandBuilder? builder = _handler.Handle(request);
+            ICommand? result = _handler.Handle(request);
 
-            if (builder is not null)
+            if (result is not null)
             {
-                return builder.Build();
+                return result;
             }
         }
 

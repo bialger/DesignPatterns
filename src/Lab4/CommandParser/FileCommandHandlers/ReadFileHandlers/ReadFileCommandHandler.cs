@@ -1,30 +1,38 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileCommandHandlers.ReadFileHandlers;
 
 public class ReadFileCommandHandler : CommandHandlerBase
 {
-    private readonly IReadFileDataCommandHandler _nextLevelHandler;
+    private readonly IDataCommandHandler<ReadFileCommandParameters.Builder> _nextLevelHandler;
 
-    public ReadFileCommandHandler(IReadFileDataCommandHandler nextLevelHandler)
+    public ReadFileCommandHandler(IDataCommandHandler<ReadFileCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }
 
-    public override ICommandBuilder? Handle(IEnumerator<string> arguments)
+    public override ICommand? Handle(IEnumerator<string> arguments)
     {
         if (arguments.Current != "show")
         {
             return NextHandler?.Handle(arguments);
         }
 
-        var commandBuilder = new ReadFileCommand.ReadFileCommandBuilder();
+        var commandBuilder = new ReadFileCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
             return null;
         }
 
-        return _nextLevelHandler.Handle(arguments, commandBuilder);
+        ReadFileCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+
+        if (builder is null)
+        {
+            return null;
+        }
+
+        return new ReadFileCommand(builder.Build());
     }
 }

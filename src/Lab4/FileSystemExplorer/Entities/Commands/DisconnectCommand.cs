@@ -1,21 +1,14 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
 public class DisconnectCommand : ICommand, IEquatable<DisconnectCommand>
 {
-    public DisconnectCommand(IFileSystem fileSystem)
+    public CommandExecutionResult Execute(Context context)
     {
-        FileSystem = fileSystem;
-    }
-
-    public IFileSystem FileSystem { get; }
-
-    public CommandExecutionResult Execute()
-    {
-        FileSystem.Disconnect();
-        return new CommandExecutionResult.Success($"Disconnected from {FileSystem.CurrentRoot} successfully.");
+        context.FileSystem.Disconnect();
+        return new CommandExecutionResult.Success($"Disconnected from file system successfully.");
     }
 
     public bool Equals(DisconnectCommand? other)
@@ -36,26 +29,5 @@ public class DisconnectCommand : ICommand, IEquatable<DisconnectCommand>
     public override int GetHashCode()
     {
         return 0;
-    }
-
-    public class DisconnectCommandBuilder : ICommandBuilder
-    {
-        private IFileSystem? _fileSystem;
-
-        public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
-        {
-            _fileSystem = fileSystem;
-            return this;
-        }
-
-        public ICommand Build()
-        {
-            if (_fileSystem is null)
-            {
-                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set.");
-            }
-
-            return new DisconnectCommand(_fileSystem);
-        }
     }
 }

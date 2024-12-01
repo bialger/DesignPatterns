@@ -1,14 +1,14 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileCommandHandlers.MoveFileHandlers;
 
-public class MoveFileDestinationPathCommandHandler : MoveFileDataCommandHandlerBase
+public class MoveFileDestinationPathCommandHandler : DataCommandHandlerBase<BinaryCommandParameters.Builder>
 {
-    public override MoveFileCommand.MoveFileCommandBuilder? Handle(
+    public override BinaryCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        MoveFileCommand.MoveFileCommandBuilder builder)
+        BinaryCommandParameters.Builder builder)
     {
-        builder.SetDestinationPath(arguments.Current);
+        builder.WithSecondPath(arguments.Current);
 
         if (arguments.MoveNext() && NextHandler is not null) return NextHandler.Handle(arguments, builder);
 

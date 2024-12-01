@@ -1,13 +1,13 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.Writers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileCommandHandlers.ReadFileHandlers;
 
-public class ReadFileModeCommandHandler : ReadFileDataCommandHandlerBase
+public class ReadFileModeCommandHandler : DataCommandHandlerBase<ReadFileCommandParameters.Builder>
 {
-    public override ReadFileCommand.ReadFileCommandBuilder? Handle(
+    public override ReadFileCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        ReadFileCommand.ReadFileCommandBuilder builder)
+        ReadFileCommandParameters.Builder builder)
     {
         if (arguments.Current != "-m")
         {
@@ -28,7 +28,7 @@ public class ReadFileModeCommandHandler : ReadFileDataCommandHandlerBase
 
         if (writer is not null)
         {
-            builder.SetWriter(writer);
+            builder.WithWriter(writer);
         }
 
         if (arguments.MoveNext() && NextHandler is not null)

@@ -5,8 +5,6 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSy
 
 public interface IFileSystem
 {
-    string CurrentRoot { get; }
-
     DirectoryOperationResult Connect(string path);
 
     void Disconnect();

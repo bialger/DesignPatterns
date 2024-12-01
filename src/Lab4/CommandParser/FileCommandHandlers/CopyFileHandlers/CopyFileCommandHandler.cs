@@ -1,30 +1,38 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileCommandHandlers.CopyFileHandlers;
 
 public class CopyFileCommandHandler : CommandHandlerBase
 {
-    private readonly ICopyFileDataCommandHandler _nextLevelHandler;
+    private readonly IDataCommandHandler<BinaryCommandParameters.Builder> _nextLevelHandler;
 
-    public CopyFileCommandHandler(ICopyFileDataCommandHandler nextLevelHandler)
+    public CopyFileCommandHandler(IDataCommandHandler<BinaryCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }
 
-    public override ICommandBuilder? Handle(IEnumerator<string> arguments)
+    public override ICommand? Handle(IEnumerator<string> arguments)
     {
         if (arguments.Current != "copy")
         {
             return NextHandler?.Handle(arguments);
         }
 
-        var commandBuilder = new CopyFileCommand.CopyFileCommandBuilder();
+        var commandBuilder = new BinaryCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
             return null;
         }
 
-        return _nextLevelHandler.Handle(arguments, commandBuilder);
+        BinaryCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+
+        if (builder is null)
+        {
+            return null;
+        }
+
+        return new CopyFileCommand(builder.Build());
     }
 }

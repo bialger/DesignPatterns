@@ -1,11 +1,9 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
 public interface ICommand : IEquatable<ICommand>
 {
-    IFileSystem FileSystem { get; }
-
-    CommandExecutionResult Execute();
+    CommandExecutionResult Execute(Context context);
 }

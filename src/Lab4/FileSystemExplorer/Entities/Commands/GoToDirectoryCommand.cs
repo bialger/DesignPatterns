@@ -1,5 +1,6 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
@@ -7,17 +8,14 @@ public class GoToDirectoryCommand : ICommand, IEquatable<GoToDirectoryCommand>
 {
     private readonly string _path;
 
-    public GoToDirectoryCommand(IFileSystem fileSystem, string path)
+    public GoToDirectoryCommand(UnaryCommandParameters parameters)
     {
-        FileSystem = fileSystem;
-        _path = path;
+        _path = parameters.Path;
     }
 
-    public IFileSystem FileSystem { get; }
-
-    public CommandExecutionResult Execute()
+    public CommandExecutionResult Execute(Context context)
     {
-        DirectoryOperationResult directoryResult = FileSystem.GoToDirectory(_path);
+        DirectoryOperationResult directoryResult = context.FileSystem.GoToDirectory(_path);
 
         if (directoryResult is DirectoryOperationResult.Success success)
         {
@@ -30,7 +28,7 @@ public class GoToDirectoryCommand : ICommand, IEquatable<GoToDirectoryCommand>
             DirectoryOperationResult.AccessDeniedFailure => new AccessDeniedWriter(_path),
             DirectoryOperationResult.IsFileFailure => new IsFileWriter(_path),
             DirectoryOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new OperationCanceledException(),
         };
 
         return new CommandExecutionResult.Failure(errorWriter);
@@ -54,38 +52,5 @@ public class GoToDirectoryCommand : ICommand, IEquatable<GoToDirectoryCommand>
     public override int GetHashCode()
     {
         return _path.GetHashCode(StringComparison.InvariantCulture);
-    }
-
-    public class GoToDirectoryCommandBuilder : ICommandBuilder
-    {
-        private IFileSystem? _fileSystem;
-        private string? _path;
-
-        public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
-        {
-            _fileSystem = fileSystem;
-            return this;
-        }
-
-        public ICommandBuilder SetPath(string path)
-        {
-            _path = path;
-            return this;
-        }
-
-        public ICommand Build()
-        {
-            if (_fileSystem is null)
-            {
-                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set.");
-            }
-
-            if (_path is null)
-            {
-                throw new ArgumentNullException(nameof(_path), "Path is not set.");
-            }
-
-            return new GoToDirectoryCommand(_fileSystem, _path);
-        }
     }
 }

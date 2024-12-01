@@ -17,6 +17,7 @@
     <PackageVersion Include="SourceKit.Analyzers.Nullable" Version="1.0.35" />
     <PackageVersion Include="SourceKit.Analyzers.Properties" Version="1.0.35" />
     <PackageVersion Include="Itmo.Dev.Editorconfig" Version="1.0.5" />
+    <PackageVersion Include="SourceKit.Generators.Builder" Version="1.2.36" />
     <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

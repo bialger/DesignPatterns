@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeCommandHandlers;
 
 public class TreeCommandHandler : CommandHandlerBase
 {
-    public override ICommandBuilder? Handle(IEnumerator<string> arguments)
+    public override ICommand? Handle(IEnumerator<string> arguments)
     {
         if (arguments.Current != "tree")
         {

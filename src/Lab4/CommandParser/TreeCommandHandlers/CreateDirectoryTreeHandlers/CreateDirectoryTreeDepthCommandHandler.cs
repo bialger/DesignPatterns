@@ -1,12 +1,12 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeCommandHandlers.CreateDirectoryTreeHandlers;
 
-public class CreateDirectoryTreeDepthCommandHandler : CreateDirectoryTreeDataCommandHandlerBase
+public class CreateDirectoryTreeDepthCommandHandler : DataCommandHandlerBase<CreateDirectoryTreeCommandParameters.Builder>
 {
-    public override CreateDirectoryTreeCommand.CreateDirectoryTreeCommandBuilder? Handle(
+    public override CreateDirectoryTreeCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        CreateDirectoryTreeCommand.CreateDirectoryTreeCommandBuilder builder)
+        CreateDirectoryTreeCommandParameters.Builder builder)
     {
         if (arguments.Current != "-d")
         {
@@ -23,7 +23,7 @@ public class CreateDirectoryTreeDepthCommandHandler : CreateDirectoryTreeDataCom
             return null;
         }
 
-        builder.SetDepth(depth);
+        builder.WithDepth(depth);
 
         if (arguments.MoveNext() && NextHandler is not null)
         {

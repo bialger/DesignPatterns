@@ -13,8 +13,6 @@ public class LocalFileSystem : IFileSystem
         _rootPath = rootPath;
     }
 
-    public string CurrentRoot => _rootPath ?? "No root path";
-
     public DirectoryOperationResult Connect(string path)
     {
         if (string.IsNullOrWhiteSpace(path))

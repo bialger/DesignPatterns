@@ -1,6 +1,7 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
@@ -9,18 +10,15 @@ public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTr
     private readonly int _depth;
     private readonly OutputFormatter _formatter;
 
-    public CreateDirectoryTreeCommand(IFileSystem fileSystem, int depth, OutputFormatter formatter)
+    public CreateDirectoryTreeCommand(CreateDirectoryTreeCommandParameters parameters)
     {
-        FileSystem = fileSystem;
-        _depth = depth;
-        _formatter = formatter;
+        _depth = parameters.Depth;
+        _formatter = parameters.Formatter ?? new OutputFormatter.OutputFormatterBuilder().Build();
     }
 
-    public IFileSystem FileSystem { get; }
-
-    public CommandExecutionResult Execute()
+    public CommandExecutionResult Execute(Context context)
     {
-        DirectoryOperationResult directoryResult = FileSystem.CreateDirectoryTree(_depth, _formatter);
+        DirectoryOperationResult directoryResult = context.FileSystem.CreateDirectoryTree(_depth, _formatter);
 
         if (directoryResult is DirectoryOperationResult.Success success)
         {
@@ -33,7 +31,7 @@ public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTr
             DirectoryOperationResult.AccessDeniedFailure => new AccessDeniedWriter("root"),
             DirectoryOperationResult.IsFileFailure => new IsFileWriter("root"),
             DirectoryOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new OperationCanceledException(),
         };
 
         return new CommandExecutionResult.Failure(errorWriter);
@@ -57,40 +55,5 @@ public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTr
     public override int GetHashCode()
     {
         return _depth.GetHashCode();
-    }
-
-    public class CreateDirectoryTreeCommandBuilder : ICommandBuilder
-    {
-        private IFileSystem? _fileSystem;
-        private int _depth = 1;
-        private OutputFormatter _formatter = new OutputFormatter.OutputFormatterBuilder().Build();
-
-        public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
-        {
-            _fileSystem = fileSystem;
-            return this;
-        }
-
-        public ICommandBuilder SetDepth(int depth)
-        {
-            _depth = depth;
-            return this;
-        }
-
-        public ICommandBuilder SetFormatter(OutputFormatter formatter)
-        {
-            _formatter = formatter;
-            return this;
-        }
-
-        public ICommand Build()
-        {
-            if (_fileSystem is null)
-            {
-                throw new ArgumentNullException("File system is not set.");
-            }
-
-            return new CreateDirectoryTreeCommand(_fileSystem, _depth, _formatter);
-        }
     }
 }

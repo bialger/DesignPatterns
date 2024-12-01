@@ -1,14 +1,14 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionCommandHandlers;
 
-public class ConnectDirectoryCommandHandler : ConnectDataCommandHandlerBase
+public class ConnectDirectoryCommandHandler : DataCommandHandlerBase<ConnectCommandParameters.Builder>
 {
-    public override ConnectCommand.ConnectCommandBuilder? Handle(
+    public override ConnectCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        ConnectCommand.ConnectCommandBuilder builder)
+        ConnectCommandParameters.Builder builder)
     {
-        builder.SetPath(arguments.Current);
+        builder.WithPath(arguments.Current);
 
         if (arguments.MoveNext() && NextHandler is not null)
         {

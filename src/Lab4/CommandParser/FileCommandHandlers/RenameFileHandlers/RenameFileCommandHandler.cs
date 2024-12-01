@@ -1,30 +1,38 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileCommandHandlers.RenameFileHandlers;
 
 public class RenameFileCommandHandler : CommandHandlerBase
 {
-    private readonly IRenameFileDataCommandHandler _nextLevelHandler;
+    private readonly IDataCommandHandler<BinaryCommandParameters.Builder> _nextLevelHandler;
 
-    public RenameFileCommandHandler(IRenameFileDataCommandHandler nextLevelHandler)
+    public RenameFileCommandHandler(IDataCommandHandler<BinaryCommandParameters.Builder> nextLevelHandler)
     {
         _nextLevelHandler = nextLevelHandler;
     }
 
-    public override ICommandBuilder? Handle(IEnumerator<string> arguments)
+    public override ICommand? Handle(IEnumerator<string> arguments)
     {
         if (arguments.Current != "rename")
         {
             return NextHandler?.Handle(arguments);
         }
 
-        var commandBuilder = new RenameFileCommand.RenameFileCommandBuilder();
+        var commandBuilder = new BinaryCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
             return null;
         }
 
-        return _nextLevelHandler.Handle(arguments, commandBuilder);
+        BinaryCommandParameters.Builder? builder = _nextLevelHandler.Handle(arguments, commandBuilder);
+
+        if (builder is null)
+        {
+            return null;
+        }
+
+        return new RenameFileCommand(builder.Build());
     }
 }

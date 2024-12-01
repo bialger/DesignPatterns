@@ -19,7 +19,7 @@ public class ParsingTests
         ICommand? command = parser.Parse(args);
 
         // Assert
-        Assert.IsType<DisconnectCommand.DisconnectCommandBuilder>(command);
+        Assert.IsType<DisconnectCommand>(command);
     }
 
     [Fact]

@@ -1,5 +1,6 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.Writers;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
@@ -9,18 +10,15 @@ public class ReadFileCommand : ICommand, IEquatable<ReadFileCommand>
     private readonly string _path;
     private readonly IWriter _writer;
 
-    public ReadFileCommand(IFileSystem fileSystem, string path, IWriter writer)
+    public ReadFileCommand(ReadFileCommandParameters parameters)
     {
-        FileSystem = fileSystem;
-        _path = path;
-        _writer = writer;
+        _path = parameters.Path;
+        _writer = parameters.Writer;
     }
 
-    public IFileSystem FileSystem { get; }
-
-    public CommandExecutionResult Execute()
+    public CommandExecutionResult Execute(Context context)
     {
-        FileOperationResult result = FileSystem.ReadFile(_path, _writer);
+        FileOperationResult result = context.FileSystem.ReadFile(_path, _writer);
 
         if (result is FileOperationResult.Success success)
         {
@@ -33,7 +31,7 @@ public class ReadFileCommand : ICommand, IEquatable<ReadFileCommand>
             FileOperationResult.AccessDeniedFailure => new AccessDeniedWriter(_path),
             FileOperationResult.IsDirectoryFailure => new IsFileWriter(_path),
             FileOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new OperationCanceledException(),
         };
 
         return new CommandExecutionResult.Failure(errorWriter);
@@ -57,50 +55,5 @@ public class ReadFileCommand : ICommand, IEquatable<ReadFileCommand>
     public override int GetHashCode()
     {
         return _path.GetHashCode(StringComparison.InvariantCulture);
-    }
-
-    public class ReadFileCommandBuilder : ICommandBuilder
-    {
-        private string? _path;
-        private IWriter? _writer;
-        private IFileSystem? _fileSystem;
-
-        public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
-        {
-            _fileSystem = fileSystem;
-            return this;
-        }
-
-        public ICommandBuilder SetPath(string path)
-        {
-            _path = path;
-            return this;
-        }
-
-        public ICommandBuilder SetWriter(IWriter writer)
-        {
-            _writer = writer;
-            return this;
-        }
-
-        public ICommand Build()
-        {
-            if (_fileSystem is null)
-            {
-                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set.");
-            }
-
-            if (_path is null)
-            {
-                throw new ArgumentNullException(nameof(_path), "Path is not set.");
-            }
-
-            if (_writer is null)
-            {
-                throw new ArgumentNullException(nameof(_writer), "Writer is not set.");
-            }
-
-            return new ReadFileCommand(_fileSystem, _path, _writer);
-        }
     }
 }

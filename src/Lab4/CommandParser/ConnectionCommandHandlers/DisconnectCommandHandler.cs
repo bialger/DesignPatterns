@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionCommandHan
 
 public class DisconnectCommandHandler : CommandHandlerBase
 {
-    public override ICommandBuilder? Handle(IEnumerator<string> arguments)
+    public override ICommand? Handle(IEnumerator<string> arguments)
     {
         if (arguments.Current != "disconnect")
         {
@@ -13,6 +13,6 @@ public class DisconnectCommandHandler : CommandHandlerBase
 
         arguments.MoveNext();
 
-        return new DisconnectCommand.DisconnectCommandBuilder();
+        return new DisconnectCommand();
     }
 }

@@ -1,11 +1,13 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionCommandHandlers;
 
-public class ConnectTypeCommandHandler : ConnectDataCommandHandlerBase
+public class ConnectTypeCommandHandler : DataCommandHandlerBase<ConnectCommandParameters.Builder>
 {
-    public override ConnectCommand.ConnectCommandBuilder? Handle(IEnumerator<string> arguments, ConnectCommand.ConnectCommandBuilder builder)
+    public override ConnectCommandParameters.Builder? Handle(
+        IEnumerator<string> arguments,
+        ConnectCommandParameters.Builder builder)
     {
         if (arguments.Current != "-m")
         {
@@ -25,13 +27,10 @@ public class ConnectTypeCommandHandler : ConnectDataCommandHandlerBase
 
         if (fileSystem is not null)
         {
-            builder.SetFileSystem(fileSystem);
+            builder.WithFileSystem(fileSystem);
         }
 
-        if (arguments.MoveNext() && NextHandler is not null)
-        {
-            return NextHandler.Handle(arguments, builder);
-        }
+        if (arguments.MoveNext() && NextHandler is not null) return NextHandler.Handle(arguments, builder);
 
         return builder;
     }

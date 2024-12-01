@@ -1,5 +1,6 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
@@ -8,18 +9,15 @@ public class RenameFileCommand : ICommand, IEquatable<RenameFileCommand>
     private readonly string _oldPath;
     private readonly string _newName;
 
-    public RenameFileCommand(IFileSystem fileSystem, string oldPath, string newName)
+    public RenameFileCommand(BinaryCommandParameters parameters)
     {
-        FileSystem = fileSystem;
-        _oldPath = oldPath;
-        _newName = newName;
+        _oldPath = parameters.FirstPath;
+        _newName = parameters.SecondPath;
     }
 
-    public IFileSystem FileSystem { get; }
-
-    public CommandExecutionResult Execute()
+    public CommandExecutionResult Execute(Context context)
     {
-        FileOperationResult result = FileSystem.RenameFile(_oldPath, _newName);
+        FileOperationResult result = context.FileSystem.RenameFile(_oldPath, _newName);
 
         if (result is FileOperationResult.Success success)
         {
@@ -32,7 +30,7 @@ public class RenameFileCommand : ICommand, IEquatable<RenameFileCommand>
             FileOperationResult.AccessDeniedFailure => new AccessDeniedWriter(_oldPath, _newName),
             FileOperationResult.IsDirectoryFailure => new IsFileWriter(_oldPath, _newName),
             FileOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new OperationCanceledException(),
         };
 
         return new CommandExecutionResult.Failure(errorWriter);
@@ -57,50 +55,5 @@ public class RenameFileCommand : ICommand, IEquatable<RenameFileCommand>
     {
         return _oldPath.GetHashCode(StringComparison.InvariantCulture) ^
                _newName.GetHashCode(StringComparison.InvariantCulture);
-    }
-
-    public class RenameFileCommandBuilder : ICommandBuilder
-    {
-        private string? _oldPath;
-        private string? _newName;
-        private IFileSystem? _fileSystem;
-
-        public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
-        {
-            _fileSystem = fileSystem;
-            return this;
-        }
-
-        public ICommandBuilder SetOldPath(string oldPath)
-        {
-            _oldPath = oldPath;
-            return this;
-        }
-
-        public ICommandBuilder SetNewName(string newName)
-        {
-            _newName = newName;
-            return this;
-        }
-
-        public ICommand Build()
-        {
-            if (_fileSystem is null)
-            {
-                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set");
-            }
-
-            if (_oldPath is null)
-            {
-                throw new ArgumentNullException(nameof(_oldPath), "Source path is not set.");
-            }
-
-            if (_newName is null)
-            {
-                throw new ArgumentNullException(nameof(_newName), "Destination path is not set.");
-            }
-
-            return new RenameFileCommand(_fileSystem, _oldPath, _newName);
-        }
     }
 }

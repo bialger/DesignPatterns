@@ -6,5 +6,5 @@ public interface ICommandHandler
 {
     ICommandHandler AddNext(ICommandHandler handler);
 
-    ICommandBuilder? Handle(IEnumerator<string> arguments);
+    ICommand? Handle(IEnumerator<string> arguments);
 }

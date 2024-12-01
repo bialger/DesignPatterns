@@ -1,4 +1,6 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
@@ -6,21 +8,21 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Comman
 public class ConnectCommand : ICommand, IEquatable<ConnectCommand>
 {
     private readonly string _path;
+    private readonly IFileSystem _fileSystem;
 
-    public ConnectCommand(IFileSystem fileSystem, string path)
+    public ConnectCommand(ConnectCommandParameters parameters)
     {
-        FileSystem = fileSystem;
-        _path = path;
+        _path = parameters.Path;
+        _fileSystem = parameters.FileSystem;
     }
 
-    public IFileSystem FileSystem { get; }
-
-    public CommandExecutionResult Execute()
+    public CommandExecutionResult Execute(Context context)
     {
-        DirectoryOperationResult directoryResult = FileSystem.Connect(_path);
+        DirectoryOperationResult directoryResult = _fileSystem.Connect(_path);
 
         if (directoryResult is DirectoryOperationResult.Success success)
         {
+            context.FileSystem = _fileSystem;
             return new CommandExecutionResult.Success($"Connected to the path '{success.Result}'.");
         }
 
@@ -30,7 +32,7 @@ public class ConnectCommand : ICommand, IEquatable<ConnectCommand>
             DirectoryOperationResult.AccessDeniedFailure => new AccessDeniedWriter(_path),
             DirectoryOperationResult.IsFileFailure => new IsFileWriter(_path),
             DirectoryOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new OperationCanceledException(),
         };
 
         return new CommandExecutionResult.Failure(errorWriter);
@@ -54,38 +56,5 @@ public class ConnectCommand : ICommand, IEquatable<ConnectCommand>
     public override int GetHashCode()
     {
         return _path.GetHashCode(StringComparison.InvariantCulture);
-    }
-
-    public class ConnectCommandBuilder : ICommandBuilder
-    {
-        private IFileSystem? _fileSystem;
-        private string? _path;
-
-        public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
-        {
-            _fileSystem = fileSystem;
-            return this;
-        }
-
-        public ICommandBuilder SetPath(string path)
-        {
-            _path = path;
-            return this;
-        }
-
-        public ICommand Build()
-        {
-            if (_fileSystem is null)
-            {
-                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set.");
-            }
-
-            if (_path is null)
-            {
-                throw new ArgumentNullException(nameof(_path), "Path is not set.");
-            }
-
-            return new ConnectCommand(_fileSystem, _path);
-        }
     }
 }

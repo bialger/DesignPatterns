@@ -1,14 +1,14 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileCommandHandlers.RenameFileHandlers;
 
-public class RenameFileNewNameCommandHandler : RenameFileDataCommandHandlerBase
+public class RenameFileNewNameCommandHandler : DataCommandHandlerBase<BinaryCommandParameters.Builder>
 {
-    public override RenameFileCommand.RenameFileCommandBuilder? Handle(
+    public override BinaryCommandParameters.Builder? Handle(
         IEnumerator<string> arguments,
-        RenameFileCommand.RenameFileCommandBuilder builder)
+        BinaryCommandParameters.Builder builder)
     {
-        builder.SetNewName(arguments.Current);
+        builder.WithSecondPath(arguments.Current);
 
         if (arguments.MoveNext() && NextHandler is not null) return NextHandler.Handle(arguments, builder);
 

@@ -1,5 +1,6 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSystems;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
@@ -8,18 +9,15 @@ public class MoveFileCommand : ICommand, IEquatable<MoveFileCommand>
     private readonly string _sourcePath;
     private readonly string _destinationPath;
 
-    public MoveFileCommand(IFileSystem fileSystem, string sourcePath, string destinationPath)
+    public MoveFileCommand(BinaryCommandParameters parameters)
     {
-        FileSystem = fileSystem;
-        _sourcePath = sourcePath;
-        _destinationPath = destinationPath;
+        _sourcePath = parameters.FirstPath;
+        _destinationPath = parameters.SecondPath;
     }
 
-    public IFileSystem FileSystem { get; }
-
-    public CommandExecutionResult Execute()
+    public CommandExecutionResult Execute(Context context)
     {
-        FileOperationResult result = FileSystem.MoveFile(_sourcePath, _destinationPath);
+        FileOperationResult result = context.FileSystem.MoveFile(_sourcePath, _destinationPath);
 
         if (result is FileOperationResult.Success success)
         {
@@ -32,7 +30,7 @@ public class MoveFileCommand : ICommand, IEquatable<MoveFileCommand>
             FileOperationResult.AccessDeniedFailure => new AccessDeniedWriter(_sourcePath, _destinationPath),
             FileOperationResult.IsDirectoryFailure => new IsFileWriter(_sourcePath, _destinationPath),
             FileOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new OperationCanceledException(),
         };
 
         return new CommandExecutionResult.Failure(errorWriter);
@@ -57,50 +55,5 @@ public class MoveFileCommand : ICommand, IEquatable<MoveFileCommand>
     {
         return _sourcePath.GetHashCode(StringComparison.InvariantCulture) ^
                _destinationPath.GetHashCode(StringComparison.InvariantCulture);
-    }
-
-    public class MoveFileCommandBuilder : ICommandBuilder
-    {
-        private string? _sourcePath;
-        private string? _destinationPath;
-        private IFileSystem? _fileSystem;
-
-        public ICommandBuilder SetFileSystem(IFileSystem fileSystem)
-        {
-            _fileSystem = fileSystem;
-            return this;
-        }
-
-        public ICommandBuilder SetSourcePath(string sourcePath)
-        {
-            _sourcePath = sourcePath;
-            return this;
-        }
-
-        public ICommandBuilder SetDestinationPath(string destinationPath)
-        {
-            _destinationPath = destinationPath;
-            return this;
-        }
-
-        public ICommand Build()
-        {
-            if (_fileSystem is null)
-            {
-                throw new ArgumentNullException(nameof(_fileSystem), "File system is not set");
-            }
-
-            if (_sourcePath is null)
-            {
-                throw new ArgumentNullException(nameof(_sourcePath), "Source path is not set.");
-            }
-
-            if (_destinationPath is null)
-            {
-                throw new ArgumentNullException(nameof(_destinationPath), "Destination path is not set.");
-            }
-
-            return new MoveFileCommand(_fileSystem, _sourcePath, _destinationPath);
-        }
     }
 }

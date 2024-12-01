@@ -20,5 +20,5 @@ public abstract class CommandHandlerBase : ICommandHandler
         return this;
     }
 
-    public abstract ICommandBuilder? Handle(IEnumerator<string> arguments);
+    public abstract ICommand? Handle(IEnumerator<string> arguments);
 }
