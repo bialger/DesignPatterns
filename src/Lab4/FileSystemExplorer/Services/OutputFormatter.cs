@@ -3,20 +3,17 @@
 public class OutputFormatter
 {
     private readonly string _lineMiddleTurn;
-    private readonly string _lineDownTurn;
     private readonly string _horizontalIndentation;
     private readonly string _directoryPrefix;
     private readonly string _filePrefix;
 
     private OutputFormatter(
         string lineMiddleTurn,
-        string lineDownTurn,
         string horizontalIndentation,
         string directoryPrefix,
         string filePrefix)
     {
         _lineMiddleTurn = lineMiddleTurn;
-        _lineDownTurn = lineDownTurn;
         _horizontalIndentation = horizontalIndentation;
         _directoryPrefix = directoryPrefix;
         _filePrefix = filePrefix;
@@ -26,43 +23,34 @@ public class OutputFormatter
     {
         if (level > maxLevel || level < 0) return string.Empty;
 
-        return FormatPath(name, level == maxLevel ? _lineDownTurn : _lineMiddleTurn, _directoryPrefix, level);
+        return FormatPath(name, _lineMiddleTurn, _directoryPrefix, level);
     }
 
     public string FormatFile(string name, int level, int maxLevel)
     {
         if (level > maxLevel || level < 0) return string.Empty;
 
-        return FormatPath(name, level == maxLevel ? _lineDownTurn : _lineMiddleTurn, _filePrefix, level);
+        return FormatPath(name, _lineMiddleTurn, _filePrefix, level);
     }
 
     private string FormatPath(string path, string prefix, string typePrefix, int level)
     {
-        if (level == 0) return $"{typePrefix} {path}";
+        if (level == 0) return $"{typePrefix} {path}{Environment.NewLine}";
 
         string indent = string.Join(_horizontalIndentation, Enumerable.Repeat(string.Empty, level - 1));
-        return $"{prefix}{indent}{typePrefix} {path}";
+        return $"{prefix}{indent}{typePrefix} {path}{Environment.NewLine}";
     }
 
     public class OutputFormatterBuilder
     {
         private string _lineMiddleTurn = "├─";
-        private string _lineDownTurn = "└─";
         private string _horizontalIndentation = "──";
-        private string _directoryPrefix = "📁";
-        private string _filePrefix = "📄";
-
-        public OutputFormatterBuilder() { }
+        private string _directoryPrefix = "D";
+        private string _filePrefix = "F";
 
         public OutputFormatterBuilder WithLineMiddleTurn(string lineMiddleTurn)
         {
             _lineMiddleTurn = lineMiddleTurn;
-            return this;
-        }
-
-        public OutputFormatterBuilder WithLineDownTurn(string lineDownTurn)
-        {
-            _lineDownTurn = lineDownTurn;
             return this;
         }
 
@@ -88,7 +76,6 @@ public class OutputFormatter
         {
             return new OutputFormatter(
                 _lineMiddleTurn,
-                _lineDownTurn,
                 _horizontalIndentation,
                 _directoryPrefix,
                 _filePrefix);
