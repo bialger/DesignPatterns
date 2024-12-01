@@ -21,14 +21,13 @@ public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTr
         DirectoryOperationResult directoryResult = context.FileSystem.CreateDirectoryTree(_depth, _formatter);
 
         if (directoryResult is DirectoryOperationResult.Success success)
-        {
             return new CommandExecutionResult.Success(success.Result);
-        }
 
         IErrorWriter errorWriter = directoryResult switch
         {
             DirectoryOperationResult.NotExistsFailure => new NotExistsWriter("root"),
-            DirectoryOperationResult.AccessDeniedFailure => new AccessDeniedWriter("root"),
+            DirectoryOperationResult.AccessDeniedFailure => new AccessDeniedWriter(
+                $"somewhere in root with depth {_depth}"),
             DirectoryOperationResult.IsFileFailure => new IsFileWriter("root"),
             DirectoryOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
             _ => throw new OperationCanceledException(),

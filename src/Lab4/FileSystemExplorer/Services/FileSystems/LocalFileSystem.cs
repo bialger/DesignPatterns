@@ -130,7 +130,7 @@ public class LocalFileSystem : IFileSystem
 
         try
         {
-            IFileTreeElement root = new LocalFileTreeElementFactory().Create(_rootPath);
+            IFileTreeElement root = new LocalFileTreeElementFactory().Create(new PathWithDepth(_rootPath, depth));
             var visitor = new FormattingFileTreeElementVisitor(depth, outputFormatter);
             return new DirectoryOperationResult.Success(root.Accept(visitor));
         }

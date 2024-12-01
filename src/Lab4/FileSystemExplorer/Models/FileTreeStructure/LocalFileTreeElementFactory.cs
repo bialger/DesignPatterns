@@ -2,29 +2,34 @@
 
 public class LocalFileTreeElementFactory
 {
-    public IFileTreeElement Create(string path)
+    public IFileTreeElement Create(PathWithDepth path)
     {
-        if (Directory.Exists(path))
+        if (Directory.Exists(path.Path))
         {
-            string? name = Path.GetFileName(path);
+            string name = Path.GetFileName(path.Path);
+
+            if (path.Depth == 0)
+            {
+                return new LocalDirectoryElement(name, []);
+            }
 
             IEnumerable<string> names = Directory
-                .EnumerateFileSystemEntries(path)
+                .EnumerateFileSystemEntries(path.Path)
                 .Select(Path.GetFileName)
                 .Where(x => x is not null)
                 .Cast<string>();
 
             IFileTreeElement[] components = names
-                .Select(entry => Path.Combine(path, entry))
+                .Select(entry => new PathWithDepth(Path.Combine(path.Path, entry), path.Depth - 1))
                 .Select(Create)
                 .ToArray();
 
-            return new LocalDirectoryElement(name ?? string.Empty, components);
+            return new LocalDirectoryElement(name, components);
         }
 
-        if (File.Exists(path))
+        if (File.Exists(path.Path))
         {
-            string name = Path.GetFileName(path);
+            string name = Path.GetFileName(path.Path);
             return new LocalFileElement(name);
         }
 
