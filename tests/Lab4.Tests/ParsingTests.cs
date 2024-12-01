@@ -1,5 +1,5 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
-using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionCommandHandlers;
+using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandlers;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 using Xunit;
 
@@ -11,7 +11,7 @@ public class ParsingTests
     public void ShouldBeEqual_ParseArgumentsAndCreate_WhenParsedDisconnect()
     {
         // Arrange
-        ICommandHandler commandHandler = new DisconnectCommandHandler();
+        ICommandHandler commandHandler = new DisconnectQueryHandler();
         List<string> args = ["disconnect"];
         var parser = new CommonCommandParser(commandHandler);
 
@@ -26,7 +26,7 @@ public class ParsingTests
     public void ShouldParseNothing_ParseArgumentsAndCreate_WhenParsedNotDisconnect()
     {
         // Arrange
-        ICommandHandler commandHandler = new DisconnectCommandHandler();
+        ICommandHandler commandHandler = new DisconnectQueryHandler();
         List<string> args = ["discord"];
         var parser = new CommonCommandParser(commandHandler);
 
