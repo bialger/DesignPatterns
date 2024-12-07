@@ -1,24 +1,21 @@
 ﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 
 public class CreateDirectoryTreeCommand : ICommand, IEquatable<CreateDirectoryTreeCommand>
 {
     private readonly int _depth;
-    private readonly OutputFormatter _formatter;
 
     public CreateDirectoryTreeCommand(CreateDirectoryTreeCommandParameters parameters)
     {
         _depth = parameters.Depth;
-        _formatter = parameters.Formatter ?? new OutputFormatter.OutputFormatterBuilder().Build();
     }
 
     public CommandExecutionResult Execute(CommandExecutionContext context)
     {
-        DirectoryOperationResult directoryResult = context.FileSystem.CreateDirectoryTree(_depth, _formatter);
+        DirectoryOperationResult directoryResult = context.FileSystem.CreateDirectoryTree(_depth, context.OutputFormat);
 
         if (directoryResult is DirectoryOperationResult.Success success)
             return new CommandExecutionResult.Success(success.Result);
