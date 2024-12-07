@@ -1,4 +1,5 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.Results;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
@@ -13,27 +14,35 @@ public class RenameFileQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override ICommand? Handle(IEnumerator<string> arguments)
+    public override CommandCreationResult Handle(IEnumerator<string> arguments)
     {
+        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+
         if (arguments.Current != CommandName)
         {
-            return NextHandler?.Handle(arguments);
+            return NextHandler is null ? stoppedFailure : NextHandler.Handle(arguments);
         }
 
         var commandBuilder = new RenameFileCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
-            return null;
+            return stoppedFailure;
         }
 
-        RenameFileCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
+        RenameFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
+        RenameFileCommandParameters parameters = builder.Build();
 
-        if (builder is null)
+        if (string.IsNullOrEmpty(parameters.OldPath))
         {
-            return null;
+            return new CommandCreationResult.Failure(new NoOldPathWriter());
         }
 
-        return new RenameFileCommand(builder.Build());
+        if (string.IsNullOrEmpty(parameters.NewName))
+        {
+            return new CommandCreationResult.Failure(new NoNewNameWriter());
+        }
+
+        return new CommandCreationResult.Success(new RenameFileCommand(parameters));
     }
 }

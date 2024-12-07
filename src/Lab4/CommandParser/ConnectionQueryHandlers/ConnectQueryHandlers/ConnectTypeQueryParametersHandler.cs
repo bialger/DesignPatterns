@@ -8,18 +8,18 @@ public class ConnectTypeQueryParametersHandler : QueryParametersHandlerBase<Conn
     private const string TypeFlag = "-m";
     private const string LocalTypeName = "local";
 
-    public override ConnectCommandParameters.Builder? Handle(
+    public override ConnectCommandParameters.Builder Handle(
         IEnumerator<string> arguments,
         ConnectCommandParameters.Builder builder)
     {
         if (arguments.Current != TypeFlag)
         {
-            return NextHandler?.Handle(arguments, builder);
+            return NextHandler is null ? builder : NextHandler.Handle(arguments, builder);
         }
 
         if (!arguments.MoveNext())
         {
-            return null;
+            return builder;
         }
 
         IFileSystemFactory? fileSystemFactory = arguments.Current switch

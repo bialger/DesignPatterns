@@ -3,7 +3,7 @@
 // </copyright>
 
 using Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
-using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.Results;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.Results;
 
@@ -48,14 +48,14 @@ public class Program
             return "Parser is not initialized";
         }
 
-        ICommand? command = _parser.Parse(query.Split(' '));
+        CommandCreationResult commandCreationResult = _parser.Parse(query.Split(' '));
 
-        if (command is null)
+        if (commandCreationResult is CommandCreationResult.Failure failure)
         {
-            return "Invalid command";
+            return $"Command parsing failed: {failure.ErrorWriter.ErrorMessage}";
         }
 
-        CommandExecutionResult result = command.Execute(_context);
+        CommandExecutionResult? result = (commandCreationResult as CommandCreationResult.Success)?.Command.Execute(_context);
 
         if (result is CommandExecutionResult.Success success)
         {

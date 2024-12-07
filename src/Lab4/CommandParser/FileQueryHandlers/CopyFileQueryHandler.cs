@@ -1,4 +1,5 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.Results;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers;
@@ -13,27 +14,35 @@ public class CopyFileQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override ICommand? Handle(IEnumerator<string> arguments)
+    public override CommandCreationResult Handle(IEnumerator<string> arguments)
     {
+        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+
         if (arguments.Current != CommandName)
         {
-            return NextHandler?.Handle(arguments);
+            return NextHandler is null ? stoppedFailure : NextHandler.Handle(arguments);
         }
 
         var commandBuilder = new CopyFileCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
-            return null;
+            return stoppedFailure;
         }
 
-        CopyFileCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
+        CopyFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
+        CopyFileCommandParameters parameters = builder.Build();
 
-        if (builder is null)
+        if (string.IsNullOrEmpty(parameters.SourcePath))
         {
-            return null;
+            return new CommandCreationResult.Failure(new NoSourcePathWriter());
         }
 
-        return new CopyFileCommand(builder.Build());
+        if (string.IsNullOrEmpty(parameters.DestinationPath))
+        {
+            return new CommandCreationResult.Failure(new NoDestinationPathWriter());
+        }
+
+        return new CommandCreationResult.Success(new CopyFileCommand(parameters));
     }
 }

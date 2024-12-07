@@ -1,4 +1,4 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
@@ -11,13 +11,13 @@ public class CommonCommandParser : ICommandParser
         _handler = handler;
     }
 
-    public ICommand? Parse(IEnumerable<string> arguments)
+    public CommandCreationResult Parse(IEnumerable<string> arguments)
     {
         using IEnumerator<string> request = arguments.GetEnumerator();
 
         while (request.MoveNext())
         {
-            ICommand? result = _handler.Handle(request);
+            CommandCreationResult result = _handler.Handle(request);
 
             if (result is not null)
             {
@@ -25,6 +25,6 @@ public class CommonCommandParser : ICommandParser
             }
         }
 
-        return null;
+        return new CommandCreationResult.Failure(new NoSuchCommandWriter());
     }
 }

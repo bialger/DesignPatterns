@@ -4,5 +4,5 @@ public interface IQueryParametersHandler<TBuilder>
 {
     IQueryParametersHandler<TBuilder> AddNext(IQueryParametersHandler<TBuilder> parametersHandler);
 
-    TBuilder? Handle(IEnumerator<string> arguments, TBuilder builder);
+    TBuilder Handle(IEnumerator<string> arguments, TBuilder builder);
 }

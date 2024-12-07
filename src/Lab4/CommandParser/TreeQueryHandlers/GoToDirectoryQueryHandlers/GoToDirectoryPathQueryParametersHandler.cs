@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.TreeQueryHandlers.Go
 
 public class GoToDirectoryPathQueryParametersHandler : QueryParametersHandlerBase<GoToDirectoryCommandParameters.Builder>
 {
-    public override GoToDirectoryCommandParameters.Builder? Handle(
+    public override GoToDirectoryCommandParameters.Builder Handle(
         IEnumerator<string> arguments,
         GoToDirectoryCommandParameters.Builder builder)
     {

@@ -1,8 +1,8 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
 public interface ICommandParser
 {
-    ICommand? Parse(IEnumerable<string> arguments);
+    CommandCreationResult Parse(IEnumerable<string> arguments);
 }

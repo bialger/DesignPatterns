@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.Re
 
 public class ReadFilePathQueryParametersHandler : QueryParametersHandlerBase<ReadFileCommandParameters.Builder>
 {
-    public override ReadFileCommandParameters.Builder? Handle(
+    public override ReadFileCommandParameters.Builder Handle(
         IEnumerator<string> arguments,
         ReadFileCommandParameters.Builder builder)
     {

@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandl
 
 public class ConnectDirectoryQueryParametersHandler : QueryParametersHandlerBase<ConnectCommandParameters.Builder>
 {
-    public override ConnectCommandParameters.Builder? Handle(
+    public override ConnectCommandParameters.Builder Handle(
         IEnumerator<string> arguments,
         ConnectCommandParameters.Builder builder)
     {

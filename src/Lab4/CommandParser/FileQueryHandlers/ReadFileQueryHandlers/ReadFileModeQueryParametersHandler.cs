@@ -8,18 +8,18 @@ public class ReadFileModeQueryParametersHandler : QueryParametersHandlerBase<Rea
     private const string ModeFlag = "-m";
     private const string ConsoleModeName = "console";
 
-    public override ReadFileCommandParameters.Builder? Handle(
+    public override ReadFileCommandParameters.Builder Handle(
         IEnumerator<string> arguments,
         ReadFileCommandParameters.Builder builder)
     {
         if (arguments.Current != ModeFlag)
         {
-            return NextHandler?.Handle(arguments, builder);
+            return NextHandler is null ? builder : NextHandler.Handle(arguments, builder);
         }
 
         if (!arguments.MoveNext())
         {
-            return null;
+            return builder;
         }
 
         IWriter? writer = arguments.Current switch

@@ -1,4 +1,4 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.Results;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser;
 
@@ -20,5 +20,5 @@ public abstract class IQueryHandlerBase : IQueryHandler
         return this;
     }
 
-    public abstract ICommand? Handle(IEnumerator<string> arguments);
+    public abstract CommandCreationResult Handle(IEnumerator<string> arguments);
 }

@@ -4,7 +4,7 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.FileQueryHandlers.Mo
 
 public class MoveFileDestinationPathQueryParametersHandler : QueryParametersHandlerBase<MoveFileCommandParameters.Builder>
 {
-    public override MoveFileCommandParameters.Builder? Handle(
+    public override MoveFileCommandParameters.Builder Handle(
         IEnumerator<string> arguments,
         MoveFileCommandParameters.Builder builder)
     {

@@ -1,4 +1,5 @@
-﻿using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
+﻿using Itmo.ObjectOrientedProgramming.Lab4.CommandParser.Results;
+using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Commands;
 using Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Models.CommandParameters;
 
 namespace Itmo.ObjectOrientedProgramming.Lab4.CommandParser.ConnectionQueryHandlers;
@@ -13,27 +14,35 @@ public class ConnectQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override ICommand? Handle(IEnumerator<string> arguments)
+    public override CommandCreationResult Handle(IEnumerator<string> arguments)
     {
+        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+
         if (arguments.Current != CommandName)
         {
-            return NextHandler?.Handle(arguments);
+            return NextHandler is null ? stoppedFailure : NextHandler.Handle(arguments);
         }
 
         var commandBuilder = new ConnectCommandParameters.Builder();
 
         if (!arguments.MoveNext())
         {
-            return null;
+            return stoppedFailure;
         }
 
-        ConnectCommandParameters.Builder? builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
+        ConnectCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
+        ConnectCommandParameters parameters = builder.Build();
 
-        if (builder is null)
+        if (string.IsNullOrEmpty(parameters.Path))
         {
-            return null;
+            return new CommandCreationResult.Failure(new NoPathWriter());
         }
 
-        return new ConnectCommand(builder.Build());
+        if (parameters.FileSystemFactory is null)
+        {
+            return new CommandCreationResult.Failure(new IncorrectConnectionModeWriter());
+        }
+
+        return new CommandCreationResult.Success(new ConnectCommand(parameters));
     }
 }

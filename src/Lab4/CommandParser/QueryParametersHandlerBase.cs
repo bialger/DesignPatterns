@@ -18,5 +18,5 @@ public abstract class QueryParametersHandlerBase<TBuilder> : IQueryParametersHan
         return this;
     }
 
-    public abstract TBuilder? Handle(IEnumerator<string> arguments, TBuilder builder);
+    public abstract TBuilder Handle(IEnumerator<string> arguments, TBuilder builder);
 }

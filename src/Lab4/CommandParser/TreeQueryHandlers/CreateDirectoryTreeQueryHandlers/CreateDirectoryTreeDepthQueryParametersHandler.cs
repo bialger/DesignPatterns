@@ -6,23 +6,23 @@ public class CreateDirectoryTreeDepthQueryParametersHandler : QueryParametersHan
 {
     private const string DepthFlag = "-d";
 
-    public override CreateDirectoryTreeCommandParameters.Builder? Handle(
+    public override CreateDirectoryTreeCommandParameters.Builder Handle(
         IEnumerator<string> arguments,
         CreateDirectoryTreeCommandParameters.Builder builder)
     {
         if (arguments.Current != DepthFlag)
         {
-            return NextHandler?.Handle(arguments, builder);
+            return NextHandler is null ? builder : NextHandler.Handle(arguments, builder);
         }
 
         if (!arguments.MoveNext())
         {
-            return null;
+            return builder;
         }
 
         if (!int.TryParse(arguments.Current, out int depth))
         {
-            return null;
+            return builder;
         }
 
         builder.WithDepth(depth);
