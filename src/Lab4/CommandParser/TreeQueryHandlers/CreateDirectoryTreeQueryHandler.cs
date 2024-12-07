@@ -28,7 +28,7 @@ public class CreateDirectoryTreeQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Success(new CreateDirectoryTreeCommand(commandBuilder.Build()));
         }
 
         CreateDirectoryTreeCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);

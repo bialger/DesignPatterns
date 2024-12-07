@@ -27,7 +27,7 @@ public class ReadFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
         }
 
         ReadFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);

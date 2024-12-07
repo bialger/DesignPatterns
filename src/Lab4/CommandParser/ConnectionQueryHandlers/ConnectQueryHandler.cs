@@ -27,7 +27,7 @@ public class ConnectQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
         }
 
         ConnectCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);

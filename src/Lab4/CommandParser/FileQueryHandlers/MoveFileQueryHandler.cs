@@ -27,7 +27,7 @@ public class MoveFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
         }
 
         MoveFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);

@@ -27,7 +27,7 @@ public class CopyFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
         }
 
         CopyFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);

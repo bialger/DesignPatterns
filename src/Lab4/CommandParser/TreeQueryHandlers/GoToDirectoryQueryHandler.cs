@@ -27,7 +27,7 @@ public class GoToDirectoryQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
         }
 
         GoToDirectoryCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);

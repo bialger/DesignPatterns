@@ -27,7 +27,7 @@ public class RenameFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
         }
 
         RenameFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);

@@ -27,7 +27,7 @@ public class DeleteFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return stoppedFailure;
+            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
         }
 
         DeleteFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
