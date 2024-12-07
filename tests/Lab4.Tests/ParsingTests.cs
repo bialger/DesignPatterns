@@ -17,11 +17,11 @@ public class ParsingTests
         var parser = new CommonCommandParser(iQueryHandler);
 
         // Act
-        CommandCreationResult commandCreationResult = parser.Parse(args);
+        CommandParsingResult commandParsingResult = parser.Parse(args);
 
         // Assert
-        Assert.IsType<CommandCreationResult.Success>(commandCreationResult);
-        Assert.IsType<DisconnectCommand>(((CommandCreationResult.Success)commandCreationResult).Command);
+        Assert.IsType<CommandParsingResult.Success>(commandParsingResult);
+        Assert.IsType<DisconnectCommand>(((CommandParsingResult.Success)commandParsingResult).Command);
     }
 
     [Fact]
@@ -33,9 +33,9 @@ public class ParsingTests
         var parser = new CommonCommandParser(iQueryHandler);
 
         // Act
-        CommandCreationResult commandCreationResult = parser.Parse(args);
+        CommandParsingResult commandParsingResult = parser.Parse(args);
 
         // Assert
-        Assert.IsType<CommandCreationResult.Failure>(commandCreationResult);
+        Assert.IsType<CommandParsingResult.Failure>(commandParsingResult);
     }
 }

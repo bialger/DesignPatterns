@@ -20,5 +20,5 @@ public abstract class IQueryHandlerBase : IQueryHandler
         return this;
     }
 
-    public abstract CommandCreationResult Handle(IEnumerator<string> arguments);
+    public abstract CommandParsingResult Handle(IEnumerator<string> arguments);
 }

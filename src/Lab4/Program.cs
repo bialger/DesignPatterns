@@ -48,14 +48,14 @@ public class Program
             return "Parser is not initialized";
         }
 
-        CommandCreationResult commandCreationResult = _parser.Parse(query.Split(' '));
+        CommandParsingResult commandParsingResult = _parser.Parse(query.Split(' '));
 
-        if (commandCreationResult is CommandCreationResult.Failure failure)
+        if (commandParsingResult is CommandParsingResult.Failure failure)
         {
             return $"Command parsing failed: {failure.ErrorWriter.ErrorMessage}";
         }
 
-        CommandExecutionResult? result = (commandCreationResult as CommandCreationResult.Success)?.Command.Execute(_context);
+        CommandExecutionResult? result = (commandParsingResult as CommandParsingResult.Success)?.Command.Execute(_context);
 
         if (result is CommandExecutionResult.Success success)
         {

@@ -6,9 +6,9 @@ public class FileQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "file";
 
-    public override CommandCreationResult Handle(IEnumerator<string> arguments)
+    public override CommandParsingResult Handle(IEnumerator<string> arguments)
     {
-        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        CommandParsingResult stoppedFailure = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         if (arguments.Current != CommandName)
         {

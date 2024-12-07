@@ -11,20 +11,23 @@ public class CommonCommandParser : ICommandParser
         _handler = handler;
     }
 
-    public CommandCreationResult Parse(IEnumerable<string> arguments)
+    public CommandParsingResult Parse(IEnumerable<string> arguments)
     {
         using IEnumerator<string> request = arguments.GetEnumerator();
+        CommandParsingResult endResult = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         while (request.MoveNext())
         {
-            CommandCreationResult result = _handler.Handle(request);
+            CommandParsingResult result = _handler.Handle(request);
 
-            if (result is not null)
+            if (result is CommandParsingResult.Success)
             {
                 return result;
             }
+
+            endResult = result;
         }
 
-        return new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        return endResult;
     }
 }

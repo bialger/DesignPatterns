@@ -14,9 +14,9 @@ public class ReadFileQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override CommandCreationResult Handle(IEnumerator<string> arguments)
+    public override CommandParsingResult Handle(IEnumerator<string> arguments)
     {
-        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        CommandParsingResult stoppedFailure = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         if (arguments.Current != CommandName)
         {
@@ -27,7 +27,7 @@ public class ReadFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
+            return new CommandParsingResult.Failure(new NoParametersPassedWriter());
         }
 
         ReadFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
@@ -35,14 +35,14 @@ public class ReadFileQueryHandler : IQueryHandlerBase
 
         if (string.IsNullOrEmpty(parameters.Path))
         {
-            return new CommandCreationResult.Failure(new NoPathWriter());
+            return new CommandParsingResult.Failure(new NoPathWriter());
         }
 
         if (parameters.Writer is null)
         {
-            return new CommandCreationResult.Failure(new IncorrectOutputModeWriter());
+            return new CommandParsingResult.Failure(new IncorrectOutputModeWriter());
         }
 
-        return new CommandCreationResult.Success(new ReadFileCommand(parameters));
+        return new CommandParsingResult.Success(new ReadFileCommand(parameters));
     }
 }

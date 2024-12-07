@@ -14,9 +14,9 @@ public class DeleteFileQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override CommandCreationResult Handle(IEnumerator<string> arguments)
+    public override CommandParsingResult Handle(IEnumerator<string> arguments)
     {
-        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        CommandParsingResult stoppedFailure = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         if (arguments.Current != CommandName)
         {
@@ -27,7 +27,7 @@ public class DeleteFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
+            return new CommandParsingResult.Failure(new NoParametersPassedWriter());
         }
 
         DeleteFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
@@ -35,9 +35,9 @@ public class DeleteFileQueryHandler : IQueryHandlerBase
 
         if (string.IsNullOrEmpty(parameters.Path))
         {
-            return new CommandCreationResult.Failure(new NoPathWriter());
+            return new CommandParsingResult.Failure(new NoPathWriter());
         }
 
-        return new CommandCreationResult.Success(new DeleteFileCommand(parameters));
+        return new CommandParsingResult.Success(new DeleteFileCommand(parameters));
     }
 }

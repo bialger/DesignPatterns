@@ -6,5 +6,5 @@ public interface IQueryHandler
 {
     IQueryHandler AddNext(IQueryHandler handler);
 
-    CommandCreationResult Handle(IEnumerator<string> arguments);
+    CommandParsingResult Handle(IEnumerator<string> arguments);
 }

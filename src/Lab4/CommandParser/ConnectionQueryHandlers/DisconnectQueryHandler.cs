@@ -7,9 +7,9 @@ public class DisconnectQueryHandler : IQueryHandlerBase
 {
     private const string CommandName = "disconnect";
 
-    public override CommandCreationResult Handle(IEnumerator<string> arguments)
+    public override CommandParsingResult Handle(IEnumerator<string> arguments)
     {
-        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        CommandParsingResult stoppedFailure = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         if (arguments.Current != CommandName)
         {
@@ -18,6 +18,6 @@ public class DisconnectQueryHandler : IQueryHandlerBase
 
         arguments.MoveNext();
 
-        return new CommandCreationResult.Success(new DisconnectCommand());
+        return new CommandParsingResult.Success(new DisconnectCommand());
     }
 }

@@ -14,9 +14,9 @@ public class CopyFileQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override CommandCreationResult Handle(IEnumerator<string> arguments)
+    public override CommandParsingResult Handle(IEnumerator<string> arguments)
     {
-        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        CommandParsingResult stoppedFailure = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         if (arguments.Current != CommandName)
         {
@@ -27,7 +27,7 @@ public class CopyFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
+            return new CommandParsingResult.Failure(new NoParametersPassedWriter());
         }
 
         CopyFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
@@ -35,14 +35,14 @@ public class CopyFileQueryHandler : IQueryHandlerBase
 
         if (string.IsNullOrEmpty(parameters.SourcePath))
         {
-            return new CommandCreationResult.Failure(new NoSourcePathWriter());
+            return new CommandParsingResult.Failure(new NoSourcePathWriter());
         }
 
         if (string.IsNullOrEmpty(parameters.DestinationPath))
         {
-            return new CommandCreationResult.Failure(new NoDestinationPathWriter());
+            return new CommandParsingResult.Failure(new NoDestinationPathWriter());
         }
 
-        return new CommandCreationResult.Success(new CopyFileCommand(parameters));
+        return new CommandParsingResult.Success(new CopyFileCommand(parameters));
     }
 }

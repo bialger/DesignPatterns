@@ -14,9 +14,9 @@ public class RenameFileQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override CommandCreationResult Handle(IEnumerator<string> arguments)
+    public override CommandParsingResult Handle(IEnumerator<string> arguments)
     {
-        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        CommandParsingResult stoppedFailure = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         if (arguments.Current != CommandName)
         {
@@ -27,7 +27,7 @@ public class RenameFileQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return new CommandCreationResult.Failure(new NoParametersPassedWriter());
+            return new CommandParsingResult.Failure(new NoParametersPassedWriter());
         }
 
         RenameFileCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
@@ -35,14 +35,14 @@ public class RenameFileQueryHandler : IQueryHandlerBase
 
         if (string.IsNullOrEmpty(parameters.OldPath))
         {
-            return new CommandCreationResult.Failure(new NoOldPathWriter());
+            return new CommandParsingResult.Failure(new NoOldPathWriter());
         }
 
         if (string.IsNullOrEmpty(parameters.NewName))
         {
-            return new CommandCreationResult.Failure(new NoNewNameWriter());
+            return new CommandParsingResult.Failure(new NoNewNameWriter());
         }
 
-        return new CommandCreationResult.Success(new RenameFileCommand(parameters));
+        return new CommandParsingResult.Success(new RenameFileCommand(parameters));
     }
 }

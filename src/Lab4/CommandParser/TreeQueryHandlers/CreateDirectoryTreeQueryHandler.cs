@@ -15,9 +15,9 @@ public class CreateDirectoryTreeQueryHandler : IQueryHandlerBase
         _nextLevelParametersHandler = nextLevelHandler;
     }
 
-    public override CommandCreationResult Handle(IEnumerator<string> arguments)
+    public override CommandParsingResult Handle(IEnumerator<string> arguments)
     {
-        CommandCreationResult stoppedFailure = new CommandCreationResult.Failure(new NoSuchCommandWriter());
+        CommandParsingResult stoppedFailure = new CommandParsingResult.Failure(new NoSuchCommandWriter());
 
         if (arguments.Current != CommandName)
         {
@@ -28,7 +28,7 @@ public class CreateDirectoryTreeQueryHandler : IQueryHandlerBase
 
         if (!arguments.MoveNext())
         {
-            return new CommandCreationResult.Success(new CreateDirectoryTreeCommand(commandBuilder.Build()));
+            return new CommandParsingResult.Success(new CreateDirectoryTreeCommand(commandBuilder.Build()));
         }
 
         CreateDirectoryTreeCommandParameters.Builder builder = _nextLevelParametersHandler.Handle(arguments, commandBuilder);
@@ -36,9 +36,9 @@ public class CreateDirectoryTreeQueryHandler : IQueryHandlerBase
 
         if (parameters.Depth < 0)
         {
-            return new CommandCreationResult.Failure(new IncorrectDepthWriter(parameters.Depth));
+            return new CommandParsingResult.Failure(new IncorrectDepthWriter(parameters.Depth));
         }
 
-        return new CommandCreationResult.Success(new CreateDirectoryTreeCommand(parameters));
+        return new CommandParsingResult.Success(new CreateDirectoryTreeCommand(parameters));
     }
 }
