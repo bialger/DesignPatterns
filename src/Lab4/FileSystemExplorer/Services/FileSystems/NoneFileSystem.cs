@@ -5,13 +5,6 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSy
 
 public class NoneFileSystem : IFileSystem
 {
-    public DirectoryOperationResult Connect(string path)
-    {
-        return new DirectoryOperationResult.UnknownFailure("File system is not available.");
-    }
-
-    public void Disconnect() { }
-
     public DirectoryOperationResult GoToDirectory(string path)
     {
         return new DirectoryOperationResult.UnknownFailure("File system is not available.");
@@ -45,5 +38,13 @@ public class NoneFileSystem : IFileSystem
     public FileOperationResult MoveFile(string sourcePath, string destinationPath)
     {
         return new FileOperationResult.UnknownFailure("File system is not available.");
+    }
+
+    public class Factory : IFileSystemFactory
+    {
+        public ConnectionResult Create(string path)
+        {
+            return new ConnectionResult.Success(new NoneFileSystem());
+        }
     }
 }

@@ -8,7 +8,6 @@ public class DisconnectCommand : ICommand, IEquatable<DisconnectCommand>
 {
     public CommandExecutionResult Execute(CommandExecutionContext context)
     {
-        context.FileSystem.Disconnect();
         context.FileSystem = new NoneFileSystem();
         return new CommandExecutionResult.Success($"Disconnected from file system successfully.");
     }

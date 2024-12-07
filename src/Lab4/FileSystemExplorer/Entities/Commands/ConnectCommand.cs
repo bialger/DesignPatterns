@@ -8,30 +8,30 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Entities.Comman
 public class ConnectCommand : ICommand, IEquatable<ConnectCommand>
 {
     private readonly string _path;
-    private readonly IFileSystem _fileSystem;
+    private readonly IFileSystemFactory _fileSystemFactory;
 
     public ConnectCommand(ConnectCommandParameters parameters)
     {
         _path = parameters.Path;
-        _fileSystem = parameters.FileSystem ?? new LocalFileSystem(null);
+        _fileSystemFactory = parameters.FileSystemFactory ?? new NoneFileSystem.Factory();
     }
 
     public CommandExecutionResult Execute(CommandExecutionContext context)
     {
-        DirectoryOperationResult directoryResult = _fileSystem.Connect(_path);
+        ConnectionResult connectionResult = _fileSystemFactory.Create(_path);
 
-        if (directoryResult is DirectoryOperationResult.Success success)
+        if (connectionResult is ConnectionResult.Success success)
         {
-            context.FileSystem = _fileSystem;
-            return new CommandExecutionResult.Success($"Connected to the path '{success.Result}'.");
+            context.FileSystem = success.FileSystem;
+            return new CommandExecutionResult.Success($"Connected to the path '{_path}'.");
         }
 
-        IErrorWriter errorWriter = directoryResult switch
+        IErrorWriter errorWriter = connectionResult switch
         {
-            DirectoryOperationResult.NotExistsFailure => new NotExistsWriter(_path),
-            DirectoryOperationResult.AccessDeniedFailure => new AccessDeniedWriter(_path),
-            DirectoryOperationResult.IsFileFailure => new IsFileWriter(_path),
-            DirectoryOperationResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
+            ConnectionResult.NotExistsFailure => new NotExistsWriter(_path),
+            ConnectionResult.AccessDeniedFailure => new AccessDeniedWriter(_path),
+            ConnectionResult.IsFileFailure => new IsFileWriter(_path),
+            ConnectionResult.UnknownFailure unknownFailure => new UnknownErrorWriter(unknownFailure.Message),
             _ => throw new OperationCanceledException(),
         };
 

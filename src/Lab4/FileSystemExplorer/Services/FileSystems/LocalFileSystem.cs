@@ -6,56 +6,11 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSy
 
 public class LocalFileSystem : IFileSystem
 {
-    private string? _rootPath;
+    private string _rootPath;
 
-    public LocalFileSystem(string? rootPath)
+    public LocalFileSystem(string rootPath)
     {
         _rootPath = rootPath;
-    }
-
-    public DirectoryOperationResult Connect(string path)
-    {
-        if (string.IsNullOrWhiteSpace(path))
-        {
-            return new DirectoryOperationResult.UnknownFailure("Path is empty");
-        }
-
-        if (Directory.Exists(path) is false)
-        {
-            return new DirectoryOperationResult.NotExistsFailure();
-        }
-
-        try
-        {
-            IEnumerable<string> accessCheck = Directory.EnumerateFileSystemEntries(path);
-
-            // Check the ability to access anything in the directory
-            foreach (string tmp in accessCheck)
-            {
-                break;
-            }
-        }
-        catch (UnauthorizedAccessException)
-        {
-            return new DirectoryOperationResult.AccessDeniedFailure();
-        }
-        catch (IOException)
-        {
-            return new DirectoryOperationResult.IsFileFailure();
-        }
-        catch (Exception e)
-        {
-            return new DirectoryOperationResult.UnknownFailure(e.Message);
-        }
-
-        _rootPath = path;
-
-        return new DirectoryOperationResult.Success(_rootPath);
-    }
-
-    public void Disconnect()
-    {
-        _rootPath = null;
     }
 
     public DirectoryOperationResult GoToDirectory(string path)
@@ -381,6 +336,47 @@ public class LocalFileSystem : IFileSystem
         catch
         {
             return null;
+        }
+    }
+
+    public class Factory : IFileSystemFactory
+    {
+        public ConnectionResult Create(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return new ConnectionResult.UnknownFailure("Path is empty");
+            }
+
+            if (Directory.Exists(path) is false)
+            {
+                return new ConnectionResult.NotExistsFailure();
+            }
+
+            try
+            {
+                IEnumerable<string> accessCheck = Directory.EnumerateFileSystemEntries(path);
+
+                // Check the ability to access anything in the directory
+                foreach (string tmp in accessCheck)
+                {
+                    break;
+                }
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return new ConnectionResult.AccessDeniedFailure();
+            }
+            catch (IOException)
+            {
+                return new ConnectionResult.IsFileFailure();
+            }
+            catch (Exception e)
+            {
+                return new ConnectionResult.UnknownFailure(e.Message);
+            }
+
+            return new ConnectionResult.Success(new LocalFileSystem(path));
         }
     }
 }

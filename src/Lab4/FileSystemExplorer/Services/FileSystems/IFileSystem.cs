@@ -5,10 +5,6 @@ namespace Itmo.ObjectOrientedProgramming.Lab4.FileSystemExplorer.Services.FileSy
 
 public interface IFileSystem
 {
-    DirectoryOperationResult Connect(string path);
-
-    void Disconnect();
-
     DirectoryOperationResult GoToDirectory(string path);
 
     DirectoryOperationResult CreateDirectoryTree(int depth, OutputFormatter outputFormatter);

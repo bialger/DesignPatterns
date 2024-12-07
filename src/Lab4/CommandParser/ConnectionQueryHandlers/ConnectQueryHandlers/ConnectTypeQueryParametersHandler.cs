@@ -22,15 +22,15 @@ public class ConnectTypeQueryParametersHandler : QueryParametersHandlerBase<Conn
             return null;
         }
 
-        IFileSystem? fileSystem = arguments.Current switch
+        IFileSystemFactory? fileSystemFactory = arguments.Current switch
         {
-            LocalTypeName => new LocalFileSystem(null),
+            LocalTypeName => new LocalFileSystem.Factory(),
             _ => null,
         };
 
-        if (fileSystem is not null)
+        if (fileSystemFactory is not null)
         {
-            builder.WithFileSystem(fileSystem);
+            builder.WithFileSystemFactory(fileSystemFactory);
         }
 
         if (arguments.MoveNext() && NextHandler is not null) return NextHandler.Handle(arguments, builder);
