@@ -7,7 +7,7 @@ public interface IAdministrativeService
 {
     AdminLoginResult Login(SystemPassword password);
 
-    AccountCreationResult CreateAccount(string id, string pin);
-
     void Logout();
+
+    AccountCreationResult CreateAccount(string id, string pin);
 }
