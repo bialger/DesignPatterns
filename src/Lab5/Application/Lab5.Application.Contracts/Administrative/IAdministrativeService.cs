@@ -9,5 +9,5 @@ public interface IAdministrativeService
 
     void Logout();
 
-    AccountCreationResult CreateAccount(string id, string pin);
+    AccountCreationResult CreateAccount(int pin);
 }
