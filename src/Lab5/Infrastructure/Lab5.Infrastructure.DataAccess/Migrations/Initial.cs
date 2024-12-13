@@ -24,7 +24,7 @@ public class Initial : SqlMigration
     (
         account_id bigint primary key generated always as identity,
         account_pin int not null,
-        account_balance double not null
+        account_balance float not null
     );
     
     create table history 
@@ -32,7 +32,7 @@ public class Initial : SqlMigration
         operation_id bigint primary key generated always as identity,
         account_id bigint not null references accounts(account_id),
         operation_type operation_type not null,
-        amount double not null
+        amount float not null
     );
     
     insert into system_passwords (system_password)
