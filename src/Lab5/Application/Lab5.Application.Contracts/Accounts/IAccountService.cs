@@ -1,6 +1,6 @@
 ﻿using Lab5.Application.Models.Results;
 
-namespace Lab5.Application.Contracts.Account;
+namespace Lab5.Application.Contracts.Accounts;
 
 public interface IAccountService
 {

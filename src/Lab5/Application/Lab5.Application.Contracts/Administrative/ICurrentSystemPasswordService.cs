@@ -1,8 +1,8 @@
-﻿using Lab5.Application.Models.Account;
+﻿using Lab5.Application.Models.Accounts;
 
 namespace Lab5.Application.Contracts.Administrative;
 
 public interface ICurrentSystemPasswordService
 {
-    SystemPassword? SystemPassword { get; set; }
+    SystemPassword? CurrentSystemPassword { get; set; }
 }

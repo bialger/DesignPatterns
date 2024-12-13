@@ -1,4 +1,4 @@
-﻿using Lab5.Application.Models.Account;
+﻿using Lab5.Application.Models.Accounts;
 
 namespace Lab5.Application.Abstractions.Repositories;
 

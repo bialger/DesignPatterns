@@ -1,4 +1,4 @@
-﻿using Lab5.Application.Models.Account;
+﻿using Lab5.Application.Models.Accounts;
 using Lab5.Application.Models.Results;
 
 namespace Lab5.Application.Contracts.Administrative;
