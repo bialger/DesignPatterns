@@ -4,7 +4,7 @@ namespace Lab5.Application.Abstractions.Repositories;
 
 public interface IHistoryRepository
 {
-    Task AddOperation(AccountOperation operation);
+    void AddOperation(AccountOperation operation);
 
-    IAsyncEnumerable<AccountOperation> FindOperationsByAccountId(long accountId);
+    IEnumerable<AccountOperation> FindOperationsByAccountId(long accountId);
 }

@@ -4,5 +4,5 @@ namespace Lab5.Application.Abstractions.Repositories;
 
 public interface ISystemPasswordRepository
 {
-    Task<bool> CheckSystemPassword(SystemPassword password);
+    bool CheckSystemPassword(SystemPassword password);
 }

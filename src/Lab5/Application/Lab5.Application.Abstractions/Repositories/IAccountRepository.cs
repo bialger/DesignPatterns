@@ -1,16 +1,12 @@
-﻿using Lab5.Application.Models.Accounts;
-
-namespace Lab5.Application.Abstractions.Repositories;
+﻿namespace Lab5.Application.Abstractions.Repositories;
 
 public interface IAccountRepository
 {
-    Task<bool> TryAuthenticate(long accountId, int pin);
+    bool TryAuthenticate(long accountId, int pin);
 
-    Task<long> CreateAccount(int pin);
+    long CreateAccount(int pin);
 
-    Task UpdateBalance(long accountId, double amount);
+    void UpdateBalance(long accountId, double amount);
 
-    Task<double> GetBalance(long accountId);
-
-    Task<Account?> FindAccountById(long accountId);
+    double GetBalance(long accountId);
 }
