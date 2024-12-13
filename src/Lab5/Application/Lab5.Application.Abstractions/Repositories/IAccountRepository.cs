@@ -4,9 +4,9 @@ public interface IAccountRepository
 {
     bool TryAuthenticate(long accountId, int pin);
 
-    long CreateAccount(int pin);
+    long? CreateAccount(int pin);
 
-    void UpdateBalance(long accountId, double amount);
+    void UpdateBalanceById(long accountId, double amount);
 
-    double GetBalance(long accountId);
+    double? FindBalanceById(long accountId);
 }

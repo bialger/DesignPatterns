@@ -28,7 +28,14 @@ public class AccountService : IAccountService
             return new AccountLoginResult.Failure();
         }
 
-        _currentAccountService.CurrentAccount = new Account(accountId, pin, _accountRepository.GetBalance(accountId));
+        double? balance = _accountRepository.FindBalanceById(accountId);
+
+        if (balance is null)
+        {
+            return new AccountLoginResult.Failure();
+        }
+
+        _currentAccountService.CurrentAccount = new Account(accountId, pin, balance.Value);
 
         return new AccountLoginResult.Success();
     }
@@ -50,7 +57,7 @@ public class AccountService : IAccountService
             return new AccountTransactionResult.InvalidAmount();
         }
 
-        _accountRepository.UpdateBalance(
+        _accountRepository.UpdateBalanceById(
             _currentAccountService.CurrentAccount.Id,
             _currentAccountService.CurrentAccount.Balance + amount);
 
@@ -79,7 +86,7 @@ public class AccountService : IAccountService
             return new AccountTransactionResult.InsufficientFunds();
         }
 
-        _accountRepository.UpdateBalance(
+        _accountRepository.UpdateBalanceById(
             _currentAccountService.CurrentAccount.Id,
             _currentAccountService.CurrentAccount.Balance - amount);
 

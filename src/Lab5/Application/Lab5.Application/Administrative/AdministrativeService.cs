@@ -45,6 +45,13 @@ public class AdministrativeService : IAdministrativeService
             return new AccountCreationResult.AccessDenied();
         }
 
-        return new AccountCreationResult.Success(_accountRepository.CreateAccount(pin));
+        long? accountId = _accountRepository.CreateAccount(pin);
+
+        if (accountId is null)
+        {
+            return new AccountCreationResult.AccessDenied();
+        }
+
+        return new AccountCreationResult.Success(accountId.Value);
     }
 }

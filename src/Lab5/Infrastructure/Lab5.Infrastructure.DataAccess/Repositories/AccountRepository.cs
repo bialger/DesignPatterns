@@ -38,7 +38,7 @@ public class AccountRepository : IAccountRepository
         return reader.GetInt64(0) == accountId;
     }
 
-    public long CreateAccount(int pin)
+    public long? CreateAccount(int pin)
     {
         const string sql = """
                            insert into accounts (account_pin, account_balance)
@@ -55,13 +55,13 @@ public class AccountRepository : IAccountRepository
 
         if (reader.Read() is false || reader.HasRows is false)
         {
-            return 0;
+            return null;
         }
 
         return reader.GetInt64(0);
     }
 
-    public void UpdateBalance(long accountId, double amount)
+    public void UpdateBalanceById(long accountId, double amount)
     {
         const string sql = """
                            update accounts
@@ -78,7 +78,7 @@ public class AccountRepository : IAccountRepository
         command.ExecuteReader();
     }
 
-    public double GetBalance(long accountId)
+    public double? FindBalanceById(long accountId)
     {
         const string sql = """
                            select account_balance
@@ -95,7 +95,7 @@ public class AccountRepository : IAccountRepository
 
         if (reader.Read() is false || reader.HasRows is false)
         {
-            return 0;
+            return null;
         }
 
         return reader.GetDouble(0);

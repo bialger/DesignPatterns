@@ -24,7 +24,7 @@ public class TransactionTests
 
         // Assert
         Assert.IsType<AccountTransactionResult.Success>(result);
-        accountRepository.Received().UpdateBalance(1, 100);
+        accountRepository.Received().UpdateBalanceById(1, 100);
         historyRepository.Received().AddOperation(Arg.Is<AccountOperation>(op =>
             op.AccountId == 1 && op.OperationType == AccountOperationType.Withdraw && op.Amount.Equals(-50)));
     }
@@ -44,7 +44,7 @@ public class TransactionTests
 
         // Assert
         Assert.IsType<AccountTransactionResult.InsufficientFunds>(result);
-        accountRepository.DidNotReceive().UpdateBalance(Arg.Any<long>(), Arg.Any<double>());
+        accountRepository.DidNotReceive().UpdateBalanceById(Arg.Any<long>(), Arg.Any<double>());
         historyRepository.DidNotReceive().AddOperation(Arg.Any<AccountOperation>());
     }
 
@@ -63,7 +63,7 @@ public class TransactionTests
 
         // Assert
         Assert.IsType<AccountTransactionResult.Success>(result);
-        accountRepository.Received().UpdateBalance(1, 50);
+        accountRepository.Received().UpdateBalanceById(1, 50);
         historyRepository.Received().AddOperation(Arg.Is<AccountOperation>(op =>
             op.AccountId == 1 && op.OperationType == AccountOperationType.Deposit && op.Amount.Equals(50)));
     }
