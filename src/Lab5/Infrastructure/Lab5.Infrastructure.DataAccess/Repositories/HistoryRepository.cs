@@ -19,7 +19,7 @@ public class HistoryRepository : IHistoryRepository
     {
         const string sql = """
                            insert into history (account_id, operation_type, amount)
-                           values (:accountId, :operationType, :amount);
+                           values (:accountId, cast(:operationType as operation_type), :amount);
                            """;
 
         NpgsqlConnection connection = GetNewConnection();
