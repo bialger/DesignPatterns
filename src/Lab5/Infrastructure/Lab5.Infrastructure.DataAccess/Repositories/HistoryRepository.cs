@@ -22,7 +22,7 @@ public class HistoryRepository : IHistoryRepository
                            values (:accountId, :operationType, :amount);
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("accountId", operation.AccountId)
@@ -40,7 +40,7 @@ public class HistoryRepository : IHistoryRepository
                            where account_id = :accountId;
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("accountId", accountId);

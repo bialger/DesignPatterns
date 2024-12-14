@@ -23,7 +23,7 @@ public class SystemPasswordRepository : ISystemPasswordRepository
                            where system_password = :password;
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("password", password.ToString());
@@ -40,7 +40,7 @@ public class SystemPasswordRepository : ISystemPasswordRepository
                            set system_password = :password;
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("password", password.ToString());
