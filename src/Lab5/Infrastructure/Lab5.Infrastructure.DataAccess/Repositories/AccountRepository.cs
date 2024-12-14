@@ -18,7 +18,7 @@ public class AccountRepository : IAccountRepository
     {
         const string sql = """
                            select account_id
-                           from accounts
+                           from public.accounts
                            where account_id = :accountId and account_pin = :pin;
                            """;
 
@@ -36,7 +36,7 @@ public class AccountRepository : IAccountRepository
     public long? CreateAccount(int pin)
     {
         const string sql = """
-                           insert into accounts (account_pin, account_balance)
+                           insert into public.accounts (account_pin, account_balance)
                            values (:pin, 0)
                            returning account_id;
                            """;
@@ -59,7 +59,7 @@ public class AccountRepository : IAccountRepository
     public void UpdateBalanceById(long accountId, double amount)
     {
         const string sql = """
-                           update accounts
+                           update public.accounts
                            set account_balance = :newBalance
                            where account_id = :accountId;
                            """;
@@ -77,7 +77,7 @@ public class AccountRepository : IAccountRepository
     {
         const string sql = """
                            select account_balance
-                           from accounts
+                           from public.accounts
                            where account_id = :accountId;
                            """;
 

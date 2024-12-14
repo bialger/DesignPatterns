@@ -18,8 +18,8 @@ public class HistoryRepository : IHistoryRepository
     public void AddOperation(AccountOperation operation)
     {
         const string sql = """
-                           insert into history (account_id, operation_type, amount)
-                           values (:accountId, cast(:operationType as operation_type), :amount);
+                           insert into public.history (account_id, operation_type, amount)
+                           values (:accountId, cast(:operationType as public.operation_type), :amount);
                            """;
 
         NpgsqlConnection connection = GetNewConnection();
@@ -36,7 +36,7 @@ public class HistoryRepository : IHistoryRepository
     {
         const string sql = """
                            select operation_type, amount
-                           from history
+                           from public.history
                            where account_id = :accountId;
                            """;
 

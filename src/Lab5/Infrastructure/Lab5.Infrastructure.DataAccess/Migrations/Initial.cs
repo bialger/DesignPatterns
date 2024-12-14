@@ -8,26 +8,26 @@ public class Initial : SqlMigration
 {
     protected override string GetUpSql(IServiceProvider serviceProvider) =>
     """
-    create type operation_type as enum
+    create type public.operation_type as enum
     (
         'ViewBalance',
         'Withdraw',
         'Deposit'
     );
     
-    create table system_passwords
+    create table public.system_passwords
     (
         system_password text not null
     );
     
-    create table accounts
+    create table public.accounts
     (
         account_id bigint primary key generated always as identity,
         account_pin int not null,
         account_balance float not null
     );
     
-    create table history 
+    create table public.history 
     (
         operation_id bigint primary key generated always as identity,
         account_id bigint not null references accounts(account_id),
@@ -35,16 +35,16 @@ public class Initial : SqlMigration
         amount float not null
     );
     
-    insert into system_passwords (system_password)
+    insert into public.system_passwords (system_password)
     values ('admin');
     """;
 
     protected override string GetDownSql(IServiceProvider serviceProvider) =>
     """
-    drop table system_passwords;
-    drop table accounts;
-    drop table history;
+    drop table public.system_passwords;
+    drop table public.accounts;
+    drop table public.history;
     
-    drop type operation_type;
+    drop type public.operation_type;
     """;
 }

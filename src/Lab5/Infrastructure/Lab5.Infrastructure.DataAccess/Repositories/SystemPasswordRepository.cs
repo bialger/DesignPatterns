@@ -19,7 +19,7 @@ public class SystemPasswordRepository : ISystemPasswordRepository
     {
         const string sql = """
                            select system_password
-                           from system_passwords
+                           from public.system_passwords
                            where system_password = :password;
                            """;
 
@@ -36,7 +36,7 @@ public class SystemPasswordRepository : ISystemPasswordRepository
     public void ChangeSystemPassword(SystemPassword password)
     {
         const string sql = """
-                           update system_passwords
+                           update public.system_passwords
                            set system_password = :password;
                            """;
 
