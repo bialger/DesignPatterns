@@ -38,6 +38,21 @@ public class SystemPasswordRepository : ISystemPasswordRepository
         return reader.GetString(0) == password.ToString();
     }
 
+    public void ChangeSystemPassword(SystemPassword password)
+    {
+        const string sql = """
+                           update system_passwords
+                           set system_password = :password;
+                           """;
+
+        NpgsqlConnection connection = GetNewConnection();
+
+        using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
+            .AddParameter("password", password.ToString());
+
+        command.ExecuteNonQuery();
+    }
+
     private NpgsqlConnection GetNewConnection()
     {
         ValueTask<NpgsqlConnection> connectionTask = _connectionProvider.GetConnectionAsync(default);

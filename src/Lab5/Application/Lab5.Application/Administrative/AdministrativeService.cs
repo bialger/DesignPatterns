@@ -54,4 +54,16 @@ public class AdministrativeService : IAdministrativeService
 
         return new AccountCreationResult.Success(accountId.Value);
     }
+
+    public SystemPasswordUpdateResult UpdateSystemPassword(SystemPassword newPassword)
+    {
+        if (_currentSystemPasswordService.CurrentSystemPassword is null)
+        {
+            return new SystemPasswordUpdateResult.AccessDenied();
+        }
+
+        _systemPasswordRepository.ChangeSystemPassword(newPassword);
+
+        return new SystemPasswordUpdateResult.Success();
+    }
 }

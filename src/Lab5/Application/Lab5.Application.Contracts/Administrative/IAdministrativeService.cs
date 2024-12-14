@@ -10,4 +10,6 @@ public interface IAdministrativeService
     void Logout();
 
     AccountCreationResult CreateAccount(int pin);
+
+    SystemPasswordUpdateResult UpdateSystemPassword(SystemPassword newPassword);
 }
