@@ -51,7 +51,7 @@ public class HistoryRepository : IHistoryRepository
         {
             yield return new AccountOperation(
                 accountId,
-                reader.GetFieldValue<AccountOperationType>(0),
+                Enum.Parse<AccountOperationType>(reader.GetString(0)),
                 reader.GetDouble(1));
         }
     }
