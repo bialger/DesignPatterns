@@ -19,14 +19,14 @@ public class HistoryRepository : IHistoryRepository
     {
         const string sql = """
                            insert into public.history (account_id, operation_type, amount)
-                           values (:accountId, cast(:operationType as public.operation_type), :amount);
+                           values (:accountId, :operationType, :amount);
                            """;
 
         NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("accountId", operation.AccountId)
-            .AddParameter("operationType", operation.OperationType.ToString())
+            .AddParameter("operationType", operation.OperationType)
             .AddParameter("amount", operation.Amount);
 
         command.ExecuteNonQuery();
@@ -51,7 +51,7 @@ public class HistoryRepository : IHistoryRepository
         {
             yield return new AccountOperation(
                 accountId,
-                Enum.Parse<AccountOperationType>(reader.GetString(0)),
+                reader.GetFieldValue<AccountOperationType>(0),
                 reader.GetDouble(1));
         }
     }

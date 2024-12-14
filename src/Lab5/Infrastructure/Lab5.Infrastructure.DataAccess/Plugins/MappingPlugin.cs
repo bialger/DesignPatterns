@@ -8,6 +8,6 @@ public class MappingPlugin : IDataSourcePlugin
 {
     public void Configure(NpgsqlDataSourceBuilder builder)
     {
-        builder.MapEnum<AccountOperationType>();
+        builder.MapEnum<AccountOperationType>("public.operation_type");
     }
 }
