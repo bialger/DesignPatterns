@@ -18,7 +18,7 @@ public class LoginAsUserScenario : IScenario
     public void Run()
     {
         long accountId = AnsiConsole.Ask<long>("Enter account ID:");
-        int pin = AnsiConsole.Ask<int>("Enter PIN:");
+        int pin = AnsiConsole.Prompt(new TextPrompt<int>("Enter PIN:").Secret());
 
         AccountLoginResult result = _accountService.Login(accountId, pin);
 
