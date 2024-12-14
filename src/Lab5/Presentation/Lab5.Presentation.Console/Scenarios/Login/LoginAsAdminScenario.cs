@@ -18,7 +18,7 @@ public class LoginAsAdminScenario : IScenario
 
     public void Run()
     {
-        string password = AnsiConsole.Prompt(new TextPrompt<string>("Password").Secret());
+        string password = AnsiConsole.Prompt(new TextPrompt<string>("Enter system password:").Secret());
 
         AdminLoginResult result = _administrativeService.Login(new SystemPassword(password));
 
