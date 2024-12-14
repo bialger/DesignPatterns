@@ -57,9 +57,14 @@ public class AccountService : IAccountService
             return new AccountTransactionResult.InvalidAmount();
         }
 
+        _currentAccountService.CurrentAccount = _currentAccountService.CurrentAccount with
+        {
+            Balance = _currentAccountService.CurrentAccount.Balance + amount,
+        };
+
         _accountRepository.UpdateBalanceById(
             _currentAccountService.CurrentAccount.Id,
-            _currentAccountService.CurrentAccount.Balance + amount);
+            _currentAccountService.CurrentAccount.Balance);
 
         SaveOperation(new AccountOperation(
             _currentAccountService.CurrentAccount.Id,
@@ -86,9 +91,14 @@ public class AccountService : IAccountService
             return new AccountTransactionResult.InsufficientFunds();
         }
 
+        _currentAccountService.CurrentAccount = _currentAccountService.CurrentAccount with
+        {
+            Balance = _currentAccountService.CurrentAccount.Balance - amount,
+        };
+
         _accountRepository.UpdateBalanceById(
             _currentAccountService.CurrentAccount.Id,
-            _currentAccountService.CurrentAccount.Balance - amount);
+            _currentAccountService.CurrentAccount.Balance);
 
         SaveOperation(new AccountOperation(
             _currentAccountService.CurrentAccount.Id,
