@@ -14,6 +14,7 @@ public static class ServiceCollectionExtensions
 
         collection.AddScoped<LoginAsUserScenario.Factory>();
         collection.AddScoped<LoginAsAdminScenario.Factory>();
+        collection.AddScoped<DepositScenario.Factory>();
         collection.AddScoped<ViewBalanceScenario.Factory>();
         collection.AddScoped<ViewHistoryScenario.Factory>();
         collection.AddScoped<LogoutAsUserScenario.Factory>();
@@ -25,6 +26,7 @@ public static class ServiceCollectionExtensions
         collection.AddScoped<IScenarioProvider, LoginScenarioProvider<LoginAsUserScenario.Factory>>();
         collection.AddScoped<IScenarioProvider, LoginScenarioProvider<LoginAsAdminScenario.Factory>>();
 
+        collection.AddScoped<IScenarioProvider, AccountScenarioProvider<DepositScenario.Factory>>();
         collection.AddScoped<IScenarioProvider, AccountScenarioProvider<ViewBalanceScenario.Factory>>();
         collection.AddScoped<IScenarioProvider, AccountScenarioProvider<ViewHistoryScenario.Factory>>();
         collection.AddScoped<IScenarioProvider, AccountScenarioProvider<LogoutAsUserScenario.Factory>>();
