@@ -30,12 +30,7 @@ public class AccountRepository : IAccountRepository
 
         using NpgsqlDataReader reader = command.ExecuteReader();
 
-        if (reader.Read() is false || reader.HasRows is false)
-        {
-            return false;
-        }
-
-        return reader.GetInt64(0) == accountId;
+        return reader.Read() && reader.HasRows;
     }
 
     public long? CreateAccount(int pin)
@@ -75,7 +70,7 @@ public class AccountRepository : IAccountRepository
             .AddParameter("accountId", accountId)
             .AddParameter("newBalance", amount);
 
-        command.ExecuteReader();
+        command.ExecuteNonQuery();
     }
 
     public double? FindBalanceById(long accountId)

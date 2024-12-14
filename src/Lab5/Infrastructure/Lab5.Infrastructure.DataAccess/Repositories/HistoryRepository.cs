@@ -29,7 +29,7 @@ public class HistoryRepository : IHistoryRepository
             .AddParameter("operationType", operation.OperationType.ToString())
             .AddParameter("amount", operation.Amount);
 
-        command.ExecuteReader();
+        command.ExecuteNonQuery();
     }
 
     public IEnumerable<AccountOperation> FindOperationsByAccountId(long accountId)

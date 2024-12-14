@@ -30,12 +30,7 @@ public class SystemPasswordRepository : ISystemPasswordRepository
 
         using NpgsqlDataReader reader = command.ExecuteReader();
 
-        if (reader.Read() is false || reader.HasRows is false)
-        {
-            return false;
-        }
-
-        return reader.GetString(0) == password.ToString();
+        return reader.Read() && reader.HasRows;
     }
 
     public void ChangeSystemPassword(SystemPassword password)
