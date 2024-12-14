@@ -1,4 +1,7 @@
-﻿using Lab5.Presentation.Console.Scenarios.Login;
+﻿using Lab5.Presentation.Console.Scenarios.Accounts;
+using Lab5.Presentation.Console.Scenarios.Administrative;
+using Lab5.Presentation.Console.Scenarios.Login;
+using Lab5.Presentation.Console.Scenarios.Universal;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Lab5.Presentation.Console.Extensions;
@@ -9,8 +12,20 @@ public static class ServiceCollectionExtensions
     {
         collection.AddScoped<ScenarioRunner>();
 
-        collection.AddScoped<IScenarioProvider, LoginAsAdminScenarioProvider>();
-        collection.AddScoped<IScenarioProvider, LoginAsUserScenarioProvider>();
+        collection.AddScoped<LoginAsUserScenario.Factory>();
+        collection.AddScoped<LoginAsAdminScenario.Factory>();
+        collection.AddScoped<LogoutAsUserScenario.Factory>();
+        collection.AddScoped<LogoutAsAdminScenario.Factory>();
+        collection.AddScoped<ExitScenario.Factory>();
+
+        collection.AddScoped<IScenarioProvider, LoginScenarioProvider<LoginAsUserScenario.Factory>>();
+        collection.AddScoped<IScenarioProvider, LoginScenarioProvider<LoginAsAdminScenario.Factory>>();
+
+        collection.AddScoped<IScenarioProvider, AdministrativeScenarioProvider<LogoutAsUserScenario.Factory>>();
+
+        collection.AddScoped<IScenarioProvider, AdministrativeScenarioProvider<LogoutAsAdminScenario.Factory>>();
+
+        collection.AddScoped<IScenarioProvider, UniversalScenarioProvider<ExitScenario.Factory>>();
 
         return collection;
     }

@@ -33,4 +33,19 @@ public class LoginAsUserScenario : IScenario
         AnsiConsole.WriteLine("Press any key to continue...");
         AnsiConsole.Console.Input.ReadKey(true);
     }
+
+    public class Factory : IScenarioFactory
+    {
+        private readonly IAccountService _accountService;
+
+        public Factory(IAccountService accountService)
+        {
+            _accountService = accountService;
+        }
+
+        public IScenario CreateScenario()
+        {
+            return new LoginAsUserScenario(_accountService);
+        }
+    }
 }

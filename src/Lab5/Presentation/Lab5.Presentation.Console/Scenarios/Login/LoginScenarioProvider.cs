@@ -4,20 +4,21 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Lab5.Presentation.Console.Scenarios.Login;
 
-public class LoginAsAdminScenarioProvider : IScenarioProvider
+public class LoginScenarioProvider<TFactory> : IScenarioProvider
+    where TFactory : IScenarioFactory
 {
     private readonly ICurrentAccountService _currentAccountService;
     private readonly ICurrentSystemPasswordService _currentSystemPasswordService;
-    private readonly IAdministrativeService _administrativeService;
+    private readonly TFactory _factory;
 
-    public LoginAsAdminScenarioProvider(
+    public LoginScenarioProvider(
         ICurrentAccountService currentAccountService,
         ICurrentSystemPasswordService currentSystemPasswordService,
-        IAdministrativeService administrativeService)
+        TFactory factory)
     {
         _currentAccountService = currentAccountService;
         _currentSystemPasswordService = currentSystemPasswordService;
-        _administrativeService = administrativeService;
+        _factory = factory;
     }
 
     public bool TryGetScenario([NotNullWhen(true)] out IScenario? scenario)
@@ -30,7 +31,7 @@ public class LoginAsAdminScenarioProvider : IScenarioProvider
             return false;
         }
 
-        scenario = new LoginAsAdminScenario(_administrativeService);
+        scenario = _factory.CreateScenario();
 
         return true;
     }

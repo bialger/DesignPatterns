@@ -30,7 +30,28 @@ public class LoginAsAdminScenario : IScenario
         };
 
         AnsiConsole.WriteLine(message);
+
+        if (result is AdminLoginResult.Failure)
+        {
+            Environment.Exit(1);
+        }
+
         AnsiConsole.WriteLine("Press any key to continue...");
         AnsiConsole.Console.Input.ReadKey(true);
+    }
+
+    public class Factory : IScenarioFactory
+    {
+        private readonly IAdministrativeService _administrativeService;
+
+        public Factory(IAdministrativeService administrativeService)
+        {
+            _administrativeService = administrativeService;
+        }
+
+        public IScenario CreateScenario()
+        {
+            return new LoginAsAdminScenario(_administrativeService);
+        }
     }
 }
