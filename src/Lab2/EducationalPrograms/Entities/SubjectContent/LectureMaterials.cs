@@ -1,0 +1,158 @@
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
+
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
+
+public class LectureMaterials : INotScored
+{
+    private readonly User _author;
+
+    private LectureMaterials(
+        Identifier id,
+        User author,
+        string name,
+        string description,
+        Identifier? parentId,
+        string content)
+    {
+        Id = id;
+        _author = author;
+        Name = name;
+        Description = description;
+        ParentId = parentId;
+        Content = content;
+    }
+
+    public Identifier Id { get; }
+
+    public string AuthorName => _author.Name;
+
+    public string Name { get; private set; }
+
+    public string Description { get; private set; }
+
+    public Identifier? ParentId { get; }
+
+    public string Content { get; private set; }
+
+    public ChangeResult TryChangeName(string newName, User user)
+    {
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
+
+        Name = newName;
+        return new ChangeResult.Success();
+    }
+
+    public ChangeResult TryChangeDescription(string newDescription, User user)
+    {
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
+
+        Description = newDescription;
+        return new ChangeResult.Success();
+    }
+
+    public ChangeResult TryChangeContent(string newContent, User user)
+    {
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
+
+        Content = newContent;
+        return new ChangeResult.Success();
+    }
+
+    public INotScoredBuilder Direct(IdentifierGenerator generator)
+    {
+        return new LectureMaterialsBuilder(generator, Id)
+            .SetAuthor(_author)
+            .SetName(Name)
+            .SetDescription(Description)
+            .SetContent(Content);
+    }
+
+    public class LectureMaterialsBuilder : INotScoredBuilder
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly Identifier? _parentId;
+        private User? _author;
+        private string? _name;
+        private string? _description;
+        private string? _content;
+
+        public LectureMaterialsBuilder(IdentifierGenerator generator, Identifier? parentId = null)
+        {
+            _generator = generator;
+            _parentId = parentId;
+            _author = null;
+            _name = null;
+            _description = null;
+            _content = null;
+            _parentId = parentId;
+        }
+
+        public INotScoredBuilder SetAuthor(User author)
+        {
+            _author = author;
+            return this;
+        }
+
+        public INotScoredBuilder SetName(string name)
+        {
+            _name = name;
+            return this;
+        }
+
+        public INotScoredBuilder SetDescription(string description)
+        {
+            _description = description;
+            return this;
+        }
+
+        public INotScoredBuilder SetContent(string content)
+        {
+            _content = content;
+            return this;
+        }
+
+        public INotScored Build()
+        {
+            if (_author is null)
+            {
+                throw new ArgumentNullException($"Author is not set");
+            }
+
+            if (_name is null)
+            {
+                throw new ArgumentNullException($"Name is not set");
+            }
+
+            if (_description is null)
+            {
+                throw new ArgumentNullException($"Description is not set");
+            }
+
+            if (_content is null)
+            {
+                throw new ArgumentNullException($"Content is not set");
+            }
+
+            return new LectureMaterials(_generator.NewId(), _author, _name, _description, _parentId, _content);
+        }
+    }
+
+    public class LectureMaterialsFactory : INotScoredFactory
+    {
+        private readonly IdentifierGenerator _generator;
+        private readonly User _author;
+
+        public LectureMaterialsFactory(IdentifierGenerator generator, User author)
+        {
+            _generator = generator;
+            _author = author;
+        }
+
+        public INotScored Create(string name, string description, string content)
+        {
+            return new LectureMaterials(_generator.NewId(), _author, name, description, null, content);
+        }
+    }
+}
