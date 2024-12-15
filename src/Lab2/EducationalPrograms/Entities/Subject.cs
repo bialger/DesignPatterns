@@ -1,0 +1,144 @@
+﻿using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities.SubjectContent;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Models.Errors;
+using Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Services;
+
+namespace Itmo.ObjectOrientedProgramming.Lab2.EducationalPrograms.Entities;
+
+public class Subject : IUnique
+{
+    private readonly User _author;
+
+    private Subject(
+        Identifier id,
+        User author,
+        Identifier? parentId,
+        string name,
+        ISubjectTest endTest,
+        IEnumerable<IScored> scoredWorks,
+        IEnumerable<INotScored> materials)
+    {
+        _author = author;
+        Id = id;
+        ParentId = parentId;
+        Name = name;
+        EndTest = endTest;
+        ScoredWorks = scoredWorks;
+        Materials = materials;
+    }
+
+    public Identifier Id { get; }
+
+    public Identifier? ParentId { get; }
+
+    public string Name { get; private set; }
+
+    public string AuthorName => _author.Name;
+
+    public ISubjectTest EndTest { get; }
+
+    public IEnumerable<IScored> ScoredWorks { get; }
+
+    public IEnumerable<INotScored> Materials { get; }
+
+    public ChangeResult TryChangeName(string newName, User user)
+    {
+        if (user.Id.Equals(_author.Id) is false) return new ChangeResult.NotAuthorFailure();
+
+        Name = newName;
+        return new ChangeResult.Success();
+    }
+
+    public SubjectBuilder Direct(IdentifierGenerator generator)
+    {
+        SubjectBuilder builder = new SubjectBuilder(generator, Id)
+            .SetAuthor(_author)
+            .SetName(Name)
+            .SetEndTest(EndTest);
+
+        foreach (IScored scoredWork in ScoredWorks)
+        {
+            builder.AddScoredWork(scoredWork.Direct(generator).Build());
+        }
+
+        foreach (INotScored material in Materials)
+        {
+            builder.AddMaterial(material.Direct(generator).Build());
+        }
+
+        return builder;
+    }
+
+    public class SubjectBuilder
+    {
+        private readonly List<IScored> _scoredWorks;
+        private readonly List<INotScored> _materials;
+        private readonly IdentifierGenerator _generator;
+        private readonly Identifier? _parentId;
+        private User? _author;
+        private string? _name;
+        private ISubjectTest? _endTest;
+
+        public SubjectBuilder(IdentifierGenerator generator, Identifier? parentId = null)
+        {
+            _scoredWorks = new List<IScored>();
+            _materials = new List<INotScored>();
+            _generator = generator;
+            _parentId = parentId;
+            _author = null;
+            _name = null;
+            _endTest = null;
+        }
+
+        public SubjectBuilder SetAuthor(User author)
+        {
+            _author = author;
+            return this;
+        }
+
+        public SubjectBuilder SetName(string name)
+        {
+            _name = name;
+            return this;
+        }
+
+        public SubjectBuilder SetEndTest(ISubjectTest endTest)
+        {
+            _endTest = endTest;
+            return this;
+        }
+
+        public SubjectBuilder AddScoredWork(IScored scoredWork)
+        {
+            _scoredWorks.Add(scoredWork);
+            return this;
+        }
+
+        public SubjectBuilder AddMaterial(INotScored material)
+        {
+            _materials.Add(material);
+            return this;
+        }
+
+        public SubjectBuildResult Build()
+        {
+            if (_author is null) throw new ArgumentNullException($"No author specified");
+
+            if (_name is null) throw new ArgumentNullException($"No name specified");
+
+            if (_endTest is null) throw new ArgumentNullException($"No end test specified");
+
+            if (_endTest.CanBePassed(new Score(_scoredWorks.Sum(work => work.Score.Value))) is false)
+                return new SubjectBuildResult.NotMaxScoreFailure();
+
+            return new SubjectBuildResult.Success(new Subject(
+                _generator.NewId(),
+                _author,
+                _parentId,
+                _name,
+                _endTest,
+                _scoredWorks,
+                _materials));
+        }
+    }
+}
