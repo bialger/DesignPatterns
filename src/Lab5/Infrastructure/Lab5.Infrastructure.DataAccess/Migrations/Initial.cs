@@ -10,9 +10,9 @@ public class Initial : SqlMigration
     """
     create type public.operation_type as enum
     (
-        'ViewBalance',
-        'Withdraw',
-        'Deposit'
+        'view_balance',
+        'withdraw',
+        'deposit'
     );
     
     create table public.system_passwords

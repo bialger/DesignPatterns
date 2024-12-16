@@ -22,7 +22,7 @@ public class AccountRepository : IAccountRepository
                            where account_id = :accountId and account_pin = :pin;
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("accountId", accountId)
@@ -41,7 +41,7 @@ public class AccountRepository : IAccountRepository
                            returning account_id;
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("pin", pin);
@@ -64,7 +64,7 @@ public class AccountRepository : IAccountRepository
                            where account_id = :accountId;
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("accountId", accountId)
@@ -81,7 +81,7 @@ public class AccountRepository : IAccountRepository
                            where account_id = :accountId;
                            """;
 
-        NpgsqlConnection connection = GetNewConnection();
+        using NpgsqlConnection connection = GetNewConnection();
 
         using NpgsqlCommand command = new NpgsqlCommand(sql, connection)
             .AddParameter("accountId", accountId);
