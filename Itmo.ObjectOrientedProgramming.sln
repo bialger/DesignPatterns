@@ -52,6 +52,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab5.Infrastructure.DataAcc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab5.Presentation.Console", "src\Lab5\Presentation\Lab5.Presentation.Console\Lab5.Presentation.Console.csproj", "{2537047D-9E88-4C42-926E-7D3C9FEBDA1F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab4.Console", "src\Lab4.Console\Lab4.Console.csproj", "{ABA34707-AE5B-4F2B-B977-FD95EE5A64D0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -78,6 +80,7 @@ Global
 		{A65B4E7D-04A9-48D7-ADCE-2EF0DCAE796E} = {E5D5359D-C640-45E3-BEBC-48444FC3034C}
 		{0987DACC-B36D-4E79-9CA5-639AE651175D} = {6C6C7FFC-0A96-4275-B36A-7376BA023D42}
 		{2537047D-9E88-4C42-926E-7D3C9FEBDA1F} = {87383B66-EC9D-4991-B744-096DF6E5608F}
+		{ABA34707-AE5B-4F2B-B977-FD95EE5A64D0} = {3A8B6812-B42A-4F1B-962F-E4C2696A6F46}
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{25EFCB64-8B06-4F6A-BBFD-9F713438637F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -144,5 +147,9 @@ Global
 		{2537047D-9E88-4C42-926E-7D3C9FEBDA1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2537047D-9E88-4C42-926E-7D3C9FEBDA1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2537047D-9E88-4C42-926E-7D3C9FEBDA1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ABA34707-AE5B-4F2B-B977-FD95EE5A64D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABA34707-AE5B-4F2B-B977-FD95EE5A64D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABA34707-AE5B-4F2B-B977-FD95EE5A64D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABA34707-AE5B-4F2B-B977-FD95EE5A64D0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
